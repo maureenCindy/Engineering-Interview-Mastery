@@ -7,8 +7,8 @@ A Zaratech curriculum and competency-based preparation bank for Senior, Staff an
 - [Complete syllabus, v1.0 (PDF)](curriculum/Advanced_Backend_Engineering_Complete_Syllabus.pdf) — 43 pages, eight pillars, 68 modules and 432 suggested learning hours.
 - [Editable module catalogue](curriculum/syllabus-modules.md) — outcomes, topic groups and practical evidence from the PDF.
 - [FLASHCARD-SPEC-001](docs/specifications/FLASHCARD-SPEC-001.md) — approved v1.0 card content contract and quality gates.
-- [Competency and assessment framework](docs/framework/COMPETENCY-001.md) — proposed Senior / Staff / Principal anchors.
-- [Coverage plan](docs/planning/COVERAGE-001.md) and [roadmap](docs/planning/roadmap.md).
+- [Competency and assessment framework](docs/framework/COMPETENCY-001.md) — approved v1.0 Senior / Staff / Principal anchors.
+- [Coverage plan](docs/planning/COVERAGE-001.md), [Module 1.01 draft objective ledger](docs/planning/objectives/LO-1.01.md), and [roadmap](docs/planning/roadmap.md).
 - [Initial prototype](cards/prototype/prototype.json) — the 20 cards previously discussed; illustrative, not a finished or assessed bank.
 
 ## Scope
@@ -19,7 +19,7 @@ The approach draws inspiration from STAR (Situation, Task, Action, Result) for a
 
 ## Status
 
-Initial repository bootstrap. The syllabus and prototype are present. FLASHCARD-SPEC-001 v1.0 is **approved**. The competency framework, coverage plan and roadmap remain **proposed** pending review. The detailed objective inventory, assessed module decks, scenario packs and exporters are not yet implemented.
+Initial repository bootstrap. The syllabus and prototype are present. FLASHCARD-SPEC-001 v1.0 and COMPETENCY-001 v1.0 are **approved**. COVERAGE-001 v0.2 and the Module 1.01 objective inventory are **proposed** pending review. Remaining objective inventories, assessed module decks, scenario packs and exporters are not yet implemented.
 
 ## Repository layout
 

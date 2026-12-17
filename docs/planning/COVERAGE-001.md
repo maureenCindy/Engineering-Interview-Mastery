@@ -1,10 +1,17 @@
 # COVERAGE-001 — Coverage inventory and validation plan
 
-**Status:** Proposed | **Version:** 0.1
+| Field | Value |
+|---|---|
+| Status | Proposed — review requested |
+| Version | 0.2 |
+| Date | 2026-12-18 |
+| Owner | Zaratech |
+| Baseline | SYLLABUS-001 v1.0 |
+| Related | FLASHCARD-SPEC-001 v1.0, COMPETENCY-001 v1.0 |
 
-The frozen 43-page `curriculum/Advanced_Backend_Engineering_Complete_Syllabus.pdf` is the baseline. The 68 modules are enumerated in `curriculum/syllabus-manifest.json`, and the editable catalogue retains the detailed topic groups, outcomes and practical evidence.
+## 1. Scope and integrity
 
-## Baseline scope
+The frozen 43-page `curriculum/Advanced_Backend_Engineering_Complete_Syllabus.pdf` is the authoritative baseline. The 68 modules are enumerated in `curriculum/syllabus-manifest.json`; the editable catalogue retains the detailed topics, outcomes and practical evidence. Verify the PDF digest, module IDs and source headings before using them. Never silently change the baseline or remove a source clause to achieve a higher coverage percentage.
 
 | Pillar | Module range | Count |
 |---|---|---:|
@@ -18,33 +25,96 @@ The frozen 43-page `curriculum/Advanced_Backend_Engineering_Complete_Syllabus.pd
 | Production engineering and reliability | 8.01–8.08 | 8 |
 | **Total** | | **68** |
 
-## Objective inventory
+Coding/algorithms and behavioral/leadership (tracks 09/10), low-level design and integrated interview scenarios extend the syllabus. Inventory their learning objectives and coverage separately. Cross-pillar scenarios can satisfy baseline objectives only via explicit approved mappings. These measures do not imply complete employer-specific interview coverage.
 
-For each module, split topic groups into independently assessable objectives. Assign stable identifiers, e.g. `LO-1.01-001`. Capture source topic text, page/module reference, objective statement, scope, required competency dimensions, mapped card or exercise IDs, status, review notes and exclusions rationale when needed.
+## 2. Source-to-objective decomposition
 
-Examples (illustrative only; not the complete Module 1.01 inventory):
+1. Inventory every module outcome, topic clause and practical-evidence requirement in the baseline. Retain exact fragments and PDF page/module references; assign stable source-clause IDs within the module.
+2. Decompose each clause into independently assessable learning objectives (LOs) with an observable verb, defined boundary and required competency dimensions. Split objectives if independent aspects could pass/fail separately. Related source clauses may map to one objective where the same evidence explicitly addresses both. Preserve alternative paths indicated by the syllabus (e.g. a practical exercise may choose one of two bugs).
+3. Assign stable identifiers, e.g. `LO-1.01-001`. Do not recycle approved identifiers; split/replace through a recorded revision or retirement and remap all affected assessments. The illustrative IDs from v0.1 were not an approved inventory.
+4. A technical/editorial review of decomposition must check for missing clauses, misleading subdivisions, silent exclusions, duplicated objectives, and the fit of each dimension. Record reviewer, revision, decision and rationale. Approve the inventory before claiming a denominator. If any in-scope source concept is missing, return it to draft. Out-of-scope decisions that change the baseline require explicit approval and a new baseline version; do not use discretionary exclusions to inflate coverage.
+5. Use the reviewed objectives to author flashcards and exercises, rather than writing questions first and searching for superficial matching keywords.
 
-| Objective | Module | Assessment target | Status |
-|---|---|---|---|
-| LO-1.01-001 | 1.01 | Explain visibility vs atomicity and happens-before | Draft |
-| LO-1.01-002 | 1.01 | Establish safe publication and final-field guarantees | Draft |
-| LO-1.01-003 | 1.01 | Explain legal instruction reordering and data races | Draft |
-| LO-1.01-004 | 1.01 | Diagnose false sharing and distinguish JMM from hardware | Draft |
-| LO-1.01-005 | 1.01 | Reproduce and verify unsafe publication or lost updates | Draft |
+The [Module 1.01 pilot inventory](objectives/LO-1.01.md) demonstrates this decomposition at source-clause granularity. It is a proposed inventory for review, not a set of approved cards. It includes the source outcome and practical evidence.
 
-## Definition of coverage
+## 3. Objective and assessment records
 
-Coverage = 100 × (in-scope atomic objectives with approved assessment mappings) / (total approved in-scope atomic objectives).
+The canonical machine-readable schema and validator are the next implementation task; the following is their logical contract, not an implemented schema.
 
-The denominator must be complete and reviewer-approved before a coverage percentage can be claimed. A module is not complete until the full objective inventory and mapped card/assessment review are both complete. Separate metrics track all 68 modules, per-dimension representation and the supplemental tracks. No blanket guarantee for every interview or every employer.
+### Objective record
 
-The existing 20 prototype flashcards are not approved evidence and are excluded from verified coverage. Current state: 68 module IDs inventoried, atomic objective decomposition pending, verified coverage not yet computable.
+- Stable objective ID; revision; lifecycle status (draft/reviewed/approved/retired).
+- Baseline and module ID (or separate supplemental track ID); source-clause IDs and exact source location (PDF page/module and editable catalogue).
+- Atomic, assessable statement; required dimensions from COMPETENCY-001; applicable scope/technology/version qualifiers; dependencies if necessary.
+- Review decision, rationale, reviewer and date; approved replacement/supersession if applicable.
+- Assessment mapping references (or a derived view from the mapping records). Avoid multiple independently editable sources of the same mapping truth.
 
-## Validation plan
+### Mapping record
 
-1. Freeze syllabus manifest and check PDF integrity.
-2. Review objective inventory against every topic clause, outcome and practical evidence prompt.
-3. Detect missing/duplicate IDs, dangling references, version-sensitive content and unsupported exclusions.
-4. Approve each mapping against actual answer criteria; mere keyword occurrence is insufficient.
-5. Report uncovered objectives and gaps, and block comprehensive-coverage claims until resolved.
-6. Repeat checks whenever syllabus, card, objective or rubric versions change.
+A mapping links a specific objective revision to an assessment artifact revision (rich card, exercise or scenario); include the assessed dimension(s), applicable role level(s) where meaningful, exact expected indicator or follow-up criterion, relevant technology scope, editorial and technical review decisions, reviewer/date, and independent evidence/reference where required. A mapping is invalid if it points to an unknown, retired, draft or superseded artifact/objective revision, or if its answer criteria fail to test the explicit objective.
+
+Use one canonical relationship source, validate bidirectional card/objective references or derive one view from the other. One card may cover many objectives when each is explicitly assessed. One objective may require several cards/exercises; prefer sufficient coverage to arbitrary card quotas. An integrated lab or scenario can supply a required dimension that is not well assessed by recall.
+
+## 4. Coverage rules and reporting
+
+### Source traceability
+
+For each module, every in-scope source clause must map to at least one reviewed objective. Every objective must map back to a legitimate clause (supplemental objectives map to their own approved scope). The module outcome and practical evidence must be addressed, including all mandatory parts of a practical task. This establishes a meaningful denominator rather than a goalpost that changes with the questions.
+
+### Approved learning-objective coverage
+
+For an approved, in-scope objective to be **Covered**, it must have at least one current approved assessment mapping, and the union of its current approved mappings must address all of the objective's required dimensions and scope/technology qualifiers. The mapping's actual answer indicators must substantiate the objective; a card tag or term occurrence alone does not count. An unreviewed mapping, stale revision, draft/retired artifact, missing expected indicator or unresolved contradictory technical claim does not count.
+
+**Approved objective coverage % = 100 × number of Covered objectives / total approved in-scope atomic objectives.**
+
+Report the numerator, denominator, baseline revision, and status of denominator review together. Use **Not yet computable** when the full relevant inventory is not reviewed or the denominator is zero/unestablished. Draft inventory counts and provisional gap counts may be displayed, labeled separately. Report a completed module's coverage only after that module's inventory is complete and reviewed; do not generalize a completed pilot to overall syllabus coverage.
+
+### Dimension and role representation
+
+Track understand/design/implement/diagnose/verify representation for each module from approved mappings. All five dimensions must be represented per module, or a documented, reviewer-approved cross-module/integrated assignment must provide the missing dimension under FLASHCARD-SPEC-001. Track each applicable Senior/Staff/Principal target and relevant role-level criteria separately; do not require three near-identical concept cards for every technical detail. Assess broader Staff/Principal scope through suitable design, investigation and leadership scenarios, not by relabeling recall prompts. A role-readiness score and a coverage percentage are different concepts.
+
+### Release dashboard
+
+Report at least:
+
+| Measure | Meaning |
+|---|---|
+| Source-clause traceability | Reviewed source clauses mapped to reviewed objectives / full source-clause inventory, by module. |
+| Objective coverage | Approved Covered objectives / complete approved in-scope objective inventory. |
+| Module completeness | Modules passing inventory, objective mappings, dimension representation and required practical-evidence gates / 68. |
+| Review and gaps | Draft/reviewed/approved/retired counts, uncovered objective IDs, missing dimensions/scope, dangling/stale mappings, reviewer decisions. |
+| Role and supplemental scope | Representation by role and supplemental track; separate totals and any remaining gaps. |
+
+A baseline-wide 100% claim is permitted only when all 68 module inventories are complete and approved, every current in-scope objective is Covered, module-level gates pass, and no unresolved critical gaps or inconsistent mappings remain. A release readiness decision additionally checks the separate interview tracks and export QA; do not imply 100% supplemental coverage unless those inventories and mappings independently qualify.
+
+## 5. Review workflow
+
+1. **Freeze baseline:** verify manifest checksum and module inventory.
+2. **Decompose:** produce source ledger and objective inventory. Technical/editorial reviewer checks every source clause, outcome and mandatory practical evidence; record approval.
+3. **Author:** assign focused original cards and/or exercises, reference objective IDs, preserve version-sensitive scope; include prompt-specific indicators, alternate correct approaches, follow-ups, evidence and red flags.
+4. **Technical review:** verify answer claims independently against primary documentation, tests, or sound explicit reasoning; record evidence and review revision. Technical correctness is not inferred from AI-generated text or popularity of a pattern.
+5. **Editorial/competency review:** assess question clarity, whether indicators genuinely cover the objective, role calibration, evidence mode, scope and red flags. Indicate both review outcomes; a reviewer performing both roles records both decisions.
+6. **Approve mappings:** only once objective and artifact are current and approved and the mapping has passed technical and editorial validation. Unresolved findings block approval; record accepted limitations explicitly.
+7. **Validate and report:** run structural QA; inspect semantic mapping evidence; list any uncovered objectives and missing dimensions. Do not publish coverage percentages from draft mappings.
+8. **Revalidate on change:** when the baseline, objective, card, source/technology version or rubric changes, invalidate affected approvals and require targeted re-review. Preserve prior revisions; do not silently count stale mappings.
+
+## 6. Automation and release gates
+
+The subsequent validator must detect missing/duplicate IDs, malformed records, uncovered source clauses, orphan/dangling references, target mismatch, missing version/technology scope or approval metadata, invalid lifecycle/revision references, insufficient mapped dimensions, missing practical evidence, and invalid coverage calculations. It should produce a human-readable report and machine-readable gap data, fail on invalid approved content, and prevent a declared complete release when any baseline gate fails.
+
+Structural validation is necessary, not sufficient to establish semantic correctness. A technical/editorial reviewer must inspect answer criteria and references/experiments. Exports preserve identifiers, prompt/answer semantics and material qualifiers; test representative exports for truncation, broken references and missing answer elements.
+
+## 7. Delivery approach
+
+- Start with Module 1.01. Agree on its complete source ledger and logical objective/mapping contracts, then implement the JSON schemas and basic validator.
+- Author the full pilot module in a reviewable increment. Choose card count based on the approved objectives, all five competency dimensions, and appropriate role coverage; the 68 × 5 planning floor is not a proof or fixed number of unique cards.
+- Review, verify and calibrate the pilot before generating the remaining modules. Iterate without altering approved identifiers or omitting source topics.
+- Proceed pillar by pillar, using the validation report to determine the next underserved objectives. Complete supplemental tracks and cross-pillar scenario packs, then verify releases/exports.
+
+## 8. Current state
+
+- 68 baseline module IDs inventoried.
+- One module (1.01) has a proposed source-clause ledger and objective inventory, pending review; remaining module decompositions pending.
+- The 20 existing prototype cards are illustrative, not approved or mapped assessments.
+- Integrated scenarios, formal schemas, automated coverage validator and approved mappings are not yet implemented.
+- **Verified syllabus coverage: Not yet computable.** No module is claimed complete.

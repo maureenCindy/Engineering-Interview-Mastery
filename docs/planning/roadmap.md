@@ -6,8 +6,8 @@
 - [x] Preserve the 20-question prototype from the design discussion.
 - [x] Draft flashcard specification, competency framework and coverage plan.
 - [x] Approve FLASHCARD-SPEC-001 (v1.0).
-- [ ] Review and approve COMPETENCY-001.
-- [ ] Review and approve COVERAGE-001.
+- [x] Review and approve COMPETENCY-001 (v1.0; role anchors and evidence criteria strengthened).
+- [ ] Review and approve COVERAGE-001 (proposed v0.2) and the Module 1.01 draft objective ledger.
 - [ ] Define the rich card schema, objective inventory schema and validation rules.
 - [ ] Pilot module 1.01 (JMM and safe publication): decompose, author, review, verify.
 - [ ] Approve the pilot and tune the learning experience.
