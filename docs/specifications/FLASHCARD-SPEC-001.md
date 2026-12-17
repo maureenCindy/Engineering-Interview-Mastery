@@ -2,8 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed |
-| Version | 0.1 |
+| Status | Approved |
+| Version | 1.0 |
+| Approval date | 2026-12-17 |
 | Date | 2026-12-17 |
 | Owner | Zaratech |
 | Baseline | SYLLABUS-001 v1.0 |

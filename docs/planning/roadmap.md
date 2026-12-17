@@ -5,7 +5,9 @@
 - [x] Record the complete syllabus PDF and 68-module catalogue.
 - [x] Preserve the 20-question prototype from the design discussion.
 - [x] Draft flashcard specification, competency framework and coverage plan.
-- [ ] Approve FLASHCARD-SPEC-001, COMPETENCY-001 and COVERAGE-001.
+- [x] Approve FLASHCARD-SPEC-001 (v1.0).
+- [ ] Review and approve COMPETENCY-001.
+- [ ] Review and approve COVERAGE-001.
 - [ ] Define the rich card schema, objective inventory schema and validation rules.
 - [ ] Pilot module 1.01 (JMM and safe publication): decompose, author, review, verify.
 - [ ] Approve the pilot and tune the learning experience.
