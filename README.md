@@ -1,0 +1,39 @@
+# Engineering Interview Mastery
+
+A Zaratech curriculum and competency-based preparation bank for Senior, Staff and Principal backend/software engineers, with Java 21/25, Kotlin and transferable engineering principles.
+
+## Start here
+
+- [Complete syllabus, v1.0 (PDF)](curriculum/Advanced_Backend_Engineering_Complete_Syllabus.pdf) — 43 pages, eight pillars, 68 modules and 432 suggested learning hours.
+- [Editable module catalogue](curriculum/syllabus-modules.md) — outcomes, topic groups and practical evidence from the PDF.
+- [FLASHCARD-SPEC-001](docs/specifications/FLASHCARD-SPEC-001.md) — proposed card content contract and quality gates.
+- [Competency and assessment framework](docs/framework/COMPETENCY-001.md) — proposed Senior / Staff / Principal anchors.
+- [Coverage plan](docs/planning/COVERAGE-001.md) and [roadmap](docs/planning/roadmap.md).
+- [Initial prototype](cards/prototype/prototype.json) — the 20 cards previously discussed; illustrative, not a finished or assessed bank.
+
+## Scope
+
+We aim for **100% traceability to the defined syllabus**, at atomic learning-objective level. The 68 syllabus modules are the baseline. Coding/algorithms and behavioral leadership are additional interview preparation tracks. Coverage must be demonstrated by a validated mapping; it is not implied by a card count or claimed to encompass every interview at every company.
+
+The approach draws inspiration from STAR (Situation, Task, Action, Result) for authentic past experiences; other card types use appropriate technical reasoning formats. This project is independent of Amazon and does not claim to reproduce proprietary questions or hiring rubrics.
+
+## Status
+
+Initial repository bootstrap. The syllabus and prototype are present. FLASHCARD-SPEC-001, the competency framework, the coverage plan and roadmap are **proposed** pending review. The detailed objective inventory, assessed module decks, scenario packs and exporters are not yet implemented.
+
+## Repository layout
+
+- `curriculum/`: frozen PDF, editable module catalogue, baseline manifest.
+- `docs/`: specifications, competency framework, coverage and roadmap.
+- `cards/`: 8 syllabus pillars + 2 additional interview tracks; prototype only until reviewed content is added.
+- `scenarios/`: integrated case exercises and interview loops.
+- `exports/`: planned PDF / Anki / JSON exports.
+- `tools/`: initial structural validation.
+
+Run `python3 tools/validate_bootstrap.py` to check baseline integrity, module IDs and prototype structure.
+
+## Content rules
+
+Create original interview prompts, use official public sources for technical mechanisms, disclose version-specific differences, preserve stable identifiers and do not fabricate a candidate's experience. Do not commit personal candidate answers, review histories, employer-confidential data, credentials, or private interview questions.
+
+No open-source license is granted by this initial bootstrap; licensing and publication are explicit later decisions.
