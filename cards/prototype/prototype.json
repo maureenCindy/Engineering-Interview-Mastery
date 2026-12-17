@@ -1,0 +1,107 @@
+{
+  "title": "Advanced Engineering Interview — Prototype",
+  "status": "illustrative_unreviewed",
+  "source": "Initial project design discussion, 2026-12-17; content only, no personal review data",
+  "cards": [
+    {
+      "id": "PROTOTYPE-001",
+      "front": "Why does volatile not make count++ atomic?",
+      "back": "It provides visibility and ordering, not atomicity of compound read-modify-write operations."
+    },
+    {
+      "id": "PROTOTYPE-002",
+      "front": "Why limit concurrency when using virtual threads?",
+      "back": "Database connections, CPU, memory and downstream capacity remain finite."
+    },
+    {
+      "id": "PROTOTYPE-003",
+      "front": "When would you choose a transactional outbox?",
+      "back": "When a database change and event publication must not suffer inconsistent dual writes."
+    },
+    {
+      "id": "PROTOTYPE-004",
+      "front": "A payment request times out. Can you safely assume it failed?",
+      "back": "No. Reconcile the outcome and retry only with an appropriate stable idempotency key."
+    },
+    {
+      "id": "PROTOTYPE-005",
+      "front": "How would you diagnose write skew?",
+      "back": "Reproduce concurrent transactions, identify the violated invariant and examine isolation guarantees."
+    },
+    {
+      "id": "PROTOTYPE-006",
+      "front": "Why might a JVM container be killed despite low heap usage?",
+      "back": "Native memory, direct buffers, stacks or other memory usage may exceed the container limit."
+    },
+    {
+      "id": "PROTOTYPE-007",
+      "front": "How do you investigate high p99 latency with low CPU usage?",
+      "back": "Inspect queueing, lock contention, connection pools, I/O waits and distributed traces."
+    },
+    {
+      "id": "PROTOTYPE-008",
+      "front": "Why is authentication insufficient for tenant isolation?",
+      "back": "Identity verification does not establish permission to access a particular tenant's resources."
+    },
+    {
+      "id": "PROTOTYPE-009",
+      "front": "Why can Spring transactional self-invocation bypass interception?",
+      "back": "An internal method call bypasses the transaction proxy in proxy-based transaction management."
+    },
+    {
+      "id": "PROTOTYPE-010",
+      "front": "What evidence would verify an idempotent consumer?",
+      "back": "Duplicate delivery, concurrent processing and crash-recovery tests against the business effect."
+    },
+    {
+      "id": "PROTOTYPE-011",
+      "front": "When should you prefer a modular monolith?",
+      "back": "When clear module boundaries meet requirements without unnecessary distribution and operational cost."
+    },
+    {
+      "id": "PROTOTYPE-012",
+      "front": "What makes an architecture decision defensible?",
+      "back": "Explicit requirements, alternatives, constraints, trade-offs, evidence and residual risks."
+    },
+    {
+      "id": "PROTOTYPE-013",
+      "front": "STAR: Describe a production incident you personally resolved.",
+      "back": "Context; ownership; diagnostic evidence; mitigation; verified recovery; preventative actions."
+    },
+    {
+      "id": "PROTOTYPE-014",
+      "front": "STAR: Describe a time you challenged an architectural decision.",
+      "back": "Explain the disagreement, evidence, alternatives, influence, decision and resulting impact."
+    },
+    {
+      "id": "PROTOTYPE-015",
+      "front": "STAR: Describe a significant engineering mistake you made.",
+      "back": "State your responsibility, acknowledge the error, explain recovery, impact and lessons learned."
+    },
+    {
+      "id": "PROTOTYPE-016",
+      "front": "Staff: How did you eliminate a recurring problem across multiple teams?",
+      "back": "Identify systemic causes, build alignment, establish reusable controls and measure adoption."
+    },
+    {
+      "id": "PROTOTYPE-017",
+      "front": "Principal: How would you prioritize organization-wide technical debt?",
+      "back": "Assess business risk, cost, dependencies, opportunity and migration feasibility; define outcomes."
+    },
+    {
+      "id": "PROTOTYPE-018",
+      "front": "How would you verify an AI-generated concurrency fix?",
+      "back": "Inspect mechanisms, reproduce the race independently and validate the fix under controlled contention."
+    },
+    {
+      "id": "PROTOTYPE-019",
+      "front": "What distinguishes a Staff Engineer from a Senior Engineer?",
+      "back": "Broader influence and ownership of cross-team technical outcomes, beyond individual service delivery."
+    },
+    {
+      "id": "PROTOTYPE-020",
+      "front": "What makes a STAR result compelling?",
+      "back": "Authentic measurable impact, personal contribution, supporting evidence and sustained outcomes."
+    }
+  ]
+}

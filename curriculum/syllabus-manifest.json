@@ -1,0 +1,350 @@
+{
+  "baseline": "SYLLABUS-001",
+  "version": "1.0",
+  "path": "Advanced_Backend_Engineering_Complete_Syllabus.pdf",
+  "sha256": "6256d98a78125064b939d3b6b8d9fb90c581da74d93b384c278eac74051c878b",
+  "bytes": 158755,
+  "pages": 43,
+  "modules": [
+    {
+      "module_id": "1.01",
+      "title": "Java Memory Model and safe publication",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "1.02",
+      "title": "Locks, atomic primitives and concurrent collections",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "1.03",
+      "title": "Thread pools, scheduling and bounded resources",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "1.04",
+      "title": "Virtual threads and Java structured concurrency",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "1.05",
+      "title": "CompletableFuture and asynchronous composition",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "1.06",
+      "title": "Kotlin coroutine internals and structured concurrency",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "1.07",
+      "title": "Kotlin Flow, Reactive Streams and backpressure",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "1.08",
+      "title": "Concurrency correctness and parallel performance",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "2.01",
+      "title": "Distributed systems fundamentals and consistency",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "2.02",
+      "title": "Consensus, replication and coordination",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "2.03",
+      "title": "Distributed transactions and durable workflows",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "2.04",
+      "title": "Resilience, overload and failure containment",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "2.05",
+      "title": "Caching and acceleration",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "2.06",
+      "title": "Relational transactions and storage engines",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "2.07",
+      "title": "Data modelling, distributed storage and migrations",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "2.08",
+      "title": "Messaging and event delivery",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "2.09",
+      "title": "Stream processing and event-driven data",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "2.10",
+      "title": "API design, networking and transport",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "2.11",
+      "title": "Traffic management and capacity planning",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "2.12",
+      "title": "Multi-region, tenancy and disaster resilience",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "3.01",
+      "title": "JVM memory and object model",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "3.02",
+      "title": "Garbage collection and latency",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "3.03",
+      "title": "Execution engine, bytecode and classloading",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "3.04",
+      "title": "Linux, containers and network diagnostics",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "3.05",
+      "title": "Database internals and SQL execution plans",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "3.06",
+      "title": "Persistence performance and connection pools",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "3.07",
+      "title": "Profiling and production triage toolkit",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "3.08",
+      "title": "Benchmarking, load and performance methodology",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "4.01",
+      "title": "Threat modelling and secure design",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "4.02",
+      "title": "Authentication, federation and token security",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "4.03",
+      "title": "Authorization and tenant isolation",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "4.04",
+      "title": "Application, API and input security",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "4.05",
+      "title": "Cryptography, key and secrets management",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "4.06",
+      "title": "Distributed and cloud-native security",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "4.07",
+      "title": "Software supply chain and secure delivery",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "4.08",
+      "title": "Data security, privacy, audit and incident readiness",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "5.01",
+      "title": "Advanced Java and Kotlin application design",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "5.02",
+      "title": "Spring core, configuration and Boot internals",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "5.03",
+      "title": "Spring proxying, AOP and cross-cutting concerns",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "5.04",
+      "title": "Spring transaction management",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "5.05",
+      "title": "Hibernate/JPA persistence internals",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "5.06",
+      "title": "Web execution models and integration",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "5.07",
+      "title": "Spring Security internals and application boundaries",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "5.08",
+      "title": "Resource lifecycle, integration and build engineering",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "6.01",
+      "title": "Correctness by design and state modelling",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "6.02",
+      "title": "Test strategy and maintainable automation",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "6.03",
+      "title": "Property-based, mutation and model-based testing",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "6.04",
+      "title": "Concurrency and distributed failure testing",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "6.05",
+      "title": "Fault injection and chaos engineering",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "6.06",
+      "title": "Performance and reliability verification",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "6.07",
+      "title": "Formal reasoning and architecture verification",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "6.08",
+      "title": "AI-assisted engineering, review and evidence",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "7.01",
+      "title": "Domain-driven design and business modelling",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "7.02",
+      "title": "Architectural styles, patterns and modularity",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "7.03",
+      "title": "Architectural requirements and decision-making",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "7.04",
+      "title": "End-to-end system design and capacity",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "7.05",
+      "title": "Evolutionary architecture and modernization",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "7.06",
+      "title": "Platform engineering, organizational design and ownership",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "7.07",
+      "title": "Cost-aware, sustainable and risk-aware architecture",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "7.08",
+      "title": "Staff-level technical leadership and architectural assurance",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "8.01",
+      "title": "Observability and distributed telemetry",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "8.02",
+      "title": "SRE, SLIs, SLOs and actionable alerting",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "8.03",
+      "title": "Cloud, containers and Kubernetes execution",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "8.04",
+      "title": "Delivery, configuration and infrastructure engineering",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "8.05",
+      "title": "Graceful shutdown and production change safety",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "8.06",
+      "title": "Incident management and production diagnostics",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "8.07",
+      "title": "Operational readiness, recovery and continuity",
+      "objective_status": "pending_decomposition"
+    },
+    {
+      "module_id": "8.08",
+      "title": "Capstone: accountable production engineering",
+      "objective_status": "pending_decomposition"
+    }
+  ]
+}
