@@ -1,0 +1,363 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "inventory",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "baseline",
+    "module_id",
+    "revision",
+    "status",
+    "review",
+    "pdf_page",
+    "catalogue_heading",
+    "source_clauses",
+    "objectives"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "baseline": {
+      "const": "SYLLABUS-001 v1.0"
+    },
+    "module_id": {
+      "type": "string",
+      "pattern": "^[1-8]\\.[0-9]{2}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "reviewed",
+        "approved",
+        "retired"
+      ]
+    },
+    "review": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "technical",
+            "editorial"
+          ],
+          "properties": {
+            "technical": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "decision",
+                "reviewer",
+                "date",
+                "rationale"
+              ],
+              "properties": {
+                "decision": {
+                  "enum": [
+                    "pass",
+                    "changes_requested",
+                    "pending"
+                  ]
+                },
+                "reviewer": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "rationale": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            },
+            "editorial": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "decision",
+                "reviewer",
+                "date",
+                "rationale"
+              ],
+              "properties": {
+                "decision": {
+                  "enum": [
+                    "pass",
+                    "changes_requested",
+                    "pending"
+                  ]
+                },
+                "reviewer": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "rationale": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "pdf_page": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 43
+    },
+    "catalogue_heading": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "source_clauses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(O[0-9]+|T[0-9]+\\.[0-9]+|P[0-9]+)$"
+          },
+          "kind": {
+            "enum": [
+              "outcome",
+              "topic",
+              "practical"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "revision",
+          "status",
+          "review",
+          "source_clause_ids",
+          "statement",
+          "required_dimensions",
+          "scope",
+          "practical"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^LO-[1-8]\\.[0-9]{2}-[0-9]{3}$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "$ref": "#/$defs/status"
+          },
+          "review": {
+            "$ref": "#/$defs/review"
+          },
+          "source_clause_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "required_dimensions": {
+            "$ref": "#/$defs/dimensions"
+          },
+          "scope": {
+            "$ref": "#/$defs/scope"
+          },
+          "practical": {
+            "type": "boolean"
+          }
+        }
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "review": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "technical",
+            "editorial"
+          ],
+          "properties": {
+            "technical": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "decision",
+                "reviewer",
+                "date",
+                "rationale"
+              ],
+              "properties": {
+                "decision": {
+                  "enum": [
+                    "pass",
+                    "changes_requested",
+                    "pending"
+                  ]
+                },
+                "reviewer": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "rationale": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            },
+            "editorial": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "decision",
+                "reviewer",
+                "date",
+                "rationale"
+              ],
+              "properties": {
+                "decision": {
+                  "enum": [
+                    "pass",
+                    "changes_requested",
+                    "pending"
+                  ]
+                },
+                "reviewer": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "rationale": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "reviewed",
+        "approved",
+        "retired"
+      ]
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9./_+-]*$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "understand",
+          "design",
+          "implement",
+          "diagnose",
+          "verify"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "objective_id": {
+      "type": "string",
+      "pattern": "^LO-[1-8]\\.[0-9]{2}-[0-9]{3}$"
+    },
+    "module": {
+      "type": "string",
+      "pattern": "^[1-8]\\.[0-9]{2}$"
+    },
+    "role": {
+      "enum": [
+        "Senior",
+        "Staff",
+        "Principal"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    }
+  }
+}
