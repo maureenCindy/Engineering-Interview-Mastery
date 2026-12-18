@@ -9,3 +9,5 @@ Use stable IDs, focused commits and reproducible validation. Never commit person
 ## Commit discipline
 
 Work in small, cohesive, independently reviewable commits. Separate specification changes, schema/validator changes, objective inventories, and card batches by module or logical topic; include the relevant validation or tests alongside the change they verify. Use descriptive commit messages, keep the branch in a valid state after each commit, and do not bundle unrelated work. Do not rewrite already-published history merely to split past commits.
+
+For changes to canonical inventories, schemas or rich cards, also run `python3 tools/validate_coverage.py` and `python3 -m unittest discover -s tests -v` (install `requirements-dev.txt` first). Use `--require-complete` only for the full baseline release gate; it intentionally fails while gaps remain.

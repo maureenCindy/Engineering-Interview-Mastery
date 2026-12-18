@@ -8,7 +8,8 @@ A Zaratech curriculum and competency-based preparation bank for Senior, Staff an
 - [Editable module catalogue](curriculum/syllabus-modules.md) — outcomes, topic groups and practical evidence from the PDF.
 - [FLASHCARD-SPEC-001](docs/specifications/FLASHCARD-SPEC-001.md) — approved v1.0 card content contract and quality gates.
 - [Competency and assessment framework](docs/framework/COMPETENCY-001.md) — approved v1.0 Senior / Staff / Principal anchors.
-- [Coverage plan](docs/planning/COVERAGE-001.md), [Module 1.01 draft objective ledger](docs/planning/objectives/LO-1.01.md), and [roadmap](docs/planning/roadmap.md).
+- [Coverage plan](docs/planning/COVERAGE-001.md), [Module 1.01 objective ledger](docs/planning/objectives/LO-1.01.md), [pilot review pack](docs/planning/PILOT-1.01-review.md), and [roadmap](docs/planning/roadmap.md).
+- [Module 1.01 rich deck](cards/01-concurrency/1.01) — authored technical cards, practical exercise and STAR companion; review pending.
 - [Initial prototype](cards/prototype/prototype.json) — the 20 cards previously discussed; illustrative, not a finished or assessed bank.
 
 ## Scope
@@ -19,18 +20,19 @@ The approach draws inspiration from STAR (Situation, Task, Action, Result) for a
 
 ## Status
 
-Initial repository bootstrap. The syllabus and prototype are present. FLASHCARD-SPEC-001 v1.0 and COMPETENCY-001 v1.0 are **approved**. COVERAGE-001 v0.2 and the Module 1.01 objective inventory are **proposed** pending review. Remaining objective inventories, assessed module decks, scenario packs and exporters are not yet implemented.
+The syllabus and prototype are preserved. FLASHCARD-SPEC-001 v1.0 and COMPETENCY-001 v1.0 are **approved**. COVERAGE-001 v0.3 is adopted for the pilot, pending formal review. Module 1.01 has a canonical draft inventory (25 source clauses, 26 objectives), 12 rich draft assessments, a STAR companion and a reproducible practical. All 26 draft objectives are provisionally mapped; **approved syllabus coverage is not yet computable**. Review the pilot before authoring the remaining 67 modules.
 
 ## Repository layout
 
 - `curriculum/`: frozen PDF, editable module catalogue, baseline manifest.
 - `docs/`: specifications, competency framework, coverage and roadmap.
-- `cards/`: 8 syllabus pillars + 2 additional interview tracks; prototype only until reviewed content is added.
+- `cards/`: 8 syllabus pillars + 2 additional interview tracks; prototype and first authored pilot.
 - `scenarios/`: integrated case exercises and interview loops.
 - `exports/`: planned PDF / Anki / JSON exports.
-- `tools/`: initial structural validation.
+- `coverage/` and `schemas/`: canonical inventories and rich-card contracts.
+- `tools/` and `tests/`: structural validation and regression tests.
 
-Run `python3 tools/validate_bootstrap.py` to check baseline integrity, module IDs and prototype structure.
+Run `python3 tools/validate_bootstrap.py` to check baseline integrity. Install `requirements-dev.txt`, then run `python3 tools/validate_coverage.py` for current gaps, `--json` for machine-readable results, and `python3 -m unittest discover -s tests -v` for validator tests. See the pilot review pack for the strict release gate and lab.
 
 ## Content rules
 

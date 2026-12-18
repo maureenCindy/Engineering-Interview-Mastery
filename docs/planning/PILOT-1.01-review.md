@@ -1,0 +1,40 @@
+# Pilot review pack — Module 1.01
+
+**Status:** Authored, structural QA passed; technical/editorial approval pending. This is the first review-ready module, not a finished or approved syllabus release.
+
+## Evidence
+
+- [Canonical objective inventory](../../coverage/inventories/1.01.json): 25 source clauses, 26 objectives; checked against the frozen syllabus PDF p. 4 and catalogue. The validator reconstructs catalogue wording from the ledger but does not independently extract and compare PDF page contents.
+- [Rich pilot deck](../../cards/01-concurrency/1.01): 11 technical cards and one integrated practical assessment, with question, short answer, rubric, probes, red flags, sources, version/scope, review fields, and explicit indicator-level mappings.
+- [STAR companion](../../cards/01-concurrency/1.01/STAR-practice.md): personal experience prompts for Senior, Staff and Principal, non-counting.
+- [Practical reference](../../scenarios/practical/1.01): reproducible JDK 21 lost-update exercise, fix, and happens-before diagram. 200 controlled rounds reproduced bug=1 and fix=2 on amd64; JDK 25 and Kotlin runs are not claimed.
+- [JSON schemas](../../schemas), [coverage validator](../../tools/validate_coverage.py), [tests](../../tests/test_coverage.py).
+
+## Reproduce
+
+```sh
+python3 -m pip install -r requirements-dev.txt
+python3 tools/validate_bootstrap.py
+python3 -m unittest discover -s tests -v
+python3 tools/validate_coverage.py
+python3 tools/validate_coverage.py --json
+java scenarios/practical/1.01/LostUpdate.java 200
+```
+
+The strict `--require-complete` command must fail until every baseline module qualifies. The ordinary validator succeeds with gaps if the records are structurally valid.
+
+## Review checklist
+
+- [x] Preserve PDF digest and module IDs; exact source ledger reconstruction against catalogue.
+- [x] All 26 draft objectives have proposed scope × dimension mappings; all five dimensions represented.
+- [x] Candidate-facing technical answers use mechanism-specific formats; authentic STAR companion is separate.
+- [x] Controlled lost-update reference run and automated structural checks.
+- [ ] Technical reviewer checks each indicator and reference against the mapped objective, including Kotlin/JVM qualifiers and Java 21/25 APIs; record the actual review decisions and date.
+- [ ] Editorial reviewer checks prompt focus, level calibration, scope, evidence and follow-ups; record decisions.
+- [ ] Review practical assessment with a real candidate or independent reviewer; calibrate timebox and scoring anchors.
+- [ ] Approve the denominator, current card revisions and individual mappings after findings are resolved. Set both review decisions to pass only with actual evidence; no automatic approval.
+- [ ] Re-run the validator; approve this pilot before bulk authoring the remaining modules.
+
+## Limitations
+
+The structural validator does not establish semantic correctness, reviewer identity or candidate readiness. Scope tokens describe intended assessment, not evidence of all runtime executions. All records remain draft. Supplemental tracks and cross-module integrated assignments need their own schemas and approval gates; the current validator is for baseline module-local records. Export QA is not yet implemented. No 100% approved module or syllabus coverage claim is made.

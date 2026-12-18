@@ -7,9 +7,11 @@
 - [x] Draft flashcard specification, competency framework and coverage plan.
 - [x] Approve FLASHCARD-SPEC-001 (v1.0).
 - [x] Review and approve COMPETENCY-001 (v1.0; role anchors and evidence criteria strengthened).
-- [ ] Review and approve COVERAGE-001 (proposed v0.2) and the Module 1.01 draft objective ledger.
-- [ ] Define the rich card schema, objective inventory schema and validation rules.
-- [ ] Pilot module 1.01 (JMM and safe publication): decompose, author, review, verify.
+- [x] Implement COVERAGE-001 v0.3 pilot contract; check Module 1.01 source ledger against frozen baseline.
+- [ ] Formally review and approve COVERAGE-001 and the Module 1.01 objective denominator.
+- [x] Define the rich card schema, objective inventory schema and validation rules; add structural validator and regression tests.
+- [x] Pilot module 1.01: decompose and author 12 rich assessments; provisionally map all 26 objectives; execute controlled lost-update reference practical.
+- [ ] Perform and record independent technical/editorial review of the full pilot and mappings.
 - [ ] Approve the pilot and tune the learning experience.
 - [ ] Decompose and author the remaining concurrency modules.
 - [ ] Generate the remaining seven pillars in staged, reviewed pull requests.
