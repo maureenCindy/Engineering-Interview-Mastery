@@ -76,6 +76,43 @@ class CoverageTests(unittest.TestCase):
         newer["mappings"][0].update(status="draft",review=None)
         dump(self.card_path.with_name("new.json"),newer)
         self.assertTrue(any("ineligible revision" in x for x in audit(self.root)["errors"]))
+    def test_invalid_approved_mapping_suppresses_coverage(self):
+        self.approve()
+        self.card["mappings"][0]["indicator_ids"]=["I99"]
+        r=self.result()
+        self.assertFalse(r["valid"])
+        self.assertTrue(any("indicator" in x for x in r["errors"]))
+        self.assertIsNone(r["modules"][0]["approved_covered"])
+        self.assertIsNone(r["modules"][0]["approved_denominator"])
+        self.assertIsNone(r["modules"][0]["provisionally_mapped"])
+        self.assertIsNone(r["approved_covered"])
+        self.assertFalse(r["release_complete"])
+    def test_approved_card_unknown_module_is_reported_not_crash(self):
+        self.approve()
+        self.card.update(module_id="1.02",id="P01-M02-CONCEPT-999")
+        r=self.result()
+        self.assertFalse(r["valid"])
+        self.assertTrue(any("absent inventory" in x for x in r["errors"]))
+        self.assertFalse(r["release_complete"])
+    def test_practical_artifact_must_be_relative(self):
+        o=next(o for o in self.inv["objectives"] if o["id"]=="LO-1.01-005")
+        self.card["objective_ids"]=[o["id"]]
+        self.card["competency_dimensions"]=["diagnose"]
+        self.card["evidence_mode"]="practical"
+        self.card["type"]="DIAGNOSE"
+        self.card["id"]="P01-M01-DIAGNOSE-999"
+        self.card["mappings"][0].update(objective_id=o["id"],objective_revision=o["revision"],dimensions=["diagnose"],scope=o["scope"])
+        self.card["technology_scope"]=o["scope"]
+        self.card["practical_artifact"]=str(self.inv_path)
+        r=self.result()
+        self.assertTrue(any("unsafe practical artifact" in x for x in r["errors"]))
+        self.assertIsNone(r["modules"][0]["provisionally_mapped"])
+    def test_invalid_inventory_suppresses_counts(self):
+        self.inv["source_clauses"][1]["text"]="Visibility"
+        r=self.result()
+        self.assertFalse(r["valid"])
+        self.assertIsNone(r["modules"][0]["reviewed_source_clauses"])
+        self.assertIsNone(r["modules"][0]["provisionally_mapped"])
     def test_duplicate_json_key(self):
         self.write();self.card_path.write_text('{"id":1,"id":2}')
         self.assertTrue(any("duplicate JSON key" in x for x in audit(self.root)["errors"]))

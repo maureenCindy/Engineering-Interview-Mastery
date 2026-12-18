@@ -117,12 +117,15 @@ def audit(root=ROOT):
             fail(f"{m}: source gaps: {sorted(clauses.keys()-used)}")
 
     cards = {}
+    invalid_cards = set()
     for p, c in records((root / "cards").glob("0[1-8]-*/**/*.json"), "card"):
         cid = c["id"]
         version = (cid, c["revision"])
         if version in cards:
             fail(f"{cid}: duplicate artifact revision")
+            invalid_cards.add(version)
             continue
+        start_errors = len(errors)
         cards[version] = c
         m = c["module_id"]
         prefix = f"P0{m[0]}-M{m[2:]}-{c['type']}-"
@@ -144,9 +147,12 @@ def audit(root=ROOT):
         if set(c["objective_ids"]) != {mp["objective_id"] for mp in c["mappings"]}:
             fail(f"{cid}: objective index mismatch")
         if c["evidence_mode"] == "practical":
-            artifact = root / c.get("practical_artifact", "")
-            if not artifact.resolve().is_relative_to(root.resolve()) or not artifact.is_file():
+            relative = Path(c.get("practical_artifact", ""))
+            artifact = root / relative
+            if relative.is_absolute() or not artifact.resolve().is_relative_to(root.resolve()) or not artifact.is_file():
                 fail(f"{cid}: missing or unsafe practical artifact")
+        if len(errors) != start_errors:
+            invalid_cards.add(version)
 
     latest = {}
     for cid, rev in cards:
@@ -160,8 +166,10 @@ def audit(root=ROOT):
         indicator_ids = {i["id"] for i in c["expected_indicators"]}
         seen_mapping = set()
         for mp in c["mappings"]:
+            start_errors = len(errors)
             oid = mp["objective_id"]
             o = objectives.get(oid)
+            inv = inventory.get(c["module_id"])
             label = f"{cid}@{rev} -> {oid}"
             check_review(mp, label)
             if oid in seen_mapping:
@@ -185,14 +193,17 @@ def audit(root=ROOT):
                 fail(f"{label}: level mismatch")
             if o["practical"] and c["evidence_mode"] != "practical":
                 fail(f"{label}: practical objective mapped to non-practical card")
-            if mp["status"] == "approved" and (not current or not approved(c) or not approved(o) or not approved(inventory[c["module_id"]])):
+            if mp["status"] == "approved" and (not current or not approved(c) or not approved(o) or inv is None or not approved(inv)):
                 fail(f"{label}: approved mapping has ineligible revision or inventory/artifact/objective")
+            # Never accumulate a structurally invalid mapping or artifact, even provisionally.
+            if len(errors) != start_errors or (cid, rev) in invalid_cards:
+                continue
             if not current or o["status"] == "retired" or mp["status"] == "retired":
                 continue
             coverage_pairs = {(d,s) for d in mp["dimensions"] for s in mp["scope"]}
             proposed[oid] |= coverage_pairs
             proposed_roles[c["module_id"]] |= set(mp["levels"])
-            if approved(mp) and approved(c) and approved(o) and approved(inventory[c["module_id"]]):
+            if approved(mp) and approved(c) and approved(o) and inv is not None and approved(inv):
                 pairs[oid] |= coverage_pairs
                 roles[c["module_id"]] |= set(mp["levels"])
 
@@ -216,20 +227,20 @@ def audit(root=ROOT):
         dimensions = {d for o in active for d,s in pairs[o["id"]]}
         provisional_dimensions = {d for o in active for d,s in proposed[o["id"]]}
         clauses = {c["id"] for c in inv["source_clauses"]}
-        reviewed_clauses = {cl for o in active if approved(o) for cl in o["source_clause_ids"]}
+        reviewed_clauses = {cl for o in active if approved(inv) and approved(o) for cl in o["source_clause_ids"]}
         num = len(active)-len(gap)
         complete = denom_ready and not gap and dimensions == DIMENSIONS and roles[m] == LEVELS and reviewed_clauses == clauses
-        report.append({"module_id":m,"inventory_status":inv["status"],"source_clauses":len(clauses),"reviewed_source_clauses":len(reviewed_clauses),"objectives":len(active),
-                       "provisionally_mapped":len(active)-len(provisional_gap),"provisional_gaps":provisional_gap,
-                       "approved_covered":num,"approved_denominator":len(active) if denom_ready else None,
+        report.append({"module_id":m,"inventory_status":inv["status"],"source_clauses":len(clauses),"reviewed_source_clauses":len(reviewed_clauses) if not errors else None,"objectives":len(active),
+                       "provisionally_mapped":len(active)-len(provisional_gap) if not errors else None,"provisional_gaps":provisional_gap,
+                       "approved_covered":num if not errors else None,"approved_denominator":len(active) if denom_ready and not errors else None,
                        "approved_percent":100*num/len(active) if denom_ready and not errors else None,
                        "approved_gaps":gap,"missing_dimensions":sorted(DIMENSIONS-dimensions),
                        "provisional_dimensions":sorted(provisional_dimensions),"approved_roles":sorted(roles[m]),
                        "provisional_roles":sorted(proposed_roles[m]),"complete":bool(complete and not errors)})
     all_ready = not errors and all(r.get("approved_denominator") for r in report)
     denominator = sum(r["approved_denominator"] for r in report) if all_ready else None
-    covered = sum(r.get("approved_covered",0) for r in report)
-    return {"baseline":f"{manifest['baseline']} v{manifest['version']}", "errors":errors,
+    covered = sum(r.get("approved_covered",0) for r in report) if not errors else None
+    return {"baseline":f"{manifest['baseline']} v{manifest['version']}", "valid":not errors, "errors":errors,
             "modules_total":len(modules),"inventories_present":len(inventory),
             "complete_modules":sum(r["complete"] for r in report),"current_cards":sum(c["status"]!="retired" and rev==latest[cid] for (cid,rev),c in cards.items()),
             "lifecycle_counts":{"inventories":dict(collections.Counter(i["status"] for i in inventory.values())),
@@ -255,12 +266,15 @@ def main():
         print(json.dumps(report,indent=2))
     else:
         print(f"{report['baseline']}: {report['inventories_present']}/{report['modules_total']} inventories; {report['complete_modules']} complete modules; {report['current_cards']} current cards")
-        print("Approved coverage:", report["approved_percent"] if report["approved_percent"] is not None else "Not yet computable")
+        print("Approved coverage:", report["approved_percent"] if report["approved_percent"] is not None else ("Not yet computable" if report["valid"] else "Invalid records — coverage not reportable"))
         for m in report["modules"]:
             if m["inventory_status"] != "missing":
-                print(f"Module {m['module_id']}: {m['provisionally_mapped']}/{m['objectives']} provisionally mapped; {m['approved_covered']} approved covered; inventory={m['inventory_status']}")
+                if report["valid"]:
+                    print(f"Module {m['module_id']}: {m['provisionally_mapped']}/{m['objectives']} provisionally mapped; {m['approved_covered']} approved covered; inventory={m['inventory_status']}")
+                else:
+                    print(f"Module {m['module_id']}: coverage counts suppressed; inventory={m['inventory_status']}")
                 if m["provisional_gaps"]:
-                    print("  Provisional gaps:", ", ".join(m["provisional_gaps"]))
+                    print("  Provisional gaps:" if report["valid"] else "  Diagnostic gaps (invalid dataset):", ", ".join(m["provisional_gaps"]))
         for error in report["errors"]:
             print("ERROR:",error)
     return int(bool(report["errors"] or (args.require_complete and not report["release_complete"])))
