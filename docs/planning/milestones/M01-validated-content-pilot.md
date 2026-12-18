@@ -4,7 +4,7 @@
 |---|---|
 | Milestone | M01 |
 | Specification revision | 1.0 |
-| Status | In progress — M01-D01–D03 complete; M01-D04 author preparation complete, independent trial pending |
+| Status | In progress — M01-D01–D03 complete; D04 open (independent trial pending); D05 preparation in parallel, approval blocked |
 | Dependencies | M00 complete |
 | Owner | Zaratech product owner |
 | Target date | Not committed; estimate after review |
@@ -38,6 +38,10 @@ Establish the quality and authoring standard for all subsequent curriculum modul
 
 [Practical and learning calibration evidence](../reviews/M01-D04-practical-and-learning-calibration.md): prompt-only candidate pack, separate reviewer runbook, blank anonymized findings form, 21 passing Python regression tests, author-run controlled/stress and isolated negative-control checks (bad oracle, worker exception and worker timeout rejected). Actual independent trial, timings and calibration decisions remain pending; do not mark D04 complete.
 
+### Sequencing decision — 2026-12-18
+
+The product owner asked to keep D04 open and proceed. Proceed with reversible D05 preparation in parallel: current-revision technical delta and semantic mapping pre-review, draft corrections, review packet and structural QA. This is not a waiver, completion of D04, or authorization to promote any card/mapping or declare pilot acceptance. A consenting independent trial/walkthrough, actual calibration findings and timing/anchor decisions remain mandatory before D05 approval. If the trial changes an assessment, re-review the resulting revision and regenerate its candidate pack before approval. D06 and M02 remain gated. No calendar deadline or participant is assumed.
+
 ## 3. Deliverables
 
 | ID | Deliverable | Acceptance evidence |
@@ -45,8 +49,8 @@ Establish the quality and authoring standard for all subsequent curriculum modul
 | M01-D01 (complete) | Approved coverage rules and pilot source inventory | [COVERAGE-001](../COVERAGE-001.md) and [objective ledger](../objectives/LO-1.01.md) checked against actual frozen PDF p. 4 and catalogue. Review denominator, every clause, practical alternatives and dimension × scope requirements. Record actual decisions with revision/date/rationale. If review finds an omission, update the reviewed denominator and mappings; 26 was the initial draft count; M01-D01 approved 27, not a fixed quota. |
 | M01-D02 (complete) | Technical review of rich assessments | Inspect each prompt, answer, exact expected indicator, references/version scope, failure cases, red flags and verification limits. Verify API/spec claims against primary sources. Execute practical reference where applicable; document untested environments. Resolve blockers. |
 | M01-D03 (complete) | Editorial/competency review and role calibration | Check clarity, answer discrimination, suitable Senior/Staff/Principal probes, all five dimensions, authentic STAR framing, alternate valid paths and evidence modes. No role inference from recall alone. |
-| M01-D04 (independent trial pending) | Calibrated practical and learning workflow | Review/test the candidate task, reproduction, fix, happens-before diagram, oracle, bounded failure handling and limitations. Trial the pack with a representative learner or independent reviewer; record consented/anonymized usability findings, timebox and calibration decisions, not private answers. |
-| M01-D05 | Approved inventory, artifacts and individual mappings | Record actual technical/editorial approvals of current revisions, inspect semantic indicator-to-objective coverage and validate all required dimensions/scope/roles/practical gates. Store governed review metadata, not private review histories. |
+| M01-D04 (open — independent trial pending) | Calibrated practical and learning workflow | Review/test the candidate task, reproduction, fix, happens-before diagram, oracle, bounded failure handling and limitations. Trial the pack with a representative learner or independent reviewer; record consented/anonymized usability findings, timebox and calibration decisions, not private answers. |
+| M01-D05 (preparation only — approval blocked by D04) | Approved inventory, artifacts and individual mappings | Record actual technical/editorial approvals of current revisions, inspect semantic indicator-to-objective coverage and validate all required dimensions/scope/roles/practical gates. Store governed review metadata, not private review histories. |
 | M01-D06 | Acceptance report and reusable module template | Update the pilot review pack with decision evidence, issue resolutions, validator output, accepted limitations and calibrated author/review workflow. Product owner explicitly accepts the pilot before next-module bulk authoring. |
 
 ## 4. Definition of done

@@ -5,7 +5,7 @@
 | Date | 2026-12-18 |
 | Dependency | M01-D03 editorial findings accepted by product owner for snapshot f6fd703 |
 | Module | 1.01 — Java Memory Model and Safe Publication |
-| Status | Author rehearsal and calibration kit complete; independent human trial and calibration decision pending |
+| Status | Open — author rehearsal and calibration kit complete; independent human trial and calibration decision pending |
 | Scope | 12 current draft assessment prompts, STAR companion, VERIFY-002 r4 reference and practical trial procedure |
 | Decision | Prepared for an actual consenting learner or independent reviewer. D04 not complete until that trial and decisions are recorded. |
 
@@ -105,10 +105,15 @@ The rehearsal helper needs no remote service; it creates temporary folders and i
 | D04-03 | Reference result handling should discriminate bad oracle, worker failure and timed-out worker. | All isolated negative controls rejected as designed; no permanent reference modification. |
 | D04-04 | Candidate difficulty, actual timebox, task clarity, role-probe and rubric consistency cannot be inferred from author run. | **Pending independent trial.** Retain proposed timing as hypothesis, not measured calibration. |
 | D04-05 | Java 25 and Kotlin execution not available in author environment; ARM not tested. | Pending human limitation decision / additional JDK 25 reproduction. No runtime claim for these environments. Kotlin practical execution is not mandated by the Java-only practical scope. |
-| D04-06 | Actual consented/anonymized findings, calibration decisions and independent evidence have not been supplied. | **Pending.** Do not mark D04 complete or proceed to D05 until actual evidence exists. |
+| D04-06 | Actual consented/anonymized findings, calibration decisions and independent evidence have not been supplied. | **Pending.** Do not mark D04 complete or proceed to D05 approval until actual evidence exists. |
 
 ## 5. Independent trial required
 
 The owner or a consenting representative engineer/independent reviewer must execute the [trial runbook](../../../scenarios/practical/1.01/calibration/REVIEWER.md) and supply an authorized anonymized summary of observed workflow, actual timings (or unknown), errors/ambiguities, rubric discrimination, environment and resulting retain/change/retest decisions. The blank template is not evidence. If the owner has already reviewed answers, an informed independent walkthrough is valid but must not claim blind learner difficulty. If a material finding requires revised prompts or rubrics, increment affected revisions and re-review before approving them. The actual trial and decision are not yet performed; author checks and product owner approval of preparation do not substitute for them.
 
 No changes to frozen PDF, inventory, card revisions or mappings. 27/27 provisional objective mapping; 0/27 approved covered; 0/68 complete modules; full syllabus denominator not yet computable. Targeted technical delta review of D03 and canonical approval remain pending for D05. No M02 authoring before M01 acceptance.
+
+
+## 6. Open-item decision — 2026-12-18
+
+The product owner asked to mark the independent trial open and proceed to the next work. Keep D04 open instead of closing or waiving it. Start D05 **preparation** in parallel only (technical-delta/mapping audit, proposed corrections and review materials). The actual trial, calibration decision and applicable runtime-limitation decision remain acceptance blockers for D05 approval, D06 and M02. The trial owner is the product owner; a participant or independent reviewer/date has not been confirmed. Regenerate the candidate pack if draft assessments change, and record the exact snapshot actually trialed. Existing D04 author results describe the original tested snapshot, not future changed content.
