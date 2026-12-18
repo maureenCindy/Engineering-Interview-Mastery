@@ -2,14 +2,16 @@
 
 A Zaratech curriculum and competency-based preparation bank for Senior, Staff and Principal backend/software engineers, with Java 21/25, Kotlin and transferable engineering principles.
 
-## Product planning (proposed for review)
+## Product planning (approved)
 
 - [VISION-001 — Product vision](docs/product/VISION-001.md): content-first engineering mastery programme and long-term platform vision.
 - [PERSONAS-001 — Target audience and learner personas](docs/product/PERSONAS-001.md): Senior, Staff and Principal candidates, needs and journey.
 - [PRODUCT-SPEC-001 — Product requirements](docs/specifications/PRODUCT-SPEC-001.md): staged scope, requirements, acceptance and privacy boundaries.
 - [CONTENT-STRATEGY-001 — Content development and release strategy](docs/planning/CONTENT-STRATEGY-001.md): objective-led authoring, review gates and release plan.
 
-The new product documents are proposed. They do not change the frozen syllabus, mark the pilot approved, commit to a platform build or establish a commercial model. Review them and the Module 1.01 pilot before authoring the remaining modules.
+- [MILESTONE-PLAN-001 — Product and project milestones](docs/planning/MILESTONE-PLAN-001.md): approved M00–M06 structure and acceptance gates; [individual milestone specifications](docs/planning/milestones).
+
+Product documents and milestone structure were approved by the product owner on 2026-12-18. M00 is complete; **M01 — Validated Content Pilot** is active. This approval does not change the frozen syllabus, mark COVERAGE-001 or the pilot approved, commit to a platform build or establish a commercial model. Complete M01 acceptance before authoring further modules.
 
 ## Start here
 
@@ -34,7 +36,7 @@ The syllabus and prototype are preserved. FLASHCARD-SPEC-001 v1.0 and COMPETENCY
 ## Repository layout
 
 - `curriculum/`: frozen PDF, editable module catalogue, baseline manifest.
-- `docs/`: specifications, competency framework, coverage and roadmap.
+- `docs/`: approved product planning, specifications, competency framework, coverage, milestone plan and roadmap.
 - `cards/`: 8 syllabus pillars + 2 additional interview tracks; prototype and first authored pilot.
 - `scenarios/`: integrated case exercises and interview loops.
 - `exports/`: planned PDF / Anki / JSON exports.

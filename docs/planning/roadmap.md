@@ -1,23 +1,58 @@
 # Delivery roadmap
 
-**Status:** Proposed. Work in reviewed increments; do not label a draft as complete.
+**Status:** Adopted milestone structure; work in reviewed increments. Individual [milestone specifications](milestones/) govern status and acceptance. The [approved milestone plan](MILESTONE-PLAN-001.md) governs dependencies, scope and release gates. This working checklist records known current state, not a second approval mechanism.
 
-- [x] Record the complete syllabus PDF and 68-module catalogue.
-- [x] Preserve the 20-question prototype from the design discussion.
-- [x] Draft flashcard specification, competency framework and coverage plan.
-- [x] Approve FLASHCARD-SPEC-001 (v1.0).
-- [x] Review and approve COMPETENCY-001 (v1.0; role anchors and evidence criteria strengthened).
-- [x] Implement COVERAGE-001 v0.3 pilot contract; check Module 1.01 source ledger against frozen baseline.
-- [ ] Formally review and approve COVERAGE-001 and the Module 1.01 objective denominator.
-- [x] Define the rich card schema, objective inventory schema and validation rules; add structural validator and regression tests.
-- [x] Pilot module 1.01: decompose and author 12 rich assessments; provisionally map all 26 objectives; execute controlled lost-update reference practical.
-- [ ] Perform and record independent technical/editorial review of the full pilot and mappings.
-- [ ] Approve the pilot and tune the learning experience.
-- [ ] Decompose and author the remaining concurrency modules.
-- [ ] Generate the remaining seven pillars in staged, reviewed pull requests.
-- [ ] Build coding/algorithms and behavioral/leadership supplemental tracks.
-- [ ] Develop integrated scenario packs for diagnosis, system design, architecture review, AI-generated PRs.
-- [ ] Verify 100% syllabus objective traceability and report additional-track coverage separately.
-- [ ] Build exporters for print, Anki and interoperable JSON; validate exports.
-- [ ] Design mock interview loops for Senior, Staff and Principal candidates.
-- [ ] Decide on licensing, release process and whether to build a separate interactive platform.
+## M00 — Product Definition (complete)
+
+- [x] Record and approve VISION-001, PERSONAS-001, PRODUCT-SPEC-001 and CONTENT-STRATEGY-001 v1.0.
+- [x] Record product-owner approval dated 2026-12-18; approve the milestone structure.
+
+## M01 — Validated Content Pilot (active)
+
+- [x] Record frozen syllabus PDF, 68-module catalogue and illustrative 20-question prototype.
+- [x] Approve FLASHCARD-SPEC-001 v1.0 and COMPETENCY-001 v1.0.
+- [x] Implement COVERAGE-001 v0.3 pilot contract; check Module 1.01 ledger against frozen baseline.
+- [x] Define rich-card / inventory schemas; structural validator and regression tests.
+- [x] Author Module 1.01 12 draft assessments and provisional mappings for all 26 draft objectives; execute controlled lost-update reference practical on JDK 21.
+- [ ] M01-D01: Formally review and approve COVERAGE-001 and complete Module 1.01 objective denominator.
+- [ ] M01-D02–D04: Independently review technical/editorial criteria, scope, reference evidence, role calibration and practical/learner trial.
+- [ ] M01-D05: Resolve findings, record actual approvals and validate 100% approved pilot coverage.
+- [ ] M01-D06: Complete pilot review pack; obtain explicit owner acceptance and authorize M02.
+
+## M02 — Minimum Viable Learning Product
+
+- [ ] Decompose, author, verify and approve remaining seven concurrency modules (1.02–1.08).
+- [ ] Assemble all eight approved modules with practical, STAR, representative design/mock practice and role-based study guide.
+- [ ] Approve license/scope, validate selected learning format and manifest, trial with learners, resolve blocking findings and accept pack release. Re-estimate effort.
+
+## M03 — Complete Technical Curriculum
+
+- [ ] M03.1: Modules 2.01–2.12, distributed systems, data and networking.
+- [ ] M03.2: Modules 3.01–3.08, JVM, SQL and performance.
+- [ ] M03.3: Modules 4.01–4.08, security.
+- [ ] M03.4: Modules 5.01–5.08, framework and persistence.
+- [ ] M03.5: Modules 6.01–6.08, correctness and verification.
+- [ ] M03.6: Modules 7.01–7.08, software architecture and evolution.
+- [ ] M03.7: Modules 8.01–8.08, production engineering and reliability.
+- [ ] Approve each module/pillar; verify 100% approved baseline objective coverage, 68 complete modules and full baseline gates; accept baseline release.
+
+## M04 — Complete Interview Preparation Programme
+
+- [ ] Approve supplemental scope, separate inventories and cross-module mapping contract before claiming credit.
+- [ ] Develop coding/algorithms, LLD, authentic behavioral/leadership and integrated design, diagnosis, architecture and AI-generated-code review scenario packs.
+- [ ] Calibrate Senior, Staff and Principal mock interview loops and evidence-linked gaps.
+- [ ] Verify independent supplemental coverage and export QA for print/PDF, Anki and interoperable JSON; accept complete content release (requires M03).
+
+## M05 — Interactive Learning Platform MVP (conditional; may overlap M03/M04 after M02)
+
+- [ ] Approve platform investment/go-no-go and separate implementation/architecture, privacy/security, accessibility and operations specifications.
+- [ ] Build and validate canonical content ingestion and candidate learning journeys, private data safeguards and MVP operational checks.
+- [ ] Accept MVP with exact content scope and known limitations.
+
+## M06 — Production and Commercial Launch
+
+- [ ] Complete M03/M04/M05 acceptance gates and full product end-to-end QA.
+- [ ] Approve licensing, commercial decision, production deployment/security/privacy/accessibility, operations and maintenance/support.
+- [ ] Record launch go/no-go and release decision.
+
+Dates are not committed. Estimate workload after M01/M02 actual author/review effort and learner feedback.
