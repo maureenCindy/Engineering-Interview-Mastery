@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-CONCEPT-004",
-  "revision": 2,
+  "revision": 3,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -15,10 +15,10 @@
     "Senior"
   ],
   "level_expectations": {
-    "Senior": "Explain the mechanism accurately and identify the consequential service-level risk."
+    "Senior": "I01–I02: distinguish per-location coherence from inter-location ordering and hardware barriers from Java happens-before. I03 tests cross-architecture reasoning; do not assert a mandated instruction or cache flush."
   },
   "evidence_mode": "recall",
-  "prompt": "What does CPU cache coherence guarantee, and why do hardware memory barriers still matter for Java concurrent code?",
+  "prompt": "Explain why a CPU’s cache coherence alone does not guarantee Java-level ordering across two independently accessed locations. What role can hardware memory barriers play, and what depends on the CPU/JVM implementation?",
   "recall_answer": "Coherence coordinates observations of the same cache location, not a global order of all memory operations. Hardware barriers constrain ordering; JVMs implement language semantics using architecture-appropriate mechanisms.",
   "answer_framework": [
     "Differentiate coherence, consistency and language-level guarantees.",

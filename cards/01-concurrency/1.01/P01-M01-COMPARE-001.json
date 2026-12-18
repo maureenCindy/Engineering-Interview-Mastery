@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-COMPARE-001",
-  "revision": 2,
+  "revision": 3,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -15,10 +15,10 @@
     "Senior"
   ],
   "level_expectations": {
-    "Senior": "Explain the mechanism accurately and identify the consequential service-level risk."
+    "Senior": "I01 (design): compare all four access modes and justify the chosen protocol under the one-shot assumption; I02 (understand): explain fence ordering and limitations. I03 tests reuse/reset, not merely a stronger fence."
   },
   "evidence_mode": "hypothetical",
-  "prompt": "A single producer writes payload then sets a ready flag once; a consumer proceeds only after observing true. Choose among VarHandle plain, opaque, acquire/release and volatile modes and explain when fences help.",
+  "prompt": "Hypothetical: a producer writes a payload, then sets one ready flag once; a consumer reads the payload only after it observes true. The payload is not changed after publication. Compare VarHandle plain, opaque, acquire/release and volatile modes, choose a valid handoff and distinguish full, acquire and release fences from the handoff itself.",
   "recall_answer": "Use release on the ready write and matching acquire on the read, or volatile accesses for a stronger order. Plain/opaque alone do not establish the needed ordering of payload; a fence by itself is not a handoff.",
   "answer_framework": [
     "Assume one publication, one immutable payload after ready=true, no reuse/reset, and compatible VarHandle access modes.",
@@ -41,7 +41,7 @@
   ],
   "follow_ups": [
     {
-      "prompt": "How does resetting the ready flag affect your reasoning?",
+      "prompt": "Now the producer wants to reset ready and reuse the payload. What assumption fails, and what coordination would you add?",
       "indicator_ids": [
         "I03"
       ]

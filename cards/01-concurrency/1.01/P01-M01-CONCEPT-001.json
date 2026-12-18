@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-CONCEPT-001",
-  "revision": 3,
+  "revision": 4,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -16,10 +16,10 @@
     "Senior"
   ],
   "level_expectations": {
-    "Senior": "Explain the mechanism accurately and identify the consequential service-level risk."
+    "Senior": "I01–I03: distinguish the three guarantees, identify the conflicting plain accesses and demonstrate a two-worker lost update under volatile in both Java and Kotlin/JVM. Explain the volatile ordering edge and the limit to backing-field operations; I04 probes a proposed sleep workaround."
   },
   "evidence_mode": "recall",
-  "prompt": "Two Java workers increment a shared int, first plain and then volatile. Repeat the reasoning for a Kotlin/JVM Int backing field, plain and annotated with kotlin.concurrent.Volatile. Distinguish visibility, atomicity, ordering and the effect on the compound increment.",
+  "prompt": "Two workers each execute count++ from zero, without any other coordination: first on a plain Java int field, then on a volatile int field. Compare visibility, atomicity and ordering, identify the plain-field conflict, and explain the corresponding plain and @Volatile Kotlin/JVM Int backing-field cases (kotlin.concurrent.Volatile).",
   "recall_answer": "Volatile accesses are individually atomic and provide visibility/ordering, not atomic read-add-write. Plain unordered conflicting accesses constitute a data race; two volatile increments can still lose an update. Kotlin/JVM backing fields follow the same rules.",
   "answer_framework": [
     "Separate visibility, atomicity and ordering.",
@@ -46,7 +46,7 @@
   ],
   "follow_ups": [
     {
-      "prompt": "Would a sleep between read and write fix it?",
+      "prompt": "A teammate proposes Thread.sleep between the read and write. Would that preserve the invariant? Explain.",
       "indicator_ids": [
         "I04"
       ]

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-IMPLEMENT-002",
-  "revision": 2,
+  "revision": 3,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -14,10 +14,10 @@
     "Senior"
   ],
   "level_expectations": {
-    "Senior": "Explain the mechanism accurately and identify the consequential service-level risk."
+    "Senior": "I01: preserve the nonnegative balance for valid positive amounts and all writers, show the check/update race and a valid CAS retry or one shared critical section in Java/Kotlin-JVM. Identify a two-request regression oracle. I02 tests contention/fairness; pseudocode demonstrates reasoning, not an executed implementation."
   },
   "evidence_mode": "hypothetical",
-  "prompt": "A service checks balance.get() >= amount and then calls balance.addAndGet(-amount). Two requests arrive concurrently. Repair the invariant that a nonnegative balance never goes below zero.",
+  "prompt": "Hypothetical: an integer AtomicInteger balance is 100; two requests each debit 80 using if (balance.get() >= amount) balance.addAndGet(-amount). Show the failing interleaving, then write a corrected CAS loop or equivalent lock-based pseudocode that preserves a nonnegative balance. State the expected outcome when the two requests race and how the same repair applies to Kotlin/JVM.",
   "recall_answer": "Separately atomic calls do not make check-and-decrement atomic. Validate the amount, then use a CAS loop against the observed balance or hold one lock around the entire decision and update.",
   "answer_framework": [
     "State amount > 0 and balance >= 0, with appropriate numeric limits.",
@@ -36,7 +36,7 @@
   ],
   "follow_ups": [
     {
-      "prompt": "Does an atomic implementation guarantee fairness?",
+      "prompt": "Under heavy contention, must every request eventually succeed or be rejected by a nonnegative-balance CAS loop? What would you check?",
       "indicator_ids": [
         "I02"
       ]

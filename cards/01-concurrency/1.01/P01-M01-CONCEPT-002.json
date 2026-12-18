@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-CONCEPT-002",
-  "revision": 3,
+  "revision": 4,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -17,11 +17,11 @@
     "Senior"
   ],
   "level_expectations": {
-    "Senior": "Explain the mechanism accurately and identify the consequential service-level risk."
+    "Senior": "I01, I02, I03 and I05: derive the SC ordering contradiction, explain the JMM limit and separate a permitted compiler transformation from a possible CPU effect. I04 tests the changed volatile-field case. Do not infer a physical trace."
   },
   "evidence_mode": "recall",
-  "prompt": "Initially x=y=0 with plain Java fields. T1 writes x=1 then reads y; T2 writes y=1 then reads x. Can both reads return zero? Explain the separate roles of a compiler/JIT transformation and the CPU memory system; define sequential consistency.",
-  "recall_answer": "Zero/zero is permitted for this racy program but not under sequential consistency. JIT transformations and hardware store buffering can change observable ordering within JMM constraints; neither is a required physical trace.",
+  "prompt": "Initially x=y=0 (plain Java fields). T1: x=1; r1=y. T2: y=1; r2=x. No other synchronization. Can r1=r2=0? Define sequential consistency, then separately explain a possible compiler/JIT transformation and an architecture-qualified CPU memory-system mechanism.",
+  "recall_answer": "Zero/zero is permitted for this racy program but not under sequential consistency (one total order preserving each thread’s program order). Correctly synchronized Java programs have SC behavior. Compiler transformations and CPU store buffering are separate possible explanations, not required physical traces.",
   "answer_framework": [
     "Derive the cyclic ordering contradiction for zero/zero under a sequentially consistent total order.",
     "For compiler/JIT, consider moving an independent plain load before a plain store when legal under intra-thread and JMM constraints; distinguish this from hardware effects.",

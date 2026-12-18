@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-CONCEPT-003",
-  "revision": 2,
+  "revision": 3,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -15,10 +15,10 @@
     "Senior"
   ],
   "level_expectations": {
-    "Senior": "Explain the mechanism accurately and identify the consequential service-level risk."
+    "Senior": "I01–I02: show the program-order and same-monitor edges for Java and Kotlin/JVM; explain why 42 follows under the given assumptions and why N is insufficient. I03 tests an alternate join/start path."
   },
   "evidence_mode": "recall",
-  "prompt": "A writer sets payload=42 under monitor M; a reader later acquires M and reads payload. Draw the ordering edges. What if the reader synchronizes on N instead?",
+  "prompt": "A writer assigns payload=42 while holding monitor M. After it releases M, a reader acquires M and reads payload; there are no intervening writes. Draw the happens-before chain for Java and Kotlin/JVM synchronized(M). Contrast what the reader can infer if it instead acquires unrelated monitor N.",
   "recall_answer": "The write precedes unlock(M); that release orders a later lock(M); the reader follows acquisition. Transitivity gives visibility. An unrelated monitor does not establish this edge.",
   "answer_framework": [
     "Identify program order within each thread.",
@@ -41,7 +41,7 @@
   ],
   "follow_ups": [
     {
-      "prompt": "What if the reader starts after the writer has joined?",
+      "prompt": "Suppose the main thread joins the writer and only then starts the reader. Which ordering edges now matter?",
       "indicator_ids": [
         "I03"
       ]

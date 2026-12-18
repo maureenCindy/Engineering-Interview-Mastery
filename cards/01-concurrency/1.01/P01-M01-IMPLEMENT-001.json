@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-IMPLEMENT-001",
-  "revision": 2,
+  "revision": 3,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -15,10 +15,10 @@
     "Senior"
   ],
   "level_expectations": {
-    "Senior": "Explain the mechanism accurately and identify the consequential service-level risk."
+    "Senior": "I01 (understand): explain final-field guarantees and their Kotlin/JVM boundaries; I02 (implement): show a corrected construction/registration sequence and safe handoff. I03 tests concurrent-registry assumptions. Pseudocode is acceptable for this interview exercise; actual implementation is not observed unless code is run."
   },
   "evidence_mode": "hypothetical",
-  "prompt": "A Java constructor registers this with a listener registry before assigning final int timeout. Repair the code and explain final-field initialization semantics. What changes for a Kotlin/JVM init block?",
+  "prompt": "Hypothetical: a Java constructor performs registry.register(this) before assigning final int timeout; a callback may read timeout. Write or sketch a repair that preserves construction and publication safety. Explain final-field semantics and how the same defect can arise during Kotlin/JVM init/property initialization. Name another premature-escape path to check.",
   "recall_answer": "Finish initialization before making the instance reachable by other threads. Register outside construction and publish via a documented synchronization boundary; final fields are not a substitute for safe lifecycle management.",
   "answer_framework": [
     "Identify the premature escape path and possible callback before initialization.",
@@ -41,7 +41,7 @@
   ],
   "follow_ups": [
     {
-      "prompt": "If the registry is concurrent, can registration still be too early?",
+      "prompt": "The registry uses a thread-safe implementation. Could its callback still observe the object too early? Why?",
       "indicator_ids": [
         "I03"
       ]

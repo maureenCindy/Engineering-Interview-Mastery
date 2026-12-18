@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-IMPLEMENT-003",
-  "revision": 2,
+  "revision": 3,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -14,10 +14,10 @@
     "Senior"
   ],
   "level_expectations": {
-    "Senior": "Explain the mechanism accurately and identify the consequential service-level risk."
+    "Senior": "I01: give a correct volatile double-check under one monitor or holder idiom, explain publication and scope/no-escape assumptions. I02 tests duplicate initialization if the inner check is removed. Pseudocode is accepted; a spoken repair is not evidence of executed code."
   },
   "evidence_mode": "hypothetical",
-  "prompt": "Review lazy initialization: if (instance == null) synchronized (Lock.class) { if (instance == null) instance = new Service(); } return instance; instance is a plain static field. Repair it.",
+  "prompt": "Hypothetical: a never-reset, lazily initialized Java singleton has a plain static Service instance. Its getter runs: if (instance == null) synchronized (Lock.class) { if (instance == null) instance = new Service(); } return instance;\nSketch a corrected implementation and explain why it publishes the fully constructed instance to an unlocked reader.",
   "recall_answer": "Make the reference volatile and retain the second check under the same monitor, or use class initialization. Finish constructing Service before publication.",
   "answer_framework": [
     "The outer read bypasses the lock; a plain reference does not establish safe publication to that reader.",
