@@ -1,0 +1,60 @@
+# M02 — Minimum Viable Learning Product
+
+| Field | Value |
+|---|---|
+| Milestone | M02 |
+| Specification revision | 1.0 |
+| Status | Planned — blocked by M01 |
+| Dependencies | M01 accepted |
+| Owner | Zaratech product owner |
+| Target date | Not committed |
+| Governing plan | MILESTONE-PLAN-001, PRODUCT-SPEC-001 stage B |
+
+## 1. Outcome
+
+First usable, content-first release: a learner can independently prepare for concurrency and asynchronous-programming interviews through an eight-module learning pack. This is the first major product release, not the complete syllabus and not a requirement to build a web application.
+
+## 2. Scope
+
+Pillar 1 (modules 1.01–1.08) of frozen SYLLABUS-001 v1.0. Reuse accepted M01 assets; develop seven remaining modules one at a time. Include scoped practical exercises, role-specific authentic STAR practice, representative system design and mock interview practice. Supplementary practice has its own scope and is non-counting until supplemental/integrated mapping contracts are approved.
+
+## 3. Deliverables
+
+| ID | Deliverable | Acceptance evidence |
+|---|---|---|
+| M02-D01 | All eight Pillar 1 module inventories and assessments | Each complete source ledger, approved objective denominator/current mappings, dimension × scope/role gates and practical evidence pass. Eight module completions recorded; exact scope and reviewed coverage disclosed separately from unresolved syllabus-wide coverage. |
+| M02-D02 | Study guide and learning flow | Prerequisites, learning order, target-level pathways, concise recall and rich answer guides, gap-reflection worksheet; meet PRODUCT-SPEC-001 stage B functionality in the selected format. |
+| M02-D03 | Practical learning | Reference setup, test/oracle, failure cases, fix/verification, independent evidence and documented environment limits for every mandatory module practical. Learner attempts separately from reference solutions. |
+| M02-D04 | STAR and system design practice | Senior, Staff and Principal authentic-experience prompts plus at least one representative concurrency-centered integrated design case. Explicit constraints, defensible alternatives, failure modes and verification. No invented experience or unsupported mapping credit. |
+| M02-D05 | Representative mock practice | At least one scoped concurrency interview practice loop per target level (may share core technical prompts with calibrated follow-ups), applicable dimensions and evidence criteria, actionable gap report/worksheet. Not a comprehensive job interview. |
+| M02-D06 | Versioned learning pack | Select at least one portable learning format appropriate to learners; document license/distribution approval, manifest of included IDs/revisions/source versions, reproducible packaging, format QA and limitations. If a format is not included, disclose that; full format obligations remain at M04. |
+| M02-D07 | Learner validation and revised estimates | Trial representative learner journeys with consenting learners, capture qualitative usability and targeted recall/application evidence honestly, collect non-sensitive feedback, measure author/reviewer effort and record next-priority decisions. Market demand/extrapolation not assumed. |
+
+## 4. Delivery batches
+
+- [ ] M02.1: Module 1.02 — review inventory, author, verify, review and approve.
+- [ ] M02.2: Module 1.03 — same gates.
+- [ ] M02.3: Module 1.04 — same gates.
+- [ ] M02.4: Module 1.05 — same gates.
+- [ ] M02.5: Module 1.06 — same gates.
+- [ ] M02.6: Module 1.07 — same gates.
+- [ ] M02.7: Module 1.08 — same gates.
+- [ ] M02.8: Integrate accepted 1.01–1.08, practice components, study guide, manifest and package.
+- [ ] M02.9: Learner trial, defect remediation, evidence review and release decision.
+
+## 5. Definition of done
+
+- [ ] M01 accepted; eight complete reviewed modules; all Pillar 1 approved atomic objectives covered under COVERAGE-001.
+- [ ] Required practical and applicable competency/role evidence represented, with original references and actual review decisions.
+- [ ] Study guide, STAR practice, design case and representative mock loops are usable without a platform.
+- [ ] Manifest, selected export/learning format and packaging reproducibility validated; explicit partial-scope disclosure and no unresolved blocking technical/privacy/IP findings.
+- [ ] Licensing/distribution decision explicitly approved before distribution; product owner records a scoped release decision.
+- [ ] Learner feedback and calibrated effort/quality findings recorded; revised delivery estimates and go/no-go recommendation for interactive platform exploration.
+
+Full-baseline strict release validation will still fail; never claim complete syllabus coverage. The remaining 60 modules belong to M03.
+
+## 6. Out of scope and sign-off
+
+No obligation to build accounts, payment, an AI coach or custom platform. No commitment to pricing or a date. Acceptance pending: record release revision, approved pack scope/coverage evidence, QA, learner feedback, license decision, chosen delivery format, accepted limits and product owner decision.
+
+References: [Product requirements](../../specifications/PRODUCT-SPEC-001.md), [Content strategy](../CONTENT-STRATEGY-001.md), [Coverage rules](../COVERAGE-001.md), [previous milestone](M01-validated-content-pilot.md).

@@ -1,0 +1,61 @@
+# M01 — Validated Content Pilot
+
+| Field | Value |
+|---|---|
+| Milestone | M01 |
+| Specification revision | 1.0 |
+| Status | In progress — independent review pending |
+| Dependencies | M00 complete |
+| Owner | Zaratech product owner |
+| Target date | Not committed; estimate after review |
+| Governing plan | MILESTONE-PLAN-001, PRODUCT-SPEC-001 stage A |
+
+## 1. Outcome
+
+Establish the quality and authoring standard for all subsequent curriculum modules through a calibrated, independently reviewed Module 1.01 — Java Memory Model and Safe Publication. A structural pass alone does not complete this milestone.
+
+## 2. Entry state (2026-12-18)
+
+- Frozen baseline: 68 modules; Module 1.01 source ledger has 25 clauses and 26 draft atomic objectives.
+- 12 rich draft assessments (11 technical cards and one integrated practical); all 26 draft objectives provisionally mapped. STAR companion is non-counting.
+- Schemas, module-local validator and 13 regression tests exist; no pilot denominator, card or mapping is formally approved.
+- JDK 21 reference lost-update exercise passed 200 controlled rounds on amd64. JDK 25 and Kotlin runtime executions are not claimed.
+- COVERAGE-001 v0.3 is adopted for pilot implementation, final review pending.
+
+## 3. Deliverables
+
+| ID | Deliverable | Acceptance evidence |
+|---|---|---|
+| M01-D01 | Approved coverage rules and pilot source inventory | [COVERAGE-001](../COVERAGE-001.md) and [objective ledger](../objectives/LO-1.01.md) checked against actual frozen PDF p. 4 and catalogue. Review denominator, every clause, practical alternatives and dimension × scope requirements. Record actual decisions with revision/date/rationale. If review finds an omission, update the reviewed denominator and mappings; 26 is the current draft count, not a fixed quota. |
+| M01-D02 | Technical review of rich assessments | Inspect each prompt, answer, exact expected indicator, references/version scope, failure cases, red flags and verification limits. Verify API/spec claims against primary sources. Execute practical reference where applicable; document untested environments. Resolve blockers. |
+| M01-D03 | Editorial/competency review and role calibration | Check clarity, answer discrimination, suitable Senior/Staff/Principal probes, all five dimensions, authentic STAR framing, alternate valid paths and evidence modes. No role inference from recall alone. |
+| M01-D04 | Calibrated practical and learning workflow | Review/test the candidate task, reproduction, fix, happens-before diagram, oracle, bounded failure handling and limitations. Trial the pack with a representative learner or independent reviewer; record consented/anonymized usability findings, timebox and calibration decisions, not private answers. |
+| M01-D05 | Approved inventory, artifacts and individual mappings | Record actual technical/editorial approvals of current revisions, inspect semantic indicator-to-objective coverage and validate all required dimensions/scope/roles/practical gates. Store governed review metadata, not private review histories. |
+| M01-D06 | Acceptance report and reusable module template | Update the pilot review pack with decision evidence, issue resolutions, validator output, accepted limitations and calibrated author/review workflow. Product owner explicitly accepts the pilot before next-module bulk authoring. |
+
+## 4. Definition of done
+
+- [ ] Bootstrap verifies unchanged frozen PDF digest and 68 module IDs.
+- [ ] Coverage specification, complete pilot source ledger and objective denominator approved.
+- [ ] All 12 existing assessments reviewed, with any justified additions/changes traced and reviewed at current revisions.
+- [ ] All current in-scope approved pilot objectives Covered (100% of reviewed pilot denominator); all applicable dimension × scope and role/practical requirements pass. Module 1.01 complete according to COVERAGE-001.
+- [ ] Both technical and editorial decisions, mapping approvals, reference verification evidence/limits and calibration findings recorded.
+- [ ] Structural/regression tests pass; independent semantic review has no unresolved critical findings.
+- [ ] Review pack updated and product owner records acceptance and date.
+
+This is **module-level** coverage. Overall baseline percentage remains Not yet computable until the complete denominator is approved; the strict full-baseline gate must still reject an incomplete bank.
+
+## 5. Scope boundaries
+
+No broad generation of modules 1.02–1.08 or further pillars before pilot acceptance. No hosted platform, licensing grant or commercial release implied. If review surfaces schema or validator deficiencies, isolate fixes and regression tests in focused commits. Do not mark reviews passed automatically.
+
+## 6. References and sign-off
+
+- [Pilot review pack](../PILOT-1.01-review.md)
+- [Pilot rich deck](../../../cards/01-concurrency/1.01)
+- [Practical scenario](../../../scenarios/practical/1.01)
+- [Coverage rules](../COVERAGE-001.md)
+- [Competency framework](../../framework/COMPETENCY-001.md)
+- [Content strategy](../CONTENT-STRATEGY-001.md)
+
+Acceptance: pending. Record decision, date, accepting owner, reviewed revision/commit, actual technical/editorial decisions, evidence links and remaining accepted limitations. Proceed to M02 only after this gate.
