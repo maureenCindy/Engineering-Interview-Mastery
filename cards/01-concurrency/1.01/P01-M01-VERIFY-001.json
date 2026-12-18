@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-VERIFY-001",
-  "revision": 1,
+  "revision": 2,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -16,12 +16,12 @@
     "Principal"
   ],
   "level_expectations": {
-    "Senior": "Reject the portability claim and demonstrate a service-level evidence plan.",
-    "Staff": "Establish a cross-library validation and review pattern.",
-    "Principal": "Define risk-based standards for portable concurrency and evidence across the portfolio."
+    "Senior": "I01 and I03: articulate the claimed invariant, identify missing ordering, propose a documented handoff and adverse-case platform checks; state what passing tests cannot establish.",
+    "Staff": "Senior baseline plus I02: design a shared review/test practice across libraries, with a concrete adoption strategy and owners for platform gaps.",
+    "Principal": "Senior baseline plus I02 and I04: set portfolio-wide risk tiers, balance release/verification cost, govern exceptions and specify evidence and reassessment triggers."
   },
   "evidence_mode": "hypothetical",
-  "prompt": "A library author argues that a lock-free plain-field handoff is safe because it passed a billion iterations on one x86 JVM. Review this claim and specify a portability validation strategy.",
+  "prompt": "Hypothetical: a shared library uses a lock-free plain-field handoff and its author claims safety because it passed a billion iterations on one x86 JVM. Review the safety claim and propose a portability validation plan, explicitly distinguishing specification reasoning from empirical evidence.",
   "recall_answer": "A successful benchmark is not a specification proof. Identify the missing synchronization, replace the handoff with a documented mechanism, reason about the legal executions, then test across runtime and hardware configurations.",
   "answer_framework": [
     "State the claimed invariant and all shared fields.",
@@ -35,21 +35,37 @@
     },
     {
       "id": "I02",
-      "criterion": "Publish synchronization contracts, adopt concurrency-focused review and stress checks, assign ownership, and monitor changes across versions; no finite test suite replaces the proof."
+      "criterion": "Coordinate multiple library owners: agree on documented synchronization contracts, a reproducible stress/check template and review gates; prioritize migration, track adoption and unresolved runtime gaps, and resolve objections with evidence instead of mandating unproven metrics."
+    },
+    {
+      "id": "I03",
+      "criterion": "Name the shared fields and expected outcome; choose a documented synchronization mechanism, specify allowed/forbidden observations and an oracle, and propose representative runtime/hardware checks with explicit untested configurations. Do not present tests as exhaustive proof."
+    },
+    {
+      "id": "I04",
+      "criterion": "Create risk-tiered release assurance for critical and lower-risk components: allocate review/test resources based on possible customer and correctness impact, identify accountable exception owners and expiration/review triggers, and track recurring defects, escapes and coverage gaps without treating a finite test suite as proof."
     }
   ],
   "follow_ups": [
     {
-      "prompt": "How would you stop similar regressions in shared libraries?",
+      "prompt": "Three library teams disagree on a common concurrency validation pattern. How would you align ownership, evidence standards and incremental rollout?",
       "indicator_ids": [
         "I02"
+      ]
+    },
+    {
+      "prompt": "The portfolio runs multiple JVMs and CPU architectures, but verification capacity is limited. How would you prioritize investment and govern release exceptions?",
+      "indicator_ids": [
+        "I04"
       ]
     }
   ],
   "red_flags": [
     "A billion passing trials proves correctness.",
     "Every legal JMM outcome must appear in testing.",
-    "Java 21 and 25 must emit identical machine instructions."
+    "Java 21 and 25 must emit identical machine instructions.",
+    "Waive specification reasoning because a team has a large test count.",
+    "Claim portability on untested targets."
   ],
   "competency_dimensions": [
     "verify"
@@ -57,7 +73,8 @@
   "leadership_competencies": [
     "engineering_judgement",
     "technical_leadership",
-    "accountability"
+    "accountability",
+    "business_impact"
   ],
   "references": [
     {

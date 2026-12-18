@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-DIAGNOSE-001",
-  "revision": 2,
+  "revision": 3,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -17,12 +17,12 @@
     "Principal"
   ],
   "level_expectations": {
-    "Senior": "Form competing hypotheses and produce a defensible service-level experiment.",
-    "Staff": "Coordinate cross-library diagnosis and repeatable measurement.",
-    "Principal": "Set evidence-based performance standards and risk/benefit thresholds across teams."
+    "Senior": "I01–I02 and I05: identify competing hypotheses, specify a controlled service-level comparison and independent evidence, and explain when the mitigation should be rejected.",
+    "Staff": "Senior baseline plus I03: coordinate owners of several libraries, agree comparable measurements and avoid shifting cost between teams; define a regression/adoption plan.",
+    "Principal": "Senior baseline plus I03–I04: choose proportionate portfolio-wide performance guidance, justify cost versus benefit, set exceptions, and define change/retirement triggers."
   },
   "evidence_mode": "hypothetical",
-  "prompt": "A JVM service throughput collapses as independent per-thread counters are updated on different cores. Distinguish false sharing, true sharing and other causes; propose a diagnostic experiment.",
+  "prompt": "Hypothetical: a JVM service throughput collapses while independent per-thread counters are updated on different cores. Propose an investigation that distinguishes false sharing, true sharing and other causes. What evidence would support or falsify each hypothesis, and what mitigation would you trial?",
   "recall_answer": "False sharing occurs when independent hot locations share a coherence line. Confirm with layout and cache-to-cache evidence plus a controlled separation experiment; true sharing requires reducing actual contention.",
   "answer_framework": [
     "Establish baseline throughput, tail latency, CPU, allocation/GC and workload.",
@@ -40,22 +40,26 @@
     },
     {
       "id": "I03",
-      "criterion": "Collect comparable baselines, coordinate owners, establish shared profiling methodology, test alternatives and publish measured trade-offs."
+      "criterion": "Align owners of affected libraries and consumers around comparable workload, JVM/hardware metadata and profiling practices; separate measurement disagreements from ownership; trial fixes with a shared regression procedure, publish trade-offs and track adoption. Do not claim measurements not taken."
     },
     {
       "id": "I04",
-      "criterion": "Avoid blanket mandates: quantify memory overhead versus throughput impact, define targeted guidance and exceptions, and monitor regressions and adoption."
+      "criterion": "Compare targeted padding, partitioning or doing nothing against customer latency/SLOs, throughput, footprint and engineering cost. Set risk-based decision criteria and bounded exceptions; monitor regressions and revisit the policy when workloads/hardware change."
+    },
+    {
+      "id": "I05",
+      "criterion": "State a baseline and matched workload, change only the variable under investigation where possible, repeat measurements and check layout/cache-to-cache signals alongside throughput, tail latency, GC, scheduling and aggregation cost. Improvement alone does not prove root cause; reject or refine the hypothesis if the predicted evidence is absent."
     }
   ],
   "follow_ups": [
     {
-      "prompt": "How would a staff engineer investigate this across several libraries?",
+      "prompt": "Several shared libraries exhibit this symptom but their teams used different benchmarks. How would you coordinate evidence collection, resolve contradictory results and prevent recurrence?",
       "indicator_ids": [
         "I03"
       ]
     },
     {
-      "prompt": "How would a principal engineer decide whether to mandate padding?",
+      "prompt": "Leadership wants padding mandated for every hot counter. How would you decide whether the investment is justified and when exceptions/reassessment are needed?",
       "indicator_ids": [
         "I04"
       ]
@@ -64,7 +68,9 @@
   "red_flags": [
     "Use padding on every object.",
     "A CPU flame graph alone proves false sharing.",
-    "A performance regression proves memory-model incorrectness."
+    "A performance regression proves memory-model incorrectness.",
+    "Use incompatible benchmarks as direct comparisons.",
+    "Claim fleet-wide improvement from one workload."
   ],
   "competency_dimensions": [
     "diagnose"
@@ -72,7 +78,8 @@
   "leadership_competencies": [
     "engineering_judgement",
     "technical_leadership",
-    "accountability"
+    "accountability",
+    "business_impact"
   ],
   "references": [
     {

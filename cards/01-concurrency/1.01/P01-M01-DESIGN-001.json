@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-DESIGN-001",
-  "revision": 2,
+  "revision": 3,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -17,12 +17,12 @@
     "Principal"
   ],
   "level_expectations": {
-    "Senior": "Design and verify a safe service-level snapshot.",
-    "Staff": "Align multiple services on a shared snapshot contract and migration.",
-    "Principal": "Define a durable organization-wide concurrency policy with risk, exceptions and outcome measures."
+    "Senior": "I01, I02, I05: choose and justify a safe service-level snapshot with one version per request and an explicit invariant check; recognize nested mutation and publication risks.",
+    "Staff": "Senior baseline plus I03: align multiple owners on the snapshot contract, address incompatible consumers and rollout/rollback, and propose adoption and correctness evidence.",
+    "Principal": "Senior baseline plus I03 and I04: prioritize competing correctness and delivery risks, define an organization-level policy with exception/ownership mechanisms, and specify measurable outcomes and when to revisit it."
   },
   "evidence_mode": "hypothetical",
-  "prompt": "Design a safely published read-mostly routing configuration refreshed by one writer and consumed by request threads. The configuration contains a list. How will you prevent partial or mutable snapshots?",
+  "prompt": "Hypothetical: a read-mostly routing configuration, including a list, is refreshed by one writer and read by concurrent request threads. Design the publication boundary so each request sees one fully constructed, immutable snapshot. Justify your approach in Java and Kotlin/JVM and explain how you would check the invariant.",
   "recall_answer": "Construct an immutable snapshot with defensively copied immutable elements; publish the complete snapshot through a volatile/atomic reference. Readers capture one reference per request.",
   "answer_framework": [
     "Define one-version-per-request invariant and ownership of nested data.",
@@ -40,22 +40,26 @@
     },
     {
       "id": "I03",
-      "criterion": "Document snapshot semantics, provide one shared library and migration tests, measure partial-config incidents and adoption, roll out incrementally with rollback."
+      "criterion": "For several teams, agree on snapshot semantics and owner responsibilities; compare a shared library with a contract plus local implementations. Handle an incompatible consumer via incremental migration, compatibility tests, rollback and stakeholder resolution. Propose adoption and partial-config incident measures; do not invent results."
     },
     {
       "id": "I04",
-      "criterion": "Define safe-publication contracts, exceptions and ownership, versioned compatibility tests, risk-based migration and evidence of reduced failure recurrence."
+      "criterion": "For a portfolio with competing reliability and delivery risks, prioritize migration by impact and likelihood, justify the initial standard and exceptions, assign ongoing ownership, and specify adoption/failure signals, review triggers and sunset criteria for exceptions."
+    },
+    {
+      "id": "I05",
+      "criterion": "Readers capture one published reference per request; test that concurrent refresh never yields a mixed/partial snapshot and audit mutation paths. Name a test oracle and meaningful failure impact. A proposed test is not an executed result."
     }
   ],
   "follow_ups": [
     {
-      "prompt": "Several teams need to migrate inconsistent config readers. How would you lead adoption?",
+      "prompt": "Three services use incompatible snapshot APIs; one team cannot adopt a shared library this quarter. How would you align the contract, sequence the migration and measure correctness/adoption?",
       "indicator_ids": [
         "I03"
       ]
     },
     {
-      "prompt": "What should an organization-wide standard include?",
+      "prompt": "Across the portfolio, some services have rare refreshes and others change routes frequently. How would you set a proportionate policy, fund migration, govern exceptions and decide when to revise it?",
       "indicator_ids": [
         "I04"
       ]
@@ -64,7 +68,9 @@
   "red_flags": [
     "Publishing before construction completes.",
     "Final reference means all reachable state is immutable.",
-    "CAS of a pointer automatically resolves side effects of failed updates."
+    "CAS of a pointer automatically resolves side effects of failed updates.",
+    "Mandate one library without checking constraints or compatibility.",
+    "Treat a hypothetical outcome as a measured incident reduction."
   ],
   "competency_dimensions": [
     "design"
@@ -72,7 +78,8 @@
   "leadership_competencies": [
     "engineering_judgement",
     "technical_leadership",
-    "accountability"
+    "accountability",
+    "business_impact"
   ],
   "references": [
     {

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-VERIFY-002",
-  "revision": 3,
+  "revision": 4,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -20,12 +20,12 @@
     "Principal"
   ],
   "level_expectations": {
-    "Senior": "Demonstrate controlled reproduction, correction and proof in code.",
-    "Staff": "Extend the test pattern across shared libraries and teams with explicit oracles.",
-    "Principal": "Establish a durable risk-based concurrency assurance mechanism and meaningful outcome tracking."
+    "Senior": "I01–I05: independently produce and verify a failing reproduction, correction, ordering argument and stress evidence with appropriate oracle and limitations. For the first follow-up evaluate I06 on lost update or I09 on unsafe publication, not both.",
+    "Staff": "Senior evidence plus I07: design a multi-team adoption/test pattern with maintainable versioned fixtures, ownership, integration and measurable regression catches.",
+    "Principal": "Senior evidence plus I07–I08: design risk-based assurance governance across a portfolio, resource decisions, exceptions and honest outcome measures. Hypothetical policy reasoning does not prove actual adoption."
   },
   "evidence_mode": "practical",
-  "prompt": "Practical: reproduce and fix a lost update from concurrent increments, submit a happens-before diagram and execute both a controlled reproduction and a repeatable stress test beyond the forced schedule. Explain why passing runs are insufficient. An unsafe-publication alternative is permitted if equivalently demonstrated.",
+  "prompt": "Practical: demonstrate and repair a concurrent lost-update defect. Submit runnable before/after code, a controlled reproduction, a happens-before diagram and an executed repeatable stress test beyond the forced schedule. Report the invariant, workload, runtime, observations, errors/timeouts and test limitations. An equivalently demonstrated unsafe-publication alternative is permitted.",
   "recall_answer": "Force a failing interleaving, repair the shared-state invariant with a shared monitor or atomic update, and justify synchronization. Run both paths repeatedly under varied worker counts without forcing the increment interleaving; report the invariant, observations and error/timeout limits.",
   "answer_framework": [
     "Define the invariant: all completed increments from zero must be reflected in the final count.",
@@ -60,20 +60,35 @@
     },
     {
       "id": "I07",
-      "criterion": "Establish deterministic regression and repeatable concurrent stress with explicit oracles, timeout/error reporting and versioned fixtures; track observed regression catches and limitations, not exhaustive proof."
+      "criterion": "Design reusable deterministic regression and repeatable concurrent stress fixtures with explicit oracles, timeout/error reporting and versioned fixtures; address different library constraints, integration/rollback ownership, adoption and regression-catch evidence. No finite suite provides exhaustive proof."
+    },
+    {
+      "id": "I08",
+      "criterion": "Prioritize portfolio assurance by defect impact, likelihood and verification cost; assign ownership of risk tiers, required proof/test evidence and exception review/expiry; define indicators of regression recurrence, escapes and adoption, and conditions to revise the policy. Do not present projected impact as observed outcomes."
+    },
+    {
+      "id": "I09",
+      "criterion": "For the unsafe-publication alternative only, identify the absent initialization-ordering edge, explain how the selected fix supplies a correct handoff, and state the assumptions; use the submitted proof rather than reasoning about a counter."
     }
   ],
   "follow_ups": [
     {
-      "prompt": "A reviewer asks why volatile alone did not solve the counter defect.",
+      "prompt": "For the lost-update path, why did volatile alone not preserve the counter invariant? For the unsafe-publication path, explain instead why the original handoff lacked the needed initialization ordering and how your fix establishes it.",
       "indicator_ids": [
-        "I06"
+        "I06",
+        "I09"
       ]
     },
     {
-      "prompt": "How would you turn this into a reusable multi-team regression pattern?",
+      "prompt": "Different shared-library teams need a reusable regression pattern without test flakiness swallowing real defects. How would you standardize oracles, ownership, rollout and adoption evidence?",
       "indicator_ids": [
         "I07"
+      ]
+    },
+    {
+      "prompt": "Your organization cannot afford exhaustive concurrency assurance on every library. Which risks receive stronger gates, how would you govern exceptions, and what outcomes would trigger a policy change?",
+      "indicator_ids": [
+        "I08"
       ]
     }
   ],
@@ -83,7 +98,8 @@
     "Treat worker timeout as success.",
     "A passing trial proves every schedule.",
     "Repeating only the forced schedule counts as concurrent stress.",
-    "Inferring that no spontaneous lost update establishes correctness."
+    "Inferring that no spontaneous lost update establishes correctness.",
+    "Report a hypothetical adoption plan as an actual organizational outcome."
   ],
   "competency_dimensions": [
     "diagnose",
@@ -93,7 +109,8 @@
   "leadership_competencies": [
     "engineering_judgement",
     "technical_leadership",
-    "accountability"
+    "accountability",
+    "business_impact"
   ],
   "references": [
     {
