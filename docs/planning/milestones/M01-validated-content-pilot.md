@@ -4,7 +4,7 @@
 |---|---|
 | Milestone | M01 |
 | Specification revision | 1.0 |
-| Status | In progress — M01-D01 and M01-D02 complete; M01-D03 active |
+| Status | In progress — M01-D01 and M01-D02 complete; M01-D03 editorial pre-review ready for human decision |
 | Dependencies | M00 complete |
 | Owner | Zaratech product owner |
 | Target date | Not committed; estimate after review |
@@ -30,13 +30,17 @@ Establish the quality and authoring standard for all subsequent curriculum modul
 
 [Technical pre-review](../reviews/M01-D02-rich-assessment-technical-review.md): all 12 assessments inspected, draft technical corrections and four gap resolutions, JDK 21 controlled and stress evidence, Java 25/Kotlin execution limits, 27/27 provisional mappings and zero approved covered. Product owner approved the technical findings on 2026-12-18 for the exact reviewed snapshot at remote commit 3e195ad; no card or mapping approvals, no pilot acceptance. M01-D03 is authorized. Any later card revision requires targeted technical review before canonical approval.
 
+### M01-D03 pre-review update (2026-12-18)
+
+[Editorial and competency pre-review](../reviews/M01-D03-editorial-and-competency-review.md) refines all 12 card revisions, explicit Senior/Staff/Principal cues, evidence modes, authentic STAR prompts and interviewer guide; all 27 draft mappings and mapped technical indicator texts unchanged. Human editorial decision and targeted technical delta review still required. Proposed pacing is not trialed; M01-D04 independent practical/learner calibration remains pending.
+
 ## 3. Deliverables
 
 | ID | Deliverable | Acceptance evidence |
 |---|---|---|
 | M01-D01 (complete) | Approved coverage rules and pilot source inventory | [COVERAGE-001](../COVERAGE-001.md) and [objective ledger](../objectives/LO-1.01.md) checked against actual frozen PDF p. 4 and catalogue. Review denominator, every clause, practical alternatives and dimension × scope requirements. Record actual decisions with revision/date/rationale. If review finds an omission, update the reviewed denominator and mappings; 26 was the initial draft count; M01-D01 approved 27, not a fixed quota. |
 | M01-D02 (complete) | Technical review of rich assessments | Inspect each prompt, answer, exact expected indicator, references/version scope, failure cases, red flags and verification limits. Verify API/spec claims against primary sources. Execute practical reference where applicable; document untested environments. Resolve blockers. |
-| M01-D03 | Editorial/competency review and role calibration | Check clarity, answer discrimination, suitable Senior/Staff/Principal probes, all five dimensions, authentic STAR framing, alternate valid paths and evidence modes. No role inference from recall alone. |
+| M01-D03 (review ready) | Editorial/competency review and role calibration | Check clarity, answer discrimination, suitable Senior/Staff/Principal probes, all five dimensions, authentic STAR framing, alternate valid paths and evidence modes. No role inference from recall alone. |
 | M01-D04 | Calibrated practical and learning workflow | Review/test the candidate task, reproduction, fix, happens-before diagram, oracle, bounded failure handling and limitations. Trial the pack with a representative learner or independent reviewer; record consented/anonymized usability findings, timebox and calibration decisions, not private answers. |
 | M01-D05 | Approved inventory, artifacts and individual mappings | Record actual technical/editorial approvals of current revisions, inspect semantic indicator-to-objective coverage and validate all required dimensions/scope/roles/practical gates. Store governed review metadata, not private review histories. |
 | M01-D06 | Acceptance report and reusable module template | Update the pilot review pack with decision evidence, issue resolutions, validator output, accepted limitations and calibrated author/review workflow. Product owner explicitly accepts the pilot before next-module bulk authoring. |
