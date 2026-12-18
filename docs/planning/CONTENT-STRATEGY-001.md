@@ -2,11 +2,12 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed — product-owner review |
-| Version | 0.1 |
+| Status | Approved by product owner |
+| Version | 1.0 |
+| Approval date | 2026-12-18 |
 | Date | 2026-12-18 |
 | Owner | Zaratech |
-| Related | VISION-001 v0.1, PERSONAS-001 v0.1, PRODUCT-SPEC-001 v0.1, FLASHCARD-SPEC-001 v1.0, COMPETENCY-001 v1.0, COVERAGE-001 v0.3 |
+| Related | VISION-001 v1.0, PERSONAS-001 v1.0, PRODUCT-SPEC-001 v1.0, FLASHCARD-SPEC-001 v1.0, COMPETENCY-001 v1.0, COVERAGE-001 v0.3 |
 | Baseline | SYLLABUS-001 v1.0 (frozen) |
 
 ## 1. Objective
@@ -103,7 +104,7 @@ No candidate submissions, stories, credentials, confidential data or private rev
 
 | Wave | Deliverable | Dependencies / exit |
 |---|---|---|
-| 0 — Product alignment | Four product planning documents and repository links | Owner review; pending detailed requirements/market assumptions recorded; no feature development implied. |
+| 0 — Product alignment | Four product planning documents and repository links | Owner approved the four documents 2026-12-18; market hypotheses remain unvalidated; no feature development implied. |
 | 1 — Pilot calibration | Module 1.01 approved source/objective inventory, technical/editorial review, practical lab and role probes calibrated | Resolve pilot review findings; approve coverage rules and denominator, assessments/mappings and pilot calibration. No bulk generation prior to acceptance. |
 | 2 — Pillar 1 | Remaining seven concurrency/asynchronous modules in focused increments (1.02–1.08) | Pilot accepted; expand one module at a time, revise schema/validator only through separately reviewed changes. |
 | 3 — Pillars 2–8 | Remaining 60 baseline modules | Per-module approved inventories, assessment plans and packages; validated pillar gate. Early access may release reviewed partial material with explicit gaps. |
@@ -168,7 +169,7 @@ For each module or logical topic use small commits: objective inventory, assessm
 
 ## 11. Immediate next actions
 
-1. Review and accept the four product documents or request revisions; do not assume that committing them approves implementation, market hypotheses, platform build or licensing.
+1. Product-owner approval of the four product documents recorded on 2026-12-18. This does not grant pilot acceptance, validate market hypotheses, approve a platform build or establish licensing.
 2. Complete independent technical/editorial review of COVERAGE-001 and Module 1.01. Inspect each clause and criterion, test applicable version-specific claims or record untested boundaries, run reference practical and calibrate with representative trial/reviewer.
 3. Resolve pilot findings in focused commits. Record actual review decisions and explicit pilot acceptance; validate the module and record remaining full-syllabus gaps.
 4. Begin Module 1.02 authoring in the approved process. Re-estimate workload after first subsequent reviewed modules.

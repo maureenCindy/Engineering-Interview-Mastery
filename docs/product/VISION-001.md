@@ -2,8 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed — product-owner review |
-| Version | 0.1 |
+| Status | Approved by product owner |
+| Version | 1.0 |
+| Approval date | 2026-12-18 |
 | Date | 2026-12-18 |
 | Owner | Zaratech |
 | Product | Engineering Interview Mastery (working name) |
@@ -90,11 +91,10 @@ We do not promise a job offer, employer-specific interview coverage, a formally 
 
 ## 9. Product decisions to review
 
-- Confirm the initial target personas and the JVM-first focus.
-- Confirm the content-first path, early-access scope and timing of the platform.
+- Initial target personas, JVM-first focus and content-first path approved on 2026-12-18. Validate assumptions and determine release timing through the pilot.
 - Validate learner demand and usability; prioritize delivery formats based on evidence.
 - Decide audience access, ownership, licensing and commercial model separately.
-- Approve the detailed requirements and content development strategy before expanding beyond the pilot.
+- Product requirements and content strategy approved; complete the independent pilot review and acceptance before expanding.
 
 ## 10. Governing references
 

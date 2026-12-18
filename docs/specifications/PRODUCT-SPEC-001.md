@@ -2,12 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed — product-owner review |
-| Version | 0.1 |
+| Status | Approved by product owner |
+| Version | 1.0 |
+| Approval date | 2026-12-18 |
 | Date | 2026-12-18 |
 | Owner | Zaratech |
 | Product | Engineering Interview Mastery |
-| Related | VISION-001 v0.1, PERSONAS-001 v0.1, FLASHCARD-SPEC-001 v1.0, COMPETENCY-001 v1.0, COVERAGE-001 v0.3, CONTENT-STRATEGY-001 |
+| Related | VISION-001 v1.0, PERSONAS-001 v1.0, FLASHCARD-SPEC-001 v1.0, COMPETENCY-001 v1.0, COVERAGE-001 v0.3, CONTENT-STRATEGY-001 |
 
 ## 1. Purpose and outcome
 
@@ -158,7 +159,7 @@ Measure learner task success, ability to explain reasoning on fresh variants, us
 
 | Decision | Required before |
 |---|---|
-| Product vision/personas/requirements/content strategy acceptance and calibration trial design | A completion |
+| Product-owner approval of the four product documents recorded 2026-12-18; calibration trial design remains open | A completion |
 | Which reviewed modules are bundled in first early access; supported formats and distribution/license | B release |
 | Expanded scope and schemas for supplements and integrated mappings; release manifest/export format | C claim or cross-module mapping credit |
 | Platform build-versus-buy, UI, supported runtimes, stack and architecture, authentication/data policy, operating targets | D implementation |

@@ -2,11 +2,12 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed — hypotheses for validation |
-| Version | 0.1 |
+| Status | Approved by product owner — persona hypotheses remain to be validated |
+| Version | 1.0 |
+| Approval date | 2026-12-18 |
 | Date | 2026-12-18 |
 | Owner | Zaratech |
-| Related | VISION-001 v0.1, PRODUCT-SPEC-001, COMPETENCY-001 v1.0 |
+| Related | VISION-001 v1.0, PRODUCT-SPEC-001, COMPETENCY-001 v1.0 |
 
 ## 1. Audience definition
 
