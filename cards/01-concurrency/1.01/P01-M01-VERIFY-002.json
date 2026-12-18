@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-VERIFY-002",
-  "revision": 2,
+  "revision": 3,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -10,6 +10,7 @@
     "LO-1.01-005",
     "LO-1.01-023",
     "LO-1.01-024",
+    "LO-1.01-025",
     "LO-1.01-026"
   ],
   "type": "VERIFY",
@@ -24,13 +25,13 @@
     "Principal": "Establish a durable risk-based concurrency assurance mechanism and meaningful outcome tracking."
   },
   "evidence_mode": "practical",
-  "prompt": "Practical: reproduce a lost update from two concurrent increments, fix it, submit a happens-before diagram and repeatable test. Explain why a single passing run is insufficient. An unsafe-publication alternative is permitted if equivalently demonstrated.",
-  "recall_answer": "Force both workers to read before either writes, then use a shared-lock increment or atomic read-modify-write. Check the invariant after both joins, draw the synchronization edges and repeat with documented limitations.",
+  "prompt": "Practical: reproduce and fix a lost update from concurrent increments, submit a happens-before diagram and execute both a controlled reproduction and a repeatable stress test beyond the forced schedule. Explain why passing runs are insufficient. An unsafe-publication alternative is permitted if equivalently demonstrated.",
+  "recall_answer": "Force a failing interleaving, repair the shared-state invariant with a shared monitor or atomic update, and justify synchronization. Run both paths repeatedly under varied worker counts without forcing the increment interleaving; report the invariant, observations and error/timeout limits.",
   "answer_framework": [
-    "Define invariant: two completed increments from zero imply final value 2.",
-    "Reproduce a deterministic counterexample; distinguish logical lost update from a data race.",
-    "Repair the same code path, document synchronization, and obtain repeatable adverse-case evidence.",
-    "Report runtime, architecture, rounds, controls, outcomes and limits."
+    "Define the invariant: all completed increments from zero must be reflected in the final count.",
+    "Reproduce a deterministic counterexample; distinguish the lost-update logical race from evidence of an unsynchronized plain-field conflict.",
+    "Repair the same code path and draw relevant synchronization edges.",
+    "Execute a bounded concurrent stress matrix on both paths without a barrier forcing each read/write interleaving. Report runtime, workload, repetitions, controls, oracle, actual outcomes, worker errors/timeouts and verification limits."
   ],
   "expected_indicators": [
     {
@@ -47,7 +48,7 @@
     },
     {
       "id": "I04",
-      "criterion": "Supply a repeatable regression with bounded waits, exceptions surfaced, known expected result and multiple rounds; record JDK, architecture, workload and controls, and compare buggy versus fixed path."
+      "criterion": "Submit executable evidence beyond the controlled schedule: varied concurrent worker counts/iterations (or equivalent meaningful workload variation), repeated unforced interleavings, matched buggy/fixed workload, explicit invariant/oracle after successful joins, bounded waits and surfaced errors. Record actual runtime/version, architecture, repetitions, controls, observed counts/failures including zero failures if applicable, errors/timeouts and limits. A stress run is not required to reproduce the bug on every trial; do not substitute repeated forced schedules."
     },
     {
       "id": "I05",
@@ -59,7 +60,7 @@
     },
     {
       "id": "I07",
-      "criterion": "Provide deterministic orchestration and explicit oracles, timeout/error reporting, versioned fixtures, and measure regression catches rather than claiming total proof."
+      "criterion": "Establish deterministic regression and repeatable concurrent stress with explicit oracles, timeout/error reporting and versioned fixtures; track observed regression catches and limitations, not exhaustive proof."
     }
   ],
   "follow_ups": [
@@ -80,7 +81,9 @@
     "Report a candidate result without running their work.",
     "A sleep guarantees reproduction.",
     "Treat worker timeout as success.",
-    "A passing trial proves every schedule."
+    "A passing trial proves every schedule.",
+    "Repeating only the forced schedule counts as concurrent stress.",
+    "Inferring that no spontaneous lost update establishes correctness."
   ],
   "competency_dimensions": [
     "diagnose",
@@ -120,13 +123,27 @@
       "locator": "incrementAndGet, compareAndSet",
       "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html",
       "checked_date": "2026-12-18"
+    },
+    {
+      "title": "CyclicBarrier API",
+      "version": "Java SE 21",
+      "locator": "Memory consistency and timed await",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CyclicBarrier.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "AtomicInteger API",
+      "version": "Java SE 21",
+      "locator": "incrementAndGet, compareAndSet",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html",
+      "checked_date": "2026-12-18"
     }
   ],
   "technology_scope": [
     "Java-21",
     "Java-25"
   ],
-  "verification": "Run the reference Java harness independently, compare buggy=1 versus fixed=2, inspect the supplied happens-before diagram, then evaluate the candidate’s own artifacts. Reference JDK 21 run is documented; JDK 25 and Kotlin runtime execution are not claimed.",
+  "verification": "Execute the controlled and stress commands in scenarios/practical/1.01/README.md; check buggy=1 versus fixed=2 in controlled rounds and the exact per-trial expected count under varied concurrency. Inspect the candidate’s own runnable artifacts, oracle, bounded failure handling, happens-before proof and limitations. Reference evidence: JDK 21 amd64, 200 controlled rounds, 59/60 buggy and 0/60 fixed stress invariant failures; no errors/timeouts. JDK 25 and Kotlin execution not claimed.",
   "mappings": [
     {
       "objective_id": "LO-1.01-005",
@@ -187,6 +204,27 @@
       ],
       "indicator_ids": [
         "I03"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-025",
+      "objective_revision": 2,
+      "dimensions": [
+        "verify"
+      ],
+      "levels": [
+        "Senior",
+        "Staff",
+        "Principal"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "indicator_ids": [
+        "I04"
       ],
       "status": "draft",
       "review": null
