@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-IMPLEMENT-002",
-  "revision": 1,
+  "revision": 2,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -27,7 +27,7 @@
   "expected_indicators": [
     {
       "id": "I01",
-      "criterion": "Present correct read-modify-write or one critical section, including stale-value retry/recheck. Explain why separate atomic reads and updates cannot preserve the compound invariant. JVM AtomicInteger/AtomicLong are callable from Kotlin/JVM with the same contract."
+      "criterion": "Present a CAS retry/recheck or one shared critical section: validate positive integral amount and numeric range; read balance b, reject if b < amount, CAS b to b-amount, retry on failure. All mutations must follow the invariant and shared protocol. JVM atomic APIs can be called from Kotlin/JVM with the same contract."
     },
     {
       "id": "I02",
@@ -70,6 +70,13 @@
       "version": "Java SE 25",
       "locator": "incrementAndGet, compareAndSet",
       "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "AtomicInteger API",
+      "version": "Java SE 21",
+      "locator": "compareAndSet, addAndGet",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html",
       "checked_date": "2026-12-18"
     }
   ],

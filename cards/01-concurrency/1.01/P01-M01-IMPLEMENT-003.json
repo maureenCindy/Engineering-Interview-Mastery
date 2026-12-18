@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-IMPLEMENT-003",
-  "revision": 1,
+  "revision": 2,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -27,7 +27,7 @@
   "expected_indicators": [
     {
       "id": "I01",
-      "criterion": "Correct double-checked locking uses volatile for the unsynchronized fast path, a recheck inside the lock to avoid duplicate initialization, and no constructor escape. Explain the publication edge; contrast with initialization-on-demand holder."
+      "criterion": "For a static singleton with no reset or alternative writers, use a volatile reference, recheck inside one shared monitor and complete construction without escape. A fast-path read of the non-null volatile reference observes initialization before publication; the inner check prevents duplicate construction. Alternatively use initialization-on-demand holder, scoped to the defining class loader."
     },
     {
       "id": "I02",
@@ -70,6 +70,13 @@
       "version": "Java SE 25",
       "locator": "§12.4.2 class initialization",
       "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html#jls-12.4.2",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 21",
+      "locator": "§12.4.2 class initialization",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html#jls-12.4.2",
       "checked_date": "2026-12-18"
     }
   ],

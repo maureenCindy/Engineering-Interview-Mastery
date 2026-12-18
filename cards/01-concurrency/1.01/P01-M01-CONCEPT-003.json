@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-CONCEPT-003",
-  "revision": 1,
+  "revision": 2,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -28,7 +28,7 @@
   "expected_indicators": [
     {
       "id": "I01",
-      "criterion": "Draw write -> unlock(M) -> subsequent lock(M) -> read; distinguish happens-before from chronological observation. Equivalent Kotlin/JVM synchronized(M) uses the same JVM monitor."
+      "criterion": "Draw write -> unlock(M) -> subsequent lock(M) -> read; if there are no intervening writes, the reader observes 42. Distinguish happens-before from wall-clock order. Kotlin/JVM synchronized(M) uses the same JVM monitor."
     },
     {
       "id": "I02",
@@ -68,6 +68,13 @@
       "version": "Java SE 25",
       "locator": "§17.1, §17.4.4–17.4.5",
       "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Kotlin standard library synchronized",
+      "version": "Kotlin/JVM (API reference)",
+      "locator": "Explicit object monitor",
+      "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/synchronized.html",
       "checked_date": "2026-12-18"
     }
   ],

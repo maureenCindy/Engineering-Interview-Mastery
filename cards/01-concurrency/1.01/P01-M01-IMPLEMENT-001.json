@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-IMPLEMENT-001",
-  "revision": 1,
+  "revision": 2,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -28,7 +28,7 @@
   "expected_indicators": [
     {
       "id": "I01",
-      "criterion": "Correctly constructed final fields have special initialization visibility guarantees when a reader obtains the reference; construction-time reachable values receive limited protection, not arbitrary later changes or all nonfinal fields. Do not assume Kotlin val always corresponds to a final field."
+      "criterion": "When a reader obtains a correctly constructed object (no premature escape), final fields give special initialization visibility, including limited protection for state reachable via a final reference as initialized by the end of construction. This is not a general happens-before handoff or a guarantee of later mutations/nonfinal fields. Kotlin val may have a computed getter or other backing implementation, so do not assume a final field."
     },
     {
       "id": "I02",
@@ -69,6 +69,13 @@
       "version": "Java SE 25",
       "locator": "§17.4.5, §17.5–17.5.2",
       "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Kotlin documentation",
+      "version": "Kotlin (language documentation)",
+      "locator": "Initializer blocks and property initialization order",
+      "url": "https://kotlinlang.org/docs/classes.html",
       "checked_date": "2026-12-18"
     }
   ],

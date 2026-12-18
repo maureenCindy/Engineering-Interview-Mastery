@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-COMPARE-001",
-  "revision": 1,
+  "revision": 2,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -22,17 +22,17 @@
   "recall_answer": "Use release on the ready write and matching acquire on the read, or volatile accesses for a stronger order. Plain/opaque alone do not establish the needed ordering of payload; a fence by itself is not a handoff.",
   "answer_framework": [
     "Assume one publication, one immutable payload after ready=true, no reuse/reset, and compatible VarHandle access modes.",
-    "Plain has minimal ordering; opaque adds same-variable coherent access; release/acquire orders surrounding operations when the acquire observes the matching release; volatile adds stronger global ordering.",
+    "Plain has minimal ordering; opaque adds same-variable coherence; a matching release/acquire pair orders surrounding operations; volatile operations are additionally totally ordered.",
     "Fence APIs constrain categories of reordering, e.g. fullFence, acquireFence, releaseFence. There still must be a correct protocol and communicating location."
   ],
   "expected_indicators": [
     {
       "id": "I01",
-      "criterion": "Compare all four modes; choose setRelease/getAcquire on the same flag with the acquire observing the release (or volatile). Explain why plain and opaque do not provide the cross-variable payload ordering."
+      "criterion": "Compare all four modes for the same one-shot flag: plain has no cross-location order, opaque adds coherence for that variable, matching setRelease/getAcquire orders the payload when acquire observes the release, and volatile accesses add a total ordering among volatile operations. Do not mix access modes casually."
     },
     {
       "id": "I02",
-      "criterion": "Explain fullFence versus acquire/release ordering constraints as specified by the VarHandle API; reject the idea that inserting a fence anywhere fixes a data race or guarantees another thread observes a value."
+      "criterion": "fullFence constrains earlier loads/stores against later loads/stores; acquireFence constrains earlier loads against later loads/stores; releaseFence constrains earlier loads/stores against later stores. A stand-alone fence does not guarantee observation or replace the communication protocol."
     },
     {
       "id": "I03",

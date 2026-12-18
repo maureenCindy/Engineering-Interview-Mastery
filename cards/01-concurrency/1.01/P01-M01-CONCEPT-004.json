@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-CONCEPT-004",
-  "revision": 1,
+  "revision": 2,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -28,7 +28,7 @@
   "expected_indicators": [
     {
       "id": "I01",
-      "criterion": "Explain how coherence maintains mutually consistent observations for a coherent location/cache line; it does not by itself establish Java-level visibility of arbitrary fields or multi-location ordering."
+      "criterion": "Explain per-location coherence in a coherent memory system: processors coordinate reads/writes to a location, with coherence traffic typically managed at cache-line granularity. This does not establish a global order across locations or Java-level happens-before."
     },
     {
       "id": "I02",
@@ -89,6 +89,13 @@
       "version": "Java SE 25",
       "locator": "Access modes and fence methods",
       "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/invoke/VarHandle.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Linux kernel documentation",
+      "version": "Architecture-dependent background",
+      "locator": "Memory barriers, CPU ordering and coherence (not Java API semantics)",
+      "url": "https://docs.kernel.org/core-api/wrappers/memory-barriers.html",
       "checked_date": "2026-12-18"
     }
   ],

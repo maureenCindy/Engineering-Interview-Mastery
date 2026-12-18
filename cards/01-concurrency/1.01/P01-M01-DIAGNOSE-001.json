@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-DIAGNOSE-001",
-  "revision": 1,
+  "revision": 2,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -32,7 +32,7 @@
   "expected_indicators": [
     {
       "id": "I01",
-      "criterion": "Identify distinct frequently written locations residing on the same coherence line as false sharing. Seek independent cache-to-cache/line contention and layout evidence, plus improvement in a matched separation experiment."
+      "criterion": "Identify independent locations on one coherence line, with at least one frequently written and another frequently read or written by another core. Seek cache-to-cache/line contention plus actual layout evidence and a matched separation experiment; two writers are sufficient but not necessary."
     },
     {
       "id": "I02",

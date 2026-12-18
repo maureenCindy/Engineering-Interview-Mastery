@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-DESIGN-001",
-  "revision": 1,
+  "revision": 2,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -101,6 +101,20 @@
       "version": "Java SE 25",
       "locator": "§12.4.2 class initialization",
       "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html#jls-12.4.2",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Kotlin documentation",
+      "version": "Kotlin (language documentation)",
+      "locator": "Read-only versus immutable collections",
+      "url": "https://kotlinlang.org/docs/collections-overview.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 21",
+      "locator": "§12.4.2 class initialization",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html#jls-12.4.2",
       "checked_date": "2026-12-18"
     }
   ],
