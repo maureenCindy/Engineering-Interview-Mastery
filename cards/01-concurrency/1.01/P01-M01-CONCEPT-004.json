@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M01-CONCEPT-004",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.01",
+  "objective_ids": [
+    "LO-1.01-019",
+    "LO-1.01-021"
+  ],
+  "type": "CONCEPT",
+  "target_levels": [
+    "Senior"
+  ],
+  "level_expectations": {
+    "Senior": "Explain the mechanism accurately and identify the consequential service-level risk."
+  },
+  "evidence_mode": "recall",
+  "prompt": "What does CPU cache coherence guarantee, and why do hardware memory barriers still matter for Java concurrent code?",
+  "recall_answer": "Coherence coordinates observations of the same cache location, not a global order of all memory operations. Hardware barriers constrain ordering; JVMs implement language semantics using architecture-appropriate mechanisms.",
+  "answer_framework": [
+    "Differentiate coherence, consistency and language-level guarantees.",
+    "Use a two-location message-passing example to show why coherence alone is insufficient.",
+    "Describe barriers as architecture-dependent ordering tools, not mandatory cache flushes."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "Explain how coherence maintains mutually consistent observations for a coherent location/cache line; it does not by itself establish Java-level visibility of arbitrary fields or multi-location ordering."
+    },
+    {
+      "id": "I02",
+      "criterion": "Describe hardware barriers as ordering constraints whose exact effects depend on the CPU and implementation; distinguish them from Java happens-before and avoid a fixed mapping from volatile to a particular instruction."
+    },
+    {
+      "id": "I03",
+      "criterion": "No. Prove the Java protocol under the language specification, then use architecture-specific measurements for performance and diagnostics."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "Does x86 behavior prove an ARM deployment is correct?",
+      "indicator_ids": [
+        "I03"
+      ]
+    }
+  ],
+  "red_flags": [
+    "Cache coherence provides synchronization for all variables.",
+    "Every volatile access flushes all CPU caches."
+  ],
+  "competency_dimensions": [
+    "understand"
+  ],
+  "leadership_competencies": [],
+  "references": [
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 21",
+      "locator": "§17.4",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 25",
+      "locator": "§17.4",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Linux kernel documentation",
+      "version": "Architecture-dependent example",
+      "locator": "False sharing and performance investigation",
+      "url": "https://docs.kernel.org/kernel-hacking/false-sharing.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "VarHandle API",
+      "version": "Java SE 21",
+      "locator": "Access modes and fence methods",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/invoke/VarHandle.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "VarHandle API",
+      "version": "Java SE 25",
+      "locator": "Access modes and fence methods",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/invoke/VarHandle.html",
+      "checked_date": "2026-12-18"
+    }
+  ],
+  "technology_scope": [
+    "CPU-model-dependent",
+    "Java-21",
+    "Java-25"
+  ],
+  "verification": "Reason using the specification first; inspect generated code or hardware counters only as workload-specific evidence.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.01-019",
+      "objective_revision": 1,
+      "dimensions": [
+        "understand"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "CPU-model-dependent"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-021",
+      "objective_revision": 1,
+      "dimensions": [
+        "understand"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "CPU-model-dependent"
+      ],
+      "indicator_ids": [
+        "I02"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ]
+}

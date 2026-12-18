@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M01-COMPARE-001",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.01",
+  "objective_ids": [
+    "LO-1.01-017",
+    "LO-1.01-018"
+  ],
+  "type": "COMPARE",
+  "target_levels": [
+    "Senior"
+  ],
+  "level_expectations": {
+    "Senior": "Explain the mechanism accurately and identify the consequential service-level risk."
+  },
+  "evidence_mode": "hypothetical",
+  "prompt": "A single producer writes payload then sets a ready flag once; a consumer proceeds only after observing true. Choose among VarHandle plain, opaque, acquire/release and volatile modes and explain when fences help.",
+  "recall_answer": "Use release on the ready write and matching acquire on the read, or volatile accesses for a stronger order. Plain/opaque alone do not establish the needed ordering of payload; a fence by itself is not a handoff.",
+  "answer_framework": [
+    "Assume one publication, one immutable payload after ready=true, no reuse/reset, and compatible VarHandle access modes.",
+    "Plain has minimal ordering; opaque adds same-variable coherent access; release/acquire orders surrounding operations when the acquire observes the matching release; volatile adds stronger global ordering.",
+    "Fence APIs constrain categories of reordering, e.g. fullFence, acquireFence, releaseFence. There still must be a correct protocol and communicating location."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "Compare all four modes; choose setRelease/getAcquire on the same flag with the acquire observing the release (or volatile). Explain why plain and opaque do not provide the cross-variable payload ordering."
+    },
+    {
+      "id": "I02",
+      "criterion": "Explain fullFence versus acquire/release ordering constraints as specified by the VarHandle API; reject the idea that inserting a fence anywhere fixes a data race or guarantees another thread observes a value."
+    },
+    {
+      "id": "I03",
+      "criterion": "The one-shot proof no longer suffices. Define generations or ownership and prevent producer overwrite while the consumer reads; consider queue or lock-based coordination."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "How does resetting the ready flag affect your reasoning?",
+      "indicator_ids": [
+        "I03"
+      ]
+    }
+  ],
+  "red_flags": [
+    "Opaque means fully volatile.",
+    "A fullFence automatically publishes any object to every thread.",
+    "Acquire/release is a mutual exclusion primitive."
+  ],
+  "competency_dimensions": [
+    "design",
+    "understand"
+  ],
+  "leadership_competencies": [],
+  "references": [
+    {
+      "title": "VarHandle API",
+      "version": "Java SE 21",
+      "locator": "Access modes and fence methods",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/invoke/VarHandle.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "VarHandle API",
+      "version": "Java SE 25",
+      "locator": "Access modes and fence methods",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/invoke/VarHandle.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 21",
+      "locator": "§17.4",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 25",
+      "locator": "§17.4",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html",
+      "checked_date": "2026-12-18"
+    }
+  ],
+  "technology_scope": [
+    "Java-21",
+    "Java-25"
+  ],
+  "verification": "Write a message-passing litmus test with permitted/forbidden observations and reason against documented access-mode requirements.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.01-017",
+      "objective_revision": 1,
+      "dimensions": [
+        "design"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-018",
+      "objective_revision": 1,
+      "dimensions": [
+        "understand"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "indicator_ids": [
+        "I02"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ]
+}

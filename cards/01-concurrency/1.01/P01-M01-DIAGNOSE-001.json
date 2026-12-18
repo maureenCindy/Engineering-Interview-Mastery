@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M01-DIAGNOSE-001",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.01",
+  "objective_ids": [
+    "LO-1.01-004",
+    "LO-1.01-020"
+  ],
+  "type": "DIAGNOSE",
+  "target_levels": [
+    "Senior",
+    "Staff",
+    "Principal"
+  ],
+  "level_expectations": {
+    "Senior": "Form competing hypotheses and produce a defensible service-level experiment.",
+    "Staff": "Coordinate cross-library diagnosis and repeatable measurement.",
+    "Principal": "Set evidence-based performance standards and risk/benefit thresholds across teams."
+  },
+  "evidence_mode": "hypothetical",
+  "prompt": "A JVM service throughput collapses as independent per-thread counters are updated on different cores. Distinguish false sharing, true sharing and other causes; propose a diagnostic experiment.",
+  "recall_answer": "False sharing occurs when independent hot locations share a coherence line. Confirm with layout and cache-to-cache evidence plus a controlled separation experiment; true sharing requires reducing actual contention.",
+  "answer_framework": [
+    "Establish baseline throughput, tail latency, CPU, allocation/GC and workload.",
+    "Inspect actual field layout and cache-line ownership traffic using supported platform tooling; do not assume a fixed cache-line size or Java object layout.",
+    "Compare same workloads with separated per-thread counters, padding/layout change, or sharding; control warmup, placement, sample variance and aggregation cost."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "Identify distinct frequently written locations residing on the same coherence line as false sharing. Seek independent cache-to-cache/line contention and layout evidence, plus improvement in a matched separation experiment."
+    },
+    {
+      "id": "I02",
+      "criterion": "Differentiate true sharing of one logical counter from adjacent independent fields. Mitigate actual sharing through partitioning/batching or redesigned aggregation, false sharing through verified separation; rule out locking, GC and scheduler effects."
+    },
+    {
+      "id": "I03",
+      "criterion": "Collect comparable baselines, coordinate owners, establish shared profiling methodology, test alternatives and publish measured trade-offs."
+    },
+    {
+      "id": "I04",
+      "criterion": "Avoid blanket mandates: quantify memory overhead versus throughput impact, define targeted guidance and exceptions, and monitor regressions and adoption."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "How would a staff engineer investigate this across several libraries?",
+      "indicator_ids": [
+        "I03"
+      ]
+    },
+    {
+      "prompt": "How would a principal engineer decide whether to mandate padding?",
+      "indicator_ids": [
+        "I04"
+      ]
+    }
+  ],
+  "red_flags": [
+    "Use padding on every object.",
+    "A CPU flame graph alone proves false sharing.",
+    "A performance regression proves memory-model incorrectness."
+  ],
+  "competency_dimensions": [
+    "diagnose"
+  ],
+  "leadership_competencies": [
+    "engineering_judgement",
+    "technical_leadership",
+    "accountability"
+  ],
+  "references": [
+    {
+      "title": "Linux kernel documentation",
+      "version": "Architecture-dependent example",
+      "locator": "False sharing and performance investigation",
+      "url": "https://docs.kernel.org/kernel-hacking/false-sharing.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 21",
+      "locator": "§17.4",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 25",
+      "locator": "§17.4",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html",
+      "checked_date": "2026-12-18"
+    }
+  ],
+  "technology_scope": [
+    "CPU-model-dependent",
+    "Java-21",
+    "Java-25"
+  ],
+  "verification": "Design a controlled benchmark with warmup, repeated measurements, hardware/JVM metadata and matched semantics; no measured false-sharing result is claimed.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.01-004",
+      "objective_revision": 1,
+      "dimensions": [
+        "diagnose"
+      ],
+      "levels": [
+        "Senior",
+        "Staff",
+        "Principal"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "CPU-model-dependent"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-020",
+      "objective_revision": 1,
+      "dimensions": [
+        "diagnose"
+      ],
+      "levels": [
+        "Senior",
+        "Staff",
+        "Principal"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "CPU-model-dependent"
+      ],
+      "indicator_ids": [
+        "I02"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ]
+}

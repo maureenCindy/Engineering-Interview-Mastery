@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M01-VERIFY-001",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.01",
+  "objective_ids": [
+    "LO-1.01-022"
+  ],
+  "type": "VERIFY",
+  "target_levels": [
+    "Senior",
+    "Staff",
+    "Principal"
+  ],
+  "level_expectations": {
+    "Senior": "Reject the portability claim and demonstrate a service-level evidence plan.",
+    "Staff": "Establish a cross-library validation and review pattern.",
+    "Principal": "Define risk-based standards for portable concurrency and evidence across the portfolio."
+  },
+  "evidence_mode": "hypothetical",
+  "prompt": "A library author argues that a lock-free plain-field handoff is safe because it passed a billion iterations on one x86 JVM. Review this claim and specify a portability validation strategy.",
+  "recall_answer": "A successful benchmark is not a specification proof. Identify the missing synchronization, replace the handoff with a documented mechanism, reason about the legal executions, then test across runtime and hardware configurations.",
+  "answer_framework": [
+    "State the claimed invariant and all shared fields.",
+    "Identify the relevant JMM edges and invalid assumptions about a specific CPU, object layout or JIT.",
+    "Use independent spec reasoning, litmus tests and representative platform coverage; distinguish correctness from performance testing."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "Identify the invalid assumption that observation on one machine constrains legal executions on all machines. Establish a Java-level synchronization argument and document hardware-/JVM-specific performance evidence separately."
+    },
+    {
+      "id": "I02",
+      "criterion": "Publish synchronization contracts, adopt concurrency-focused review and stress checks, assign ownership, and monitor changes across versions; no finite test suite replaces the proof."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "How would you stop similar regressions in shared libraries?",
+      "indicator_ids": [
+        "I02"
+      ]
+    }
+  ],
+  "red_flags": [
+    "A billion passing trials proves correctness.",
+    "Every legal JMM outcome must appear in testing.",
+    "Java 21 and 25 must emit identical machine instructions."
+  ],
+  "competency_dimensions": [
+    "verify"
+  ],
+  "leadership_competencies": [
+    "engineering_judgement",
+    "technical_leadership",
+    "accountability"
+  ],
+  "references": [
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 21",
+      "locator": "§17.4.3–17.4.5, §17.4.8",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 25",
+      "locator": "§17.4.3–17.4.5, §17.4.8",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "VarHandle API",
+      "version": "Java SE 21",
+      "locator": "Access modes and fence methods",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/invoke/VarHandle.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "VarHandle API",
+      "version": "Java SE 25",
+      "locator": "Access modes and fence methods",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/invoke/VarHandle.html",
+      "checked_date": "2026-12-18"
+    }
+  ],
+  "technology_scope": [
+    "CPU-model-dependent",
+    "Java-21",
+    "Java-25"
+  ],
+  "verification": "Review source against JLS and API requirements; use stress tests as falsification, not exhaustive confirmation.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.01-022",
+      "objective_revision": 1,
+      "dimensions": [
+        "verify"
+      ],
+      "levels": [
+        "Senior",
+        "Staff",
+        "Principal"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "CPU-model-dependent"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ]
+}
