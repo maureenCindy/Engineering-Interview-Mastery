@@ -1,0 +1,176 @@
+# PRODUCT-SPEC-001 — Engineering Interview Mastery: Product Requirements Specification
+
+| Field | Value |
+|---|---|
+| Status | Proposed — product-owner review |
+| Version | 0.1 |
+| Date | 2026-12-18 |
+| Owner | Zaratech |
+| Product | Engineering Interview Mastery |
+| Related | VISION-001 v0.1, PERSONAS-001 v0.1, FLASHCARD-SPEC-001 v1.0, COMPETENCY-001 v1.0, COVERAGE-001 v0.3, CONTENT-STRATEGY-001 |
+
+## 1. Purpose and outcome
+
+Establish the candidate-facing learning and interview preparation product, the content authoring and release capabilities required to support it, and clear stages of delivery. This specification describes what the experience must achieve, not a UI design or implementation architecture.
+
+The initial programme targets experienced backend, platform and distributed-systems individual contributors preparing for Senior, Staff and Principal roles. It provides technical recall, practical implementation, diagnosis and verification, system design, authentic behavioral story practice, and role-calibrated mock interviews. See [VISION-001](../product/VISION-001.md) and [PERSONAS-001](../product/PERSONAS-001.md).
+
+## 2. Baselines and current state
+
+| Element | State at specification date |
+|---|---|
+| Syllabus | Frozen SYLLABUS-001 v1.0: 68 modules, eight pillars. |
+| Flashcard specification | FLASHCARD-SPEC-001 v1.0 approved; rich content contract and quality gates. |
+| Competency framework | COMPETENCY-001 v1.0 approved; five technical dimensions, role anchors and evidence modes. |
+| Coverage plan | COVERAGE-001 v0.3 adopted for pilot implementation; formal review pending. |
+| Pilot | Module 1.01: 25 source clauses, 26 draft objectives, 12 rich draft assessments (11 technical, one practical); all 26 provisionally mapped, not approved. STAR companion is non-counting. |
+| Practical evidence | Reference lost-update lab run for 200 controlled rounds on JDK 21/amd64; JDK 25 and Kotlin runtime runs not claimed. |
+| Tooling | JSON schemas, structural coverage validator and regression tests exist for baseline module-local records. Supplemental/cross-module contracts, release exporters and full platform do not yet exist. |
+| Approved syllabus coverage | Not yet computable. No module claimed complete. |
+
+The baseline is authoritative for content scope, the flashcard spec for content structure, the competency framework for interpretation of evidence, and the coverage plan for completeness. This product specification does not change any of those approved contracts, waive the pending pilot review, or authorize a new baseline.
+
+## 3. Delivery scope and priorities
+
+Requirements use delivery tags A (calibrate pilot), B (early-access content packs), C (complete curriculum release) and D (interactive platform). A/B/C describe content maturity; D is an experience layer which may be prototyped with reviewed partial content but is not committed for immediate development. A stage tag indicates the earliest release at which the requirement must be satisfied, not an implementation order for every task. Requirements are cumulative when applicable.
+
+| Stage | In scope | Exit criteria |
+|---|---|---|
+| A — Pilot | Module 1.01 inventory and assessments, canonical schemas, source evidence, structural and semantic review, representative trial/calibration, gaps report | Approved coverage plan, pilot denominator/artifacts/mappings and product-owner pilot decision; findings resolved or documented. No bulk generation until accepted. |
+| B — Scoped early access | Reviewed module packs, representative labs and STAR/system design practice, usable study guide and selected portable delivery format(s) | Only approved content released; exact scope, version and limitations shown. Usability feedback recorded. Licensing/distribution decision completed before distribution. |
+| C — Complete curriculum | All baseline modules, separately inventoried supplemental interview tracks, practical evidence, role-calibrated mock loops, release/export validation | Strict baseline release check passes; reviewed 100% approved objective coverage, plus independent supplemental-track gates, role/dimension and practical gates, export QA. No known blocking findings. |
+| D — Platform | Personalized learning plan, searchable content, study/review, private evidence/story workspace, exercises and mock interviews, gap reports and progress | Separate architecture, privacy/security, accessibility, operating-cost and product-readiness review; demonstrate candidate journeys and operational controls. Partial platform releases must disclose content scope. |
+
+### Out of scope for A/B/C
+
+- A custom web/mobile application, accounts, payment processing, subscriptions, social features or employer dashboards; these are possible later product decisions.
+- Automated hiring recommendations, personality/aptitude inference, scored leaderboards or externally recognized certifications.
+- A claim to cover every employer, programming language or specialist engineering role.
+- Copies of proprietary interview questions, test suites, leaked rubrics, or confidential employer material.
+- Automatic assessment of real stories as true or proven by AI; employer verification of candidate work is not supplied.
+
+AI coach, speech capture, organization dashboards, integrations and paid plans remain optional future enhancements with separate requirements, privacy and commercial approval; not assumed in the MVP.
+
+## 4. Actors and responsibility
+
+| Actor | Responsibility |
+|---|---|
+| Learner | Chooses target, studies, attempts tasks, reflects on gaps and controls personal evidence. |
+| Content author | Decomposes objectives and authors original assessments with references and reviewable criteria. |
+| Technical reviewer | Checks claims, version applicability, invariants, practical references/evidence, and semantic mappings. |
+| Editorial/competency reviewer | Checks clarity, answer discrimination, level scope, evidence mode and authentic-story safeguards. |
+| Product owner/release maintainer | Accepts scope, decides release, licensing, scope changes and unresolved non-blocking limitations. |
+| Coach/instructor (optional) | Supports a learner who elects to share a defined artifact/session; not automatically entitled to private data. |
+| Platform operator (future) | Operates the service under defined permissions, security, retention and support obligations. |
+
+A person may fill more than one content role if each decision is recorded in the relevant record. Authoring and mechanical validation alone never confer approval. Reviewer identity/decision metadata follows COVERAGE-001; personal practice and private review histories do not enter the repository.
+
+## 5. Candidate-facing functional requirements
+
+Each requirement supplies an observable acceptance condition. Delivery format may be Markdown/JSON, a printable or importable pack, a manual worksheet, or a later platform, subject to the relevant stage. Do not require a platform for an offline content pilot.
+
+| ID | First stage | Requirement | Acceptance evidence |
+|---|---|---|---|
+| EIM-FR-001 | B | Show product scope, intended audience, target levels, prerequisites, syllabus revision, released modules and known limitations. | Learner can identify included and missing modules, stack focus and whether the release is partial; no 100% claim from drafts. |
+| EIM-FR-002 | B | Let learner choose Senior, Staff or Principal target and prioritize time, technologies and areas of interest; provide changeable study guidance. | Study guide supports all three levels and states shared foundations; changing target does not relabel old performance or omit prerequisites. |
+| EIM-FR-003 | B | Provide module outline, objective statements, dependencies where meaningful, suggested study order and references. | Learner can trace a module and prompt to objectives and find prerequisites and primary sources. |
+| EIM-FR-004 | B | Support active recall: attempt primary prompt before revealing a concise answer, then inspect full reasoning, examples, limits and probes. | User can practise unaided and compare reasoning against the same revision of the rich card; important qualifiers survive abbreviated views/exports. |
+| EIM-FR-005 | B | Distinguish question type, evidence mode, target roles, technical/version scope and applicable competency criteria. | Representative concept, design, diagnosis, verify, implementation and experiential prompts show suitable answer criteria and no misleading role labels; experiential prompts use real STAR evidence. |
+| EIM-FR-006 | B | Provide practical module tasks and reference implementations/oracles where relevant, with setup, failure modes and limitations. | Learner can reproduce the pilot on its documented runtime, attempt the task before viewing the answer, inspect expected invariant and evidence; unsupported environments are explicit. |
+| EIM-FR-007 | B | Offer scoped authentic STAR practice: Situation, Task, Action, Result plus Evidence and Reflection. | A Senior/Staff/Principal learner can draft their own story privately; prompts distinguish personal action, outcomes, uncertainty and role scope. No fictional experience presented as real. |
+| EIM-FR-008 | B | Include system design, comparison and incident diagnosis cases with supplied constraints and multiple defensible paths. | Case criteria reward requirements/invariants, alternatives, trade-offs, failure/recovery and verification rather than one predetermined vendor/design. |
+| EIM-FR-009 | B | Provide a way to identify gaps and recommend follow-up study or exercises. Initially use a self-guided worksheet/rubric. | Learner can mark observed evidence separately from unattempted/not observed items and identify a concrete next study action; no averaged role rating. |
+| EIM-FR-010 | C | Provide coding/algorithms, low-level design, behavioral/leadership and integrated scenario packs as explicit supplemental scope. | Independent supplemental inventories and reviewed mappings distinguish these from baseline modules; coverage and gaps reported separately. |
+| EIM-FR-011 | C | Provide representative time-boxed mock interview loops for each target level, including technical and appropriate behavior/design/practical reasoning. | Loop guide identifies prompt revisions, applicable dimensions, acceptable variants, role-specific probes and evaluation criteria; candidate gets evidence-linked next steps instead of a universal hiring prediction. |
+| EIM-FR-012 | C | Release portable print/PDF, interoperable JSON and Anki-compatible learning artifacts with version and traceability if licensing and tooling support distribution. | Export/import samples reconcile IDs/revisions and objective mappings; necessary qualifiers and guide links survive; rendered output checked for truncation; report format limitations. If format removed, approve a scoped requirement change, not a silent omission. |
+| EIM-FR-013 | D | Discover and navigate content by pillar, module, type, role, version and prerequisite; support search and responsive layouts. | Learner can find a card and its related module, objective, reference and practice task on supported desktop/mobile viewports. |
+| EIM-FR-014 | D | Persist private study plan, review state, bookmark and learner-controlled reminders; support spaced repetition with transparent due/learning state. | Reviewing a card updates its personal next-review state per documented scheduler rules. Learner can adjust or reset preferences; a changed card revision triggers a clear review/relearning decision. |
+| EIM-FR-015 | D | Provide private story workspace and practical attempt/evidence records with optional explicit sharing. | Learner can edit, export and delete own entries; another account cannot access them unless the later approved sharing flow grants precise scope. No private data committed to Git. |
+| EIM-FR-016 | D | Support practice session navigation and feedback, including mock-loop timing, pause/resume where appropriate and post-session gap report. | A learner completes a representative session with evidence recorded against card/exercise revision and receives prioritized, explainable practice actions. |
+| EIM-FR-017 | D | Show private study progress (attempted, due, completed), observed competency evidence and published content coverage separately. | UI clearly labels units/denominators; cannot confuse personal progress, provisional content mapping, source coverage, or ordinal readiness anchors; stale/Not observed data are visible. |
+| EIM-FR-018 | D | Account lifecycle and optional coaching/sharing if a hosted product is approved. | Owner controls access, export/deletion and revocation; no default access for employer, instructor or another learner. Any future organization access is a separate explicit product/policy decision. |
+
+## 6. Content and governance functional requirements
+
+| ID | First stage | Requirement | Acceptance evidence |
+|---|---|---|---|
+| EIM-CR-001 | A | Preserve frozen PDF and catalogue source traceability with stable objective IDs and exact clause/source locators. | Bootstrap digest passes; technical/editorial reviewer confirms the source ledger matches the actual PDF and covers its outcome, topics and practical evidence. |
+| EIM-CR-002 | A | Store canonical rich content and mapping records conforming to versioned schemas with references, role/dimension criteria and lifecycle metadata. | Structural validator passes; malformed, duplicate, dangling, stale and invalidly approved records fail as applicable. |
+| EIM-CR-003 | A | Require actual technical, editorial and mapping review decisions before counting coverage. | Drafts/retired/stale mappings cannot count; reviewers examine exact indicator evidence, scope versions and required dimensions. No automatic approval. |
+| EIM-CR-004 | A | Produce machine-readable and human-readable coverage reports; distinguish provisional mapping from approved coverage and report missing inventory, scope, dimension and practical evidence. | Existing validator/semantic review report gaps; overall percentage stays Not yet computable if denominator unapproved or incomplete; strict release check rejects incomplete baseline. |
+| EIM-CR-005 | B | Generate scoped, reproducible approved-content releases with manifest of source/catalogue/card/schema revisions and validation results. | Rebuild from identified Git commit with documented commands; only eligible content included; release version and known omissions accompany artifact. |
+| EIM-CR-006 | C | Extend canonical inventory/mapping contracts for separate supplemental tracks and cross-module scenarios before counting their content. | Approved scope/IDs, indicator-level references and stale/invalid mapping tests; no double-counting integrated coverage or inflating baseline denominator. |
+| EIM-CR-007 | B | Enforce revision/re-review, actionable defect reporting and transparent retirement/replacement. | Change a version-sensitive claim in a controlled test, invalidate affected approvals/mappings, produce gap report and re-release after review. Preserve prior versions in history. |
+| EIM-CR-008 | B | Track release-readiness checks, meaningful technical evidence, reviewed learning coverage and export integrity; preserve original authorship/licensing decisions. | Release checklist includes evidence and decisions, safeguards against confidential or unauthorized material, and known limitations. No silent promotion of prototype content. |
+| EIM-CR-009 | D | Deliver canonical approved content to platform consumption with stable IDs, revision, version, and status; do not maintain a competing answer source. | Ingest validation rejects malformed release, supports publication/rollback and keeps previous private attempts attributable to exact revision; retired content handled explicitly. |
+
+## 7. Data and reporting semantics
+
+These are conceptual records; the actual schema must be designed in a separate implementation specification.
+
+| Record | Ownership and meaning |
+|---|---|
+| Source baseline/module, objective, card/exercise, indicator, mapping, release manifest | Shared governed content. Stable identities and exact revisions; objective coverage calculated per approved baseline. |
+| Personal plan, review state, practice attempt, story, evidence, feedback | Private learner records, outside the shared repository. Link content ID/revision and evidence mode, not merely latest answer text. |
+| Mock session, criterion observation | Applicable dimensions, prompt revision, source of evidence, observed rating or Not observed, gaps and uncertainty; no additive role score. |
+| Candidate-supplied technical artifacts and STAR narratives | Candidate-owned, potentially sensitive. Minimize collection, prevent unsolicited confidential data, require consent for defined sharing. |
+| Content defect and decision | Public content issue may identify non-sensitive revision and technical detail; reviewer decision metadata belongs in governed records; internal/private discussion held outside public bank. |
+
+The word **coverage** refers to approved source/objective traceability (see COVERAGE-001). **Study progress** refers to engagement with selected released material with an explicit denominator. **Competency evidence** refers to observations from a particular evidence mode under COMPETENCY-001. Display them separately. A personal readiness report presents observed capabilities, gaps, uncertainty and suggested actions; it is not a certification or probability of interview success.
+
+## 8. Non-functional and safety requirements
+
+| ID | Stage | Requirement and acceptance |
+|---|---|---|
+| EIM-NFR-001 | A+ | **Accuracy:** material technical claims validated against authoritative references, deterministic evidence where applicable or explicit reasoning. Review all version qualifiers; tests use documented environment; no unsupported runtime claims. |
+| EIM-NFR-002 | A+ | **Maintainability:** stable IDs, small reviewable commits, schemas, reproducible commands and tests; baseline bytes unchanged. Review affected mappings after changes, and maintain version history. |
+| EIM-NFR-003 | B+ | **Usability/accessibility:** concise and readable recall view, rich guide, legible rendering, navigable structure and accessible alternatives to essential diagrams; validate with representative learners and test all released formats. |
+| EIM-NFR-004 | B+ | **Privacy and integrity:** no employer-confidential/private interview material or candidate data in content repo. For self-study offline, explain learner custody. For any hosted service, private-by-default records, minimal collection/retention, authorization tests, consent-based sharing, secure transport/storage, account deletion/export and controlled backups require a privacy/security review. |
+| EIM-NFR-005 | B+ | **Reliability:** reproducible releases and dependency/version metadata, recoverable content revision and documented rollback. Platform recovery objectives, traffic targets and service levels to be specified from observed demand before production release, not invented here. |
+| EIM-NFR-006 | B+ | **Portability:** released artifacts independently usable in documented supported formats; export preserves learning meaning, stable references and necessary qualifiers; no hidden requirement to buy a particular third-party tool for basic study. |
+| EIM-NFR-007 | B+ | **Authenticity and IP:** original prompts; attribute primary sources, avoid copying employer questions/assets, distinguish hypothetical from real experience, approve licensing/publication before distribution. |
+| EIM-NFR-008 | D | **Hosted accessibility and responsiveness:** keyboard operability, visible focus, readable contrast, non-color-only status, appropriate responsive layouts and assistive-technology tests; choose and document conformance target in implementation spec. |
+| EIM-NFR-009 | D | **Operational readiness:** approved deployment, monitoring and incident handling, abuse protection, recovery/restore checks, performance budgets for representative devices/connectivity and cost targets; release tests against agreed budgets. |
+| EIM-NFR-010 | D or explicit separate enhancement | **AI safeguards:** optional AI feedback does not claim independent verification unless supported by actual evidence; disclose uncertainty, protect private data, require human control for consequential decisions, evaluate accuracy/bias with representative evidence. No AI coach required for A/B/C. |
+
+## 9. End-to-end acceptance journeys
+
+| Journey | Given / When / Then |
+|---|---|
+| J1 — first study | Given a released module pack, when a learner selects a target role and a concept, they can attempt the question unaided, inspect the rich answer and locate the relevant objective and reference. |
+| J2 — practical work | Given the reference lab and supported environment, when a candidate reproduces and fixes a failure, they can record their own observed evidence, explain invariant/HB or other mechanism, inspect the supplied oracle/limitations and identify further verification. |
+| J3 — behavioral story | Given a real prior experience, when a candidate completes STAR + evidence/reflection, they can answer role-specific probes without inventing an impact metric or exposing confidential details; an honest absence of evidence is acceptable. |
+| J4 — mock interview | Given a representative target-level loop, when a candidate completes practice, they get dimension-specific observations with evidence mode, prompt revision, uncertainty and prioritized next steps. Not observed is not failure or success. |
+| J5 — incremental release | Given an incomplete bank, when release maintainer packages reviewed content, the manifest discloses included/excluded modules and revisions; provisional mappings never claim approved coverage; strict complete release fails. |
+| J6 — corrected content | Given an approved artifact that requires a changed claim, when maintainer revises it, affected approvals/mappings no longer grant credit until reviewed; new release is traceable and old attempts retain their revision. |
+| J7 — private platform learner | Given separate authenticated learners (future), when one writes or deletes a STAR entry or practical record, another cannot access it; export/delete behavior and permissions are independently tested. |
+
+## 10. Release gates and outcome measurement
+
+- A: product owner reviews scope, competencies, coverage plan and pilot review pack; actual technical/editorial approval, semantic mapping review and a practical/learner calibration are recorded. Existing structural QA is necessary but not sufficient.
+- B: explicit approved scope and license/distribution decision; content/format QA, practical task verification, user-facing limitations, initial feedback and viable production process.
+- C: all baseline release gates plus separate supplemental-track scope and review; complete role/dimension/practical gates, mock-loop calibration, exports and release manifest. Use strict coverage validation plus human semantic approval. No unresolved release-blocking findings.
+- D: approved requirements for account, privacy, security, accessibility, support and operations; user journeys, release ingestion and rollback tested. Validate that platform does not introduce divergent content or misleading readiness claims.
+
+Measure learner task success, ability to explain reasoning on fresh variants, usefulness of gap feedback, practical completion and defect remediation. Track author/reviewer effort and turnaround for planning. Establish baselines and agree numerical targets during pilot; do not report invented measurements, collapse ordinal ratings into a score, or correlate preparation with job offers without evidence.
+
+## 11. Open product decisions
+
+| Decision | Required before |
+|---|---|
+| Product vision/personas/requirements/content strategy acceptance and calibration trial design | A completion |
+| Which reviewed modules are bundled in first early access; supported formats and distribution/license | B release |
+| Expanded scope and schemas for supplements and integrated mappings; release manifest/export format | C claim or cross-module mapping credit |
+| Platform build-versus-buy, UI, supported runtimes, stack and architecture, authentication/data policy, operating targets | D implementation |
+| Commercial model, pricing, brand/domain, support, coaching and enterprise terms | Paid or organization-specific release |
+| Any AI-enhanced evaluation or sharing/integration with assessment product | Separate explicit scope, consent, evidence strategy and security review |
+
+## 12. References
+
+- [Product vision](../product/VISION-001.md)
+- [Target personas](../product/PERSONAS-001.md)
+- [FLASHCARD-SPEC-001](FLASHCARD-SPEC-001.md)
+- [COMPETENCY-001](../framework/COMPETENCY-001.md)
+- [COVERAGE-001](../planning/COVERAGE-001.md)
+- [Pilot review pack](../planning/PILOT-1.01-review.md)
+- [Current delivery roadmap](../planning/roadmap.md)
