@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-CONCEPT-001",
-  "revision": 2,
+  "revision": 3,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -19,8 +19,8 @@
     "Senior": "Explain the mechanism accurately and identify the consequential service-level risk."
   },
   "evidence_mode": "recall",
-  "prompt": "Two workers increment a shared int. First it is plain, then volatile. Explain what changes and what may still go wrong in Java and Kotlin/JVM.",
-  "recall_answer": "Volatile makes individual accesses visible and ordered, not the compound increment atomic. Plain conflicting unordered accesses race; volatile increments can still lose updates.",
+  "prompt": "Two Java workers increment a shared int, first plain and then volatile. Repeat the reasoning for a Kotlin/JVM Int backing field, plain and annotated with kotlin.concurrent.Volatile. Distinguish visibility, atomicity, ordering and the effect on the compound increment.",
+  "recall_answer": "Volatile accesses are individually atomic and provide visibility/ordering, not atomic read-add-write. Plain unordered conflicting accesses constitute a data race; two volatile increments can still lose an update. Kotlin/JVM backing fields follow the same rules.",
   "answer_framework": [
     "Separate visibility, atomicity and ordering.",
     "Compare plain reads/writes with volatile accesses; reason about the read-add-write interleaving.",
@@ -29,15 +29,15 @@
   "expected_indicators": [
     {
       "id": "I01",
-      "criterion": "Visibility governs observations; atomicity governs indivisibility. Both workers can read 0 and write 1 even when each access is volatile."
+      "criterion": "For Java int and Kotlin/JVM Int fields, distinguish visibility (which writes a read may observe), atomicity (indivisible operation), and ordering. In both languages two workers can read 0 and then write 1 even when the backing field is volatile; ++ is read-add-write, not one atomic update."
     },
     {
       "id": "I02",
-      "criterion": "Identify the plain read/write or write/write conflict on the same shared variable, at least one write, with no happens-before between them. Distinguish a logical race on a volatile compound operation."
+      "criterion": "In each plain-field example identify a conflicting cross-thread read/write or write/write on the same field, with at least one write and no happens-before ordering. A lost update on a volatile compound operation is a logical race; the loss alone does not establish an unsynchronized plain-field conflict."
     },
     {
       "id": "I03",
-      "criterion": "A Java volatile write orders subsequent reads of that field under the synchronization order; preceding writes can become visible through the edge. Kotlin/JVM @Volatile applies to the backing field, not a whole getter or compound increment."
+      "criterion": "A volatile write happens-before subsequent reads of that field in synchronization order; preceding actions are ordered transitively with subsequent reader actions. Kotlin/JVM kotlin.concurrent.Volatile marks the backing field, not the whole accessor or ++ operation."
     },
     {
       "id": "I04",
@@ -109,7 +109,8 @@
       ],
       "scope": [
         "Java-21",
-        "Java-25"
+        "Java-25",
+        "Kotlin-JVM"
       ],
       "indicator_ids": [
         "I01"

@@ -1,14 +1,16 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-CONCEPT-002",
-  "revision": 2,
+  "revision": 3,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
   "module_id": "1.01",
   "objective_ids": [
     "LO-1.01-003",
-    "LO-1.01-008"
+    "LO-1.01-007",
+    "LO-1.01-008",
+    "LO-1.01-027"
   ],
   "type": "CONCEPT",
   "target_levels": [
@@ -18,12 +20,13 @@
     "Senior": "Explain the mechanism accurately and identify the consequential service-level risk."
   },
   "evidence_mode": "recall",
-  "prompt": "Initially x=y=0. T1 writes x=1 then reads y; T2 writes y=1 then reads x, with plain fields. Can both reads see zero? Explain why this does not require a broken CPU.",
-  "recall_answer": "Zero/zero can be legal for racy plain fields. Compilers and CPUs may expose observations unlike one global source-order interleaving. Correctly synchronized Java programs have sequentially consistent behavior.",
+  "prompt": "Initially x=y=0 with plain Java fields. T1 writes x=1 then reads y; T2 writes y=1 then reads x. Can both reads return zero? Explain the separate roles of a compiler/JIT transformation and the CPU memory system; define sequential consistency.",
+  "recall_answer": "Zero/zero is permitted for this racy program but not under sequential consistency. JIT transformations and hardware store buffering can change observable ordering within JMM constraints; neither is a required physical trace.",
   "answer_framework": [
-    "Try constructing a sequentially consistent total order: zero/zero would require conflicting cyclic order constraints.",
-    "Separate language-permitted results from actual compiler/hardware actions.",
-    "Apply the correctly synchronized program guarantee; do not infer that race-free guarantees logical multi-step atomicity."
+    "Derive the cyclic ordering contradiction for zero/zero under a sequentially consistent total order.",
+    "For compiler/JIT, consider moving an independent plain load before a plain store when legal under intra-thread and JMM constraints; distinguish this from hardware effects.",
+    "For hardware, consider stores buffered locally while independent loads observe the other location before its store becomes globally observable, as permitted for ordinary cacheable memory by Intel 64.",
+    "Apply the correctly synchronized program guarantee; race freedom is not multi-step atomicity."
   ],
   "expected_indicators": [
     {
@@ -32,7 +35,7 @@
     },
     {
       "id": "I02",
-      "criterion": "Explain an allowed optimization or store-buffer effect as a possible mechanism, not a required instruction trace; the JMM constrains observable outcomes and an implementation may differ across processors."
+      "criterion": "Give a specific permitted compiler transformation: a JIT may move an independent plain load before a plain store when the transformation preserves intra-thread semantics and JMM-allowed outcomes; it may also reuse a plain read when legal (JLS forward-substitution example). This explains a possible observable change, not a claim about actual emitted instructions."
     },
     {
       "id": "I03",
@@ -41,6 +44,10 @@
     {
       "id": "I04",
       "criterion": "No for these four accesses: the total synchronization order consistent with program order prevents the cyclic zero/zero outcome. This still does not turn a sequence of operations into a transaction."
+    },
+    {
+      "id": "I05",
+      "criterion": "Separately explain a hardware mechanism: each processor can buffer its store and perform the load of the other location before that other store is observable, allowing both loads to return 0. Intel 64 permits load-after-store reordering for different locations in ordinary cacheable memory. Other hardware rules differ; the JMM, not the assumed machine trace, determines Java-level guarantees."
     }
   ],
   "follow_ups": [
@@ -73,6 +80,13 @@
       "locator": "§17.4.3–17.4.5, §17.4.8",
       "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html",
       "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Intel 64 and IA-32 Architectures Software Developer’s Manual",
+      "version": "Vol. 3A (2024 edition)",
+      "locator": "Memory ordering: loads may be reordered with earlier stores to different locations, PDF p. 295",
+      "url": "https://cdrdv2-public.intel.com/835754/253668-sdm-vol-3a.pdf#page=295",
+      "checked_date": "2026-12-18"
     }
   ],
   "technology_scope": [
@@ -102,6 +116,25 @@
       "review": null
     },
     {
+      "objective_id": "LO-1.01-007",
+      "objective_revision": 2,
+      "dimensions": [
+        "understand"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "indicator_ids": [
+        "I02"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
       "objective_id": "LO-1.01-008",
       "objective_revision": 1,
       "dimensions": [
@@ -116,6 +149,26 @@
       ],
       "indicator_ids": [
         "I03"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-027",
+      "objective_revision": 1,
+      "dimensions": [
+        "understand"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "CPU-model-dependent"
+      ],
+      "indicator_ids": [
+        "I05"
       ],
       "status": "draft",
       "review": null
