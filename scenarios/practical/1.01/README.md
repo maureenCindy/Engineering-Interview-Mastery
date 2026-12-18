@@ -2,6 +2,10 @@
 
 **Hypothetical exercise**, not a candidate's past experience. Goal: reproduce and fix a shared-counter bug, justify the happens-before relationships and establish repeatable evidence. This is the lost-update alternative allowed by the syllabus; unsafe publication is addressed in separate conceptual and implementation cards.
 
+## Independent pilot calibration
+
+Use the [candidate-only pack instructions](calibration/CANDIDATE.md), [reviewer runbook](calibration/REVIEWER.md) and [blank findings template](calibration/TRIAL-FINDINGS-TEMPLATE.md) for M01-D04. Do not give this reference answer to a candidate before the first attempt. The independent session remains separate from the author reference runs below.
+
 ## Candidate task
 
 Before inspecting the reference solution, explain what must hold after two successful increments from zero. Write a harness that forces both workers to read the old value before either can write, then fix the counter. Beyond the forced schedule, stress both implementations using multiple worker counts and repeated, unforced overlapping increments. Submit your own runnable code, happens-before diagram, runtime/architecture, workload, repetitions, controls, oracle, observed counts, error/timeout handling, and limits. Keep personal practice artifacts outside the shared repository.
