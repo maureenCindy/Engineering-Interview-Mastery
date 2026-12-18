@@ -2,6 +2,15 @@
 
 A Zaratech curriculum and competency-based preparation bank for Senior, Staff and Principal backend/software engineers, with Java 21/25, Kotlin and transferable engineering principles.
 
+## Product planning (proposed for review)
+
+- [VISION-001 — Product vision](docs/product/VISION-001.md): content-first engineering mastery programme and long-term platform vision.
+- [PERSONAS-001 — Target audience and learner personas](docs/product/PERSONAS-001.md): Senior, Staff and Principal candidates, needs and journey.
+- [PRODUCT-SPEC-001 — Product requirements](docs/specifications/PRODUCT-SPEC-001.md): staged scope, requirements, acceptance and privacy boundaries.
+- [CONTENT-STRATEGY-001 — Content development and release strategy](docs/planning/CONTENT-STRATEGY-001.md): objective-led authoring, review gates and release plan.
+
+The new product documents are proposed. They do not change the frozen syllabus, mark the pilot approved, commit to a platform build or establish a commercial model. Review them and the Module 1.01 pilot before authoring the remaining modules.
+
 ## Start here
 
 - [Complete syllabus, v1.0 (PDF)](curriculum/Advanced_Backend_Engineering_Complete_Syllabus.pdf) — 43 pages, eight pillars, 68 modules and 432 suggested learning hours.
