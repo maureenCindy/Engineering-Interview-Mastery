@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M01-IMPLEMENT-002",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.01",
+  "objective_ids": [
+    "LO-1.01-015"
+  ],
+  "type": "IMPLEMENT",
+  "target_levels": [
+    "Senior"
+  ],
+  "level_expectations": {
+    "Senior": "Explain the mechanism accurately and identify the consequential service-level risk."
+  },
+  "evidence_mode": "hypothetical",
+  "prompt": "A service checks balance.get() >= amount and then calls balance.addAndGet(-amount). Two requests arrive concurrently. Repair the invariant that a nonnegative balance never goes below zero.",
+  "recall_answer": "Separately atomic calls do not make check-and-decrement atomic. Validate the amount, then use a CAS loop against the observed balance or hold one lock around the entire decision and update.",
+  "answer_framework": [
+    "State amount > 0 and balance >= 0, with appropriate numeric limits.",
+    "CAS loop: read b; if b < amount reject; if compareAndSet(b,b-amount) succeeds accept; otherwise retry from a fresh read.",
+    "If updating several fields or external effects, use a synchronization/transaction boundary appropriate to the full invariant; do not repeat external effects in CAS retry."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "Present correct read-modify-write or one critical section, including stale-value retry/recheck. Explain why separate atomic reads and updates cannot preserve the compound invariant. JVM AtomicInteger/AtomicLong are callable from Kotlin/JVM with the same contract."
+    },
+    {
+      "id": "I02",
+      "criterion": "Not necessarily; CAS retries can starve individual threads. Measure contention and consider bounded backoff or a lock where appropriate."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "Does an atomic implementation guarantee fairness?",
+      "indicator_ids": [
+        "I02"
+      ]
+    }
+  ],
+  "red_flags": [
+    "Check and update are safe because both methods are atomic.",
+    "Put side effects inside a retry loop."
+  ],
+  "competency_dimensions": [
+    "implement"
+  ],
+  "leadership_competencies": [],
+  "references": [
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 21",
+      "locator": "§17.4.5",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 25",
+      "locator": "§17.4.5",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "AtomicInteger API",
+      "version": "Java SE 25",
+      "locator": "incrementAndGet, compareAndSet",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html",
+      "checked_date": "2026-12-18"
+    }
+  ],
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "verification": "Use a barrier to race two debits against a balance that permits only one; check accepted count, final balance, validation and contention.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.01-015",
+      "objective_revision": 1,
+      "dimensions": [
+        "implement"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ]
+}

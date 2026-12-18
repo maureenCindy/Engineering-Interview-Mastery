@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M01-DESIGN-001",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.01",
+  "objective_ids": [
+    "LO-1.01-002",
+    "LO-1.01-013"
+  ],
+  "type": "DESIGN",
+  "target_levels": [
+    "Senior",
+    "Staff",
+    "Principal"
+  ],
+  "level_expectations": {
+    "Senior": "Design and verify a safe service-level snapshot.",
+    "Staff": "Align multiple services on a shared snapshot contract and migration.",
+    "Principal": "Define a durable organization-wide concurrency policy with risk, exceptions and outcome measures."
+  },
+  "evidence_mode": "hypothetical",
+  "prompt": "Design a safely published read-mostly routing configuration refreshed by one writer and consumed by request threads. The configuration contains a list. How will you prevent partial or mutable snapshots?",
+  "recall_answer": "Construct an immutable snapshot with defensively copied immutable elements; publish the complete snapshot through a volatile/atomic reference. Readers capture one reference per request.",
+  "answer_framework": [
+    "Define one-version-per-request invariant and ownership of nested data.",
+    "Construct outside the publication operation, then replace one shared reference.",
+    "Compare synchronized access versus volatile/atomic replacement; use CAS or serialize writers if updates depend on previous state."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "Justify safe publication using a volatile reference write and read, monitor-protected handoff, or class initialization for fixed config. Explain the cross-thread ordering and writer assumptions. Kotlin/JVM may use @Volatile on a backing field or Java AtomicReference."
+    },
+    {
+      "id": "I02",
+      "criterion": "Use actual immutability of reachable data or defensive copies, not merely final/val or an unmodifiable view of mutable input. A Kotlin read-only List interface does not imply underlying immutability."
+    },
+    {
+      "id": "I03",
+      "criterion": "Document snapshot semantics, provide one shared library and migration tests, measure partial-config incidents and adoption, roll out incrementally with rollback."
+    },
+    {
+      "id": "I04",
+      "criterion": "Define safe-publication contracts, exceptions and ownership, versioned compatibility tests, risk-based migration and evidence of reduced failure recurrence."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "Several teams need to migrate inconsistent config readers. How would you lead adoption?",
+      "indicator_ids": [
+        "I03"
+      ]
+    },
+    {
+      "prompt": "What should an organization-wide standard include?",
+      "indicator_ids": [
+        "I04"
+      ]
+    }
+  ],
+  "red_flags": [
+    "Publishing before construction completes.",
+    "Final reference means all reachable state is immutable.",
+    "CAS of a pointer automatically resolves side effects of failed updates."
+  ],
+  "competency_dimensions": [
+    "design"
+  ],
+  "leadership_competencies": [
+    "engineering_judgement",
+    "technical_leadership",
+    "accountability"
+  ],
+  "references": [
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 21",
+      "locator": "§17.4.5, §17.5",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 25",
+      "locator": "§17.4.5, §17.5",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Kotlin standard library Volatile",
+      "version": "Kotlin/JVM (API reference)",
+      "locator": "JVM backing field semantics",
+      "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.concurrent/-volatile/",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 25",
+      "locator": "§12.4.2 class initialization",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html#jls-12.4.2",
+      "checked_date": "2026-12-18"
+    }
+  ],
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "verification": "Test snapshot invariants under concurrent refresh and read; audit mutation paths and all publication points.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.01-002",
+      "objective_revision": 1,
+      "dimensions": [
+        "design"
+      ],
+      "levels": [
+        "Senior",
+        "Staff",
+        "Principal"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-013",
+      "objective_revision": 1,
+      "dimensions": [
+        "design"
+      ],
+      "levels": [
+        "Senior",
+        "Staff",
+        "Principal"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I02"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "alternate_solutions": [
+    "Protect all reads/writes with one lock.",
+    "Use a class-initialized immutable constant if no refresh is needed."
+  ]
+}

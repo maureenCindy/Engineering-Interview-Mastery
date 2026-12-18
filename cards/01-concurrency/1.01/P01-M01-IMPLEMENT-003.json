@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M01-IMPLEMENT-003",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.01",
+  "objective_ids": [
+    "LO-1.01-016"
+  ],
+  "type": "IMPLEMENT",
+  "target_levels": [
+    "Senior"
+  ],
+  "level_expectations": {
+    "Senior": "Explain the mechanism accurately and identify the consequential service-level risk."
+  },
+  "evidence_mode": "hypothetical",
+  "prompt": "Review lazy initialization: if (instance == null) synchronized (Lock.class) { if (instance == null) instance = new Service(); } return instance; instance is a plain static field. Repair it.",
+  "recall_answer": "Make the reference volatile and retain the second check under the same monitor, or use class initialization. Finish constructing Service before publication.",
+  "answer_framework": [
+    "The outer read bypasses the lock; a plain reference does not establish safe publication to that reader.",
+    "Use a private static volatile Service instance; ensure all initializations use the same monitor, and that constructors do not escape.",
+    "For static lazy initialization prefer the holder idiom where lifecycle permits."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "Correct double-checked locking uses volatile for the unsynchronized fast path, a recheck inside the lock to avoid duplicate initialization, and no constructor escape. Explain the publication edge; contrast with initialization-on-demand holder."
+    },
+    {
+      "id": "I02",
+      "criterion": "No. Multiple threads could pass the first check and initialize sequentially under the lock. The second check prevents duplicate initialization."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "Could the inner check be removed after adding volatile?",
+      "indicator_ids": [
+        "I02"
+      ]
+    }
+  ],
+  "red_flags": [
+    "Volatile is unnecessary because the writer locks.",
+    "Use a different lock per caller."
+  ],
+  "competency_dimensions": [
+    "implement"
+  ],
+  "leadership_competencies": [],
+  "references": [
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 21",
+      "locator": "§17.4.5, §17.5",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 25",
+      "locator": "§17.4.5, §17.5",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 25",
+      "locator": "§12.4.2 class initialization",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html#jls-12.4.2",
+      "checked_date": "2026-12-18"
+    }
+  ],
+  "technology_scope": [
+    "Java-21",
+    "Java-25"
+  ],
+  "verification": "Review all reference access paths and force simultaneous initial callers; assert identity and fully initialized state, not just no exceptions.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.01-016",
+      "objective_revision": 1,
+      "dimensions": [
+        "implement"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ]
+}

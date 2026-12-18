@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M01-IMPLEMENT-001",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.01",
+  "objective_ids": [
+    "LO-1.01-012",
+    "LO-1.01-014"
+  ],
+  "type": "IMPLEMENT",
+  "target_levels": [
+    "Senior"
+  ],
+  "level_expectations": {
+    "Senior": "Explain the mechanism accurately and identify the consequential service-level risk."
+  },
+  "evidence_mode": "hypothetical",
+  "prompt": "A Java constructor registers this with a listener registry before assigning final int timeout. Repair the code and explain final-field initialization semantics. What changes for a Kotlin/JVM init block?",
+  "recall_answer": "Finish initialization before making the instance reachable by other threads. Register outside construction and publish via a documented synchronization boundary; final fields are not a substitute for safe lifecycle management.",
+  "answer_framework": [
+    "Identify the premature escape path and possible callback before initialization.",
+    "Make construction private or use a factory that registers only the finished object.",
+    "Require a thread-safe registry/handoff and audit later mutations."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "Correctly constructed final fields have special initialization visibility guarantees when a reader obtains the reference; construction-time reachable values receive limited protection, not arbitrary later changes or all nonfinal fields. Do not assume Kotlin val always corresponds to a final field."
+    },
+    {
+      "id": "I02",
+      "criterion": "Move registration after full construction, including Kotlin init blocks and property initialization; use safe publication and ensure callbacks cannot observe partial state. Identify overridable method calls or asynchronous work from a constructor as additional escape risks."
+    },
+    {
+      "id": "I03",
+      "criterion": "Yes. The registry may safely publish all actions before insertion, but cannot make later constructor writes happen before a callback that already ran."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "If the registry is concurrent, can registration still be too early?",
+      "indicator_ids": [
+        "I03"
+      ]
+    }
+  ],
+  "red_flags": [
+    "Thread-safe registry makes constructor escape harmless.",
+    "Final field guarantees deep immutability forever."
+  ],
+  "competency_dimensions": [
+    "implement",
+    "understand"
+  ],
+  "leadership_competencies": [],
+  "references": [
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 21",
+      "locator": "§17.4.5, §17.5–17.5.2",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 25",
+      "locator": "§17.4.5, §17.5–17.5.2",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html",
+      "checked_date": "2026-12-18"
+    }
+  ],
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "verification": "Review constructor graph and registry contract, then force a callback at registration in a regression test.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.01-012",
+      "objective_revision": 1,
+      "dimensions": [
+        "understand"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-014",
+      "objective_revision": 1,
+      "dimensions": [
+        "implement"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I02"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ]
+}
