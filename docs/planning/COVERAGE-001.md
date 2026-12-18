@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Status | Adopted for pilot implementation — final review pending |
-| Version | 0.3 |
+| Status | Proposed final review candidate — M01-D01 pre-review complete; human approval pending |
+| Version | 0.4 |
 | Date | 2026-12-18 |
 | Owner | Zaratech |
 | Baseline | SYLLABUS-001 v1.0 |
@@ -11,7 +11,7 @@
 
 ## 1. Scope and integrity
 
-The frozen 43-page `curriculum/Advanced_Backend_Engineering_Complete_Syllabus.pdf` is the authoritative baseline. The 68 modules are enumerated in `curriculum/syllabus-manifest.json`; the editable catalogue retains the detailed topics, outcomes and practical evidence. Verify the PDF digest, module IDs and source headings before using them. Never silently change the baseline or remove a source clause to achieve a higher coverage percentage.
+The frozen 43-page `curriculum/Advanced_Backend_Engineering_Complete_Syllabus.pdf` is the authoritative baseline. The 68 modules are enumerated in `curriculum/syllabus-manifest.json`; the editable catalogue retains the detailed topics, outcomes and practical evidence. Verify the PDF digest, module IDs and source headings before using them. The pilot validator checks normalized clause text against the editable catalogue, not the actual PDF page. Before approving each inventory, compare extracted or read PDF text at its recorded page/module against the complete outcome, topic and practical ledger; document the comparison, including page and digest. Normalized comparisons aid traceability but do not replace review of material wording, alternatives or omissions. Never silently change the baseline or remove a source clause to achieve a higher coverage percentage.
 
 | Pillar | Module range | Count |
 |---|---|---:|
@@ -30,7 +30,7 @@ Coding/algorithms and behavioral/leadership (tracks 09/10), low-level design and
 ## 2. Source-to-objective decomposition
 
 1. Inventory every module outcome, topic clause and practical-evidence requirement in the baseline. Retain exact fragments and PDF page/module references; assign stable source-clause IDs within the module.
-2. Decompose each clause into independently assessable learning objectives (LOs) with an observable verb, defined boundary and required competency dimensions. Split objectives if independent aspects could pass/fail separately. Related source clauses may map to one objective where the same evidence explicitly addresses both. Preserve alternative paths indicated by the syllabus (e.g. a practical exercise may choose one of two bugs).
+2. Decompose each clause into independently assessable learning objectives (LOs) with an observable verb, defined boundary and required competency dimensions. Split objectives if independent aspects could pass/fail separately; a disjunctive indicator for a conjunctive source requirement cannot satisfy both. Preserve an actual source alternative as an alternative rather than forcing every pathway. Related source clauses may map to one objective where the same evidence explicitly addresses both. Preserve alternative paths indicated by the syllabus (e.g. a practical exercise may choose one of two bugs).
 3. Assign stable identifiers, e.g. `LO-1.01-001`. Do not recycle approved identifiers; split/replace through a recorded revision or retirement and remap all affected assessments. The illustrative IDs from v0.1 were not an approved inventory.
 4. A technical/editorial review of decomposition must check for missing clauses, misleading subdivisions, silent exclusions, duplicated objectives, and the fit of each dimension. Record reviewer, revision, decision and rationale. Approve the inventory before claiming a denominator. If any in-scope source concept is missing, return it to draft. Out-of-scope decisions that change the baseline require explicit approval and a new baseline version; do not use discretionary exclusions to inflate coverage.
 5. Use the reviewed objectives to author flashcards and exercises, rather than writing questions first and searching for superficial matching keywords.
@@ -41,7 +41,7 @@ The [Module 1.01 pilot inventory](objectives/LO-1.01.md) records the source deco
 
 The pilot uses JSON Schema Draft 2020-12 under `schemas/`, with versioned JSON inventories in `coverage/inventories/` and one rich card per JSON file under the pillar directory. Card-local mapping records are canonical; the card's objective ID index is validated against them. Indicator IDs are local to a card revision. A mapped indicator must explicitly test that objective, not merely mention it. Practical exercises are rich cards with practical evidence mode and an accompanying reproducible artifact where appropriate. Superseded revisions remain in Git; on-disk records can retain retired revisions, but only the highest current revision of each stable ID may count.
 
-Reviews record a technical and editorial decision, reviewer, date and rationale for the actual record revision. Draft records have null reviews or pending decisions; approval requires both passes. The pilot inventory records separate inventory review, plus objective-level review. Approval is a human editorial/technical decision, not a validator side effect. Do not copy approvals onto a changed revision. The validator reports provisional authored mappings separately from approved coverage and refuses a claimed complete release when any module is missing or incomplete. Scope keys are explicit version/technology tokens; a mapping must use a subset of both the objective and artifact scope. Required dimensions and scope are checked as dimension × scope pairs, not independent unions that could mask a version-specific gap.
+Reviews record a technical and editorial decision, reviewer, date and rationale for the actual record revision. Draft records have null reviews or pending decisions; approval requires both passes. The pilot inventory records separate inventory review, plus objective-level review. Approval is a human editorial/technical decision, not a validator side effect. Do not copy approvals onto a changed revision. The validator reports provisional authored mappings separately from approved coverage and refuses a claimed complete release when any module is missing or incomplete. Scope keys are explicit version/technology or portability-boundary tokens; a mapping must use a subset of both the objective and artifact scope. Required dimensions and scope are checked as dimension × scope pairs, not independent unions that could mask a version-specific gap. Java-21 and Java-25 require evidence applicable to each documented version (primary specifications or appropriate tests/reasoning); no runtime execution claim for an untested version. Kotlin-JVM requires an explicit relevant Kotlin/JVM mechanism/example, not merely a Java answer relabeled Kotlin. CPU-model-dependent requires architecture-qualified reasoning or measurement, not universal testing of all CPUs. Record why a scope is relevant or not separately required; do not infer from a technology tag.
 
 ### Objective record
 
@@ -53,7 +53,7 @@ Reviews record a technical and editorial decision, reviewer, date and rationale 
 
 ### Mapping record
 
-A mapping links a specific objective revision to an assessment artifact revision (rich card, exercise or scenario); include the assessed dimension(s), applicable role level(s) where meaningful, exact expected indicator or follow-up criterion, relevant technology scope, editorial and technical review decisions, reviewer/date, and independent evidence/reference where required. A mapping is invalid if it points to an unknown, retired, draft or superseded artifact/objective revision, or if its answer criteria fail to test the explicit objective.
+A mapping links a specific objective revision to an assessment artifact revision (rich card, exercise or scenario); include the assessed dimension(s), applicable role level(s) where meaningful, exact expected indicator or follow-up criterion, relevant technology scope, editorial and technical review decisions, reviewer/date, and independent evidence/reference where required. A proposed draft mapping may target a known current draft/reviewed objective and artifact, but it never qualifies for approved coverage. An approved mapping is ineligible if its objective, inventory, artifact or mapping is unapproved, retired, superseded or invalid, or if its exact answer criteria fail to test the objective. A revision change invalidates its old mappings; retain history in Git and remove or explicitly revise stale active mappings rather than copying old approvals. Historical revisions retained in the active directory must not carry active approved mappings.
 
 Use one canonical relationship source, validate bidirectional card/objective references or derive one view from the other. One card may cover many objectives when each is explicitly assessed. One objective may require several cards/exercises; prefer sufficient coverage to arbitrary card quotas. An integrated lab or scenario can supply a required dimension that is not well assessed by recall.
 
@@ -61,7 +61,7 @@ Use one canonical relationship source, validate bidirectional card/objective ref
 
 ### Source traceability
 
-For each module, every in-scope source clause must map to at least one reviewed objective. Every objective must map back to a legitimate clause (supplemental objectives map to their own approved scope). The module outcome and practical evidence must be addressed, including all mandatory parts of a practical task. This establishes a meaningful denominator rather than a goalpost that changes with the questions.
+For each module, every in-scope source clause must map to at least one reviewed objective. Every objective must map back to a legitimate clause (supplemental objectives map to their own approved scope). The module outcome and practical evidence must be addressed, including all mandatory parts of a practical task. For a multi-part practical with dependent requirements, the reviewer checks a coherent evidence path: reproduce the selected defect, correct that same defect, demonstrate its ordering/invariant, run the required repeatable stress test, and explain limitations (Module 1.01). Selecting either syllabus-permitted bug is sufficient, but all mandatory parts apply to the same chosen path. A deterministic controlled interleaving can prove a counterexample and serve as a regression; it does not substitute for the explicitly required stress test. Require concurrent repeated work beyond a single forced schedule, documented workload/repetitions/oracle, bounded waits/error handling and honest observed results; no exhaustive-proof claim. A structural practical-artifact file check does not establish that the reference is runnable, correct or coherent. This establishes a meaningful denominator rather than a goalpost that changes with the questions.
 
 ### Approved learning-objective coverage
 
@@ -69,11 +69,11 @@ For an approved, in-scope objective to be **Covered**, it must have at least one
 
 **Approved objective coverage % = 100 × number of Covered objectives / total approved in-scope atomic objectives.**
 
-Report the numerator, denominator, baseline revision, and status of denominator review together. Use **Not yet computable** when the full relevant inventory is not reviewed or the denominator is zero/unestablished. Draft inventory counts and provisional gap counts may be displayed, labeled separately. Report a completed module's coverage only after that module's inventory is complete and reviewed; do not generalize a completed pilot to overall syllabus coverage.
+Report the numerator, denominator, baseline revision, and status of denominator review together. A structurally invalid dataset is not a coverage result: disclose the errors, suppress derived coverage counts/percentages and release claims until valid. Diagnostic gaps may remain available for investigation. Use **Not yet computable** when the full relevant inventory is not reviewed or the denominator is zero/unestablished. Draft inventory counts and provisional gap counts may be displayed, labeled separately. Report a completed module's coverage only after that module's inventory is complete and reviewed; do not generalize a completed pilot to overall syllabus coverage.
 
 ### Dimension and role representation
 
-Track understand/design/implement/diagnose/verify representation for each module from approved mappings. All five dimensions must be represented per module, or a documented, reviewer-approved cross-module/integrated assignment must provide the missing dimension under FLASHCARD-SPEC-001. Track each applicable Senior/Staff/Principal target and relevant role-level criteria separately; do not require three near-identical concept cards for every technical detail. Assess broader Staff/Principal scope through suitable design, investigation and leadership scenarios, not by relabeling recall prompts. A role-readiness score and a coverage percentage are different concepts.
+Track understand/design/implement/diagnose/verify representation for each module from approved mappings. All five dimensions must be represented per module, or a documented, reviewer-approved cross-module/integrated assignment must provide the missing dimension under FLASHCARD-SPEC-001. Track each applicable Senior/Staff/Principal target and relevant role-level criteria separately; role tag representation in the validator is only structural (a human must inspect scope-specific prompts/indicators and evidence); do not require three near-identical concept cards for every technical detail. Assess broader Staff/Principal scope through suitable design, investigation and leadership scenarios, not by relabeling recall prompts. A role-readiness score and a coverage percentage are different concepts.
 
 ### Release dashboard
 
@@ -81,7 +81,7 @@ Report at least:
 
 | Measure | Meaning |
 |---|---|
-| Source-clause traceability | Reviewed source clauses mapped to reviewed objectives / full source-clause inventory, by module. |
+| Source-clause traceability | Source clauses mapped to approved current objectives in an approved inventory / full source-clause inventory, by module. Draft traceability is a separate diagnostic. |
 | Objective coverage | Approved Covered objectives / complete approved in-scope objective inventory. |
 | Module completeness | Modules passing inventory, objective mappings, dimension representation and required practical-evidence gates / 68. |
 | Review and gaps | Draft/reviewed/approved/retired counts, uncovered objective IDs, missing dimensions/scope, dangling/stale mappings, reviewer decisions. |
@@ -102,9 +102,9 @@ A baseline-wide 100% claim is permitted only when all 68 module inventories are 
 
 ## 6. Automation and release gates
 
-The subsequent validator must detect missing/duplicate IDs, malformed records, uncovered source clauses, orphan/dangling references, target mismatch, missing version/technology scope or approval metadata, invalid lifecycle/revision references, insufficient mapped dimensions, missing practical evidence, and invalid coverage calculations. It should produce a human-readable report and machine-readable gap data, fail on invalid approved content, and prevent a declared complete release when any baseline gate fails.
+The implemented module-local pilot validator and future extensions must detect missing/duplicate IDs, malformed records, uncovered source clauses, orphan/dangling references, target mismatch, missing version/technology scope or approval metadata, invalid lifecycle/revision references, insufficient mapped dimensions, missing practical evidence, and invalid coverage calculations. It should produce a human-readable report and machine-readable gap data, fail on invalid approved content, and prevent a declared complete release when any baseline gate fails.
 
-Structural validation is necessary, not sufficient to establish semantic correctness. A technical/editorial reviewer must inspect answer criteria and references/experiments. Exports preserve identifiers, prompt/answer semantics and material qualifiers; test representative exports for truncation, broken references and missing answer elements.
+The current pilot validator does not independently verify PDF page extraction, judge semantic indicator quality, establish reviewer identity/independence, run practical artifacts, or implement supplemental/cross-module mapping contracts. No automatic integrated credit until those contracts are implemented and reviewed. Structural validation is necessary, not sufficient to establish semantic correctness. A technical/editorial reviewer must inspect answer criteria and references/experiments. Exports preserve identifiers, prompt/answer semantics and material qualifiers; test representative exports for truncation, broken references and missing answer elements.
 
 ## 7. Delivery approach
 
@@ -115,4 +115,4 @@ Structural validation is necessary, not sufficient to establish semantic correct
 
 ## 8. Implementation boundary and review gate
 
-The pilot plan is adopted for implementation in response to the project owner's request to complete the next milestone. Formal acceptance of the denominator, assessment content, and mappings remains pending explicit review. No later module generation or release completeness claim should bypass the pilot review. The original 20 prototype cards remain illustrative and excluded from coverage.
+The pilot plan was adopted for implementation; v0.4 contains the M01-D01 pre-review findings and clarifications. See M01-D01 source and coverage review evidence. Formal human technical/editorial approval of the coverage plan and denominator, and subsequent artifact/mapping review, remains pending. The plan itself does not approve the denominator or assessment content. No later module generation or release completeness claim should bypass the pilot review. The original 20 prototype cards remain illustrative and excluded from coverage.
