@@ -35,7 +35,7 @@ These are planning hypotheses, not cutoffs or measured candidate timings. Record
 
 ## 3. Evidence review — practical
 
-The controlling assessment is VERIFY-002 r4. Use the path actually chosen. Do not read only the output count; inspect source, execution commands and bounded error handling. The reference lab is available to reviewers at [README.md](../README.md) and can be run locally with the two documented commands. A valid alternate correction need not mirror the reference. The reference does not establish candidate performance.
+The controlling assessment is VERIFY-002 r4. Use the path actually chosen. Do not read only the output count; inspect source, execution commands and bounded error handling. The reference lab is available to reviewers at [README.md](../README.md) and can be run locally with the two documented commands. A valid alternate correction need not mirror the reference. The reference does not establish candidate performance. Run the separate author-only negative-control rehearsal with python3 tools/rehearse_pilot_trial.py from the repository root; it checks the bounded error handling in temporary reference copies, not the independent learner trial.
 
 | Indicator | Observable evidence required | Discriminating finding / gap |
 |---|---|---|
