@@ -1,16 +1,16 @@
 # Pilot review pack — Module 1.01
 
-**Status:** Authored, structural QA passed; technical/editorial approval pending. This is the first review-ready module, not a finished or approved syllabus release.
+**Status:** Objective denominator approved (M01-D01 complete); assessments and mappings remain draft and their technical/editorial approval is pending. This is the first review-ready module, not a finished or approved syllabus release.
 
 ## Evidence
 
-- [Canonical objective inventory](../../coverage/inventories/1.01.json): 25 source clauses, 27 draft objectives (inventory rev 2); checked against the frozen syllabus PDF p. 4 and catalogue. The validator reconstructs catalogue wording from the ledger but does not independently extract and compare PDF page contents.
+- [Canonical objective inventory](../../coverage/inventories/1.01.json): 25 source clauses, 27 approved objectives (inventory rev 2); checked against the frozen syllabus PDF p. 4 and catalogue. The validator reconstructs catalogue wording from the ledger but does not independently extract and compare PDF page contents.
 - [Rich pilot deck](../../cards/01-concurrency/1.01): 11 technical cards and one integrated practical assessment, with question, short answer, rubric, probes, red flags, sources, version/scope, review fields, and explicit indicator-level mappings.
 - [STAR companion](../../cards/01-concurrency/1.01/STAR-practice.md): personal experience prompts for Senior, Staff and Principal, non-counting.
 - [Practical reference](../../scenarios/practical/1.01): reproducible JDK 21 lost-update exercise, fix, and happens-before diagram. 200 controlled rounds reproduced bug=1 and fix=2 on amd64; JDK 25 and Kotlin runs are not claimed.
 - [JSON schemas](../../schemas), [coverage validator](../../tools/validate_coverage.py), [tests](../../tests/test_coverage.py).
 
-- [M01-D01 review evidence](reviews/M01-D01-source-and-coverage-review.md): source comparison and proposed COVERAGE-001 v0.4, compiler/CPU split, Kotlin scope correction, mandatory stress requirement, validator hardening. Product owner accepted coverage rules and revised denominator scope on 2026-12-18; actual technical/editorial sign-off pending; 23/27 provisionally mapped (001 Kotlin scope, 007, 025 and 027 gaps), zero approved mappings.
+- [M01-D01 review evidence](reviews/M01-D01-source-and-coverage-review.md): source comparison and approved COVERAGE-001 v1.0 (reviewed v0.4 rules), compiler/CPU split, Kotlin scope correction, mandatory stress requirement, validator hardening. Product owner accepted and explicitly confirmed both human technical/editorial review decisions on 2026-12-18; M01-D01 closed. Approved denominator 27; 23/27 provisionally mapped (001 Kotlin scope, 007, 025 and 027 gaps); zero approved mappings (0/27 approved coverage).
 
 ## Reproduce
 
@@ -28,16 +28,17 @@ The strict `--require-complete` command must fail until every baseline module qu
 ## Review checklist
 
 - [x] Preserve PDF digest and module IDs; exact source ledger reconstruction against catalogue.
-- [x] AI-assisted pre-review found and refined the draft denominator; all five dimensions represented in inventory.
+- [x] AI-assisted pre-review found and refined the denominator; all five dimensions represented in inventory.
+- [x] Product-owner confirmed technical/editorial review of the coverage rules and inventory; current 27 objectives approved.
 - [ ] Resolve four provisional mapping gaps on current objective revisions; exact scope × dimension mappings reviewed and stress-test evidence supplied.
 - [x] Candidate-facing technical answers use mechanism-specific formats; authentic STAR companion is separate.
 - [x] Controlled lost-update reference run and automated structural checks (17 regression tests); current reference does not replace the required stress test.
 - [ ] Technical reviewer checks each indicator and reference against the mapped objective, including Kotlin/JVM qualifiers and Java 21/25 APIs; record the actual review decisions and date.
 - [ ] Editorial reviewer checks prompt focus, level calibration, scope, evidence and follow-ups; record decisions.
 - [ ] Review practical assessment with a real candidate or independent reviewer; calibrate timebox and scoring anchors.
-- [ ] Approve the denominator, current card revisions and individual mappings after findings are resolved. Set both review decisions to pass only with actual evidence; no automatic approval.
+- [ ] Approve current card revisions and individual mappings after findings are resolved. Denominator already approved; set card/mapping review decisions to pass only with actual evidence; no automatic approval.
 - [ ] Re-run the validator; approve this pilot before bulk authoring the remaining modules.
 
 ## Limitations
 
-The structural validator does not establish semantic correctness, reviewer identity or candidate readiness. Scope tokens describe intended assessment, not evidence of all runtime executions. All records remain draft. Supplemental tracks and cross-module integrated assignments need their own schemas and approval gates; the current validator is for baseline module-local records. Export QA is not yet implemented. No 100% approved module or syllabus coverage claim is made.
+The structural validator does not establish semantic correctness, reviewer identity or candidate readiness. Scope tokens describe intended assessment, not evidence of all runtime executions. Inventory and objective records are approved; cards and mappings remain draft. Supplemental tracks and cross-module integrated assignments need their own schemas and approval gates; the current validator is for baseline module-local records. Export QA is not yet implemented. No 100% approved module or syllabus coverage claim is made.

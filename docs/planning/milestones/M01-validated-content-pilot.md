@@ -4,7 +4,7 @@
 |---|---|
 | Milestone | M01 |
 | Specification revision | 1.0 |
-| Status | In progress — independent review pending |
+| Status | In progress — M01-D01 complete, M01-D02 next |
 | Dependencies | M00 complete |
 | Owner | Zaratech product owner |
 | Target date | Not committed; estimate after review |
@@ -22,15 +22,15 @@ Establish the quality and authoring standard for all subsequent curriculum modul
 - JDK 21 reference lost-update exercise passed 200 controlled rounds on amd64. JDK 25 and Kotlin runtime executions are not claimed.
 - COVERAGE-001 v0.3 is adopted for pilot implementation, final review pending.
 
-### M01-D01 pre-review update (2026-12-18)
+### M01-D01 acceptance update (2026-12-18)
 
-[Source and coverage review evidence](../reviews/M01-D01-source-and-coverage-review.md): all 25 clauses verified against the actual PDF and catalogue, proposed COVERAGE-001 v0.4 and inventory revision 2 (27 draft objectives), 23/27 provisional mappings with four explicit gaps, 17 passing regression tests. Product owner accepted coverage rules v0.4 and the 27-objective scope on 2026-12-18; actual technical/editorial decisions remain pending; controlled reproduction is not the mandatory stress test.
+[Source and coverage review evidence](../reviews/M01-D01-source-and-coverage-review.md): all 25 clauses verified against the actual PDF and catalogue, COVERAGE-001 v1.0 (the accepted v0.4 rules) and approved inventory revision 2 (27 objectives), 23/27 provisional mappings with four explicit gaps, 17 passing regression tests. Product owner explicitly confirmed both technical and editorial review decisions on 2026-12-18; canonical approval metadata now recorded. M01-D01 complete; pilot denominator 27 with 0 approved mapping coverage (0%). Controlled reproduction is not the mandatory stress test; all cards and mappings remain draft.
 
 ## 3. Deliverables
 
 | ID | Deliverable | Acceptance evidence |
 |---|---|---|
-| M01-D01 | Approved coverage rules and pilot source inventory | [COVERAGE-001](../COVERAGE-001.md) and [objective ledger](../objectives/LO-1.01.md) checked against actual frozen PDF p. 4 and catalogue. Review denominator, every clause, practical alternatives and dimension × scope requirements. Record actual decisions with revision/date/rationale. If review finds an omission, update the reviewed denominator and mappings; 26 was the initial draft count; M01-D01 pre-review recommends 27, not a fixed quota. |
+| M01-D01 (complete) | Approved coverage rules and pilot source inventory | [COVERAGE-001](../COVERAGE-001.md) and [objective ledger](../objectives/LO-1.01.md) checked against actual frozen PDF p. 4 and catalogue. Review denominator, every clause, practical alternatives and dimension × scope requirements. Record actual decisions with revision/date/rationale. If review finds an omission, update the reviewed denominator and mappings; 26 was the initial draft count; M01-D01 approved 27, not a fixed quota. |
 | M01-D02 | Technical review of rich assessments | Inspect each prompt, answer, exact expected indicator, references/version scope, failure cases, red flags and verification limits. Verify API/spec claims against primary sources. Execute practical reference where applicable; document untested environments. Resolve blockers. |
 | M01-D03 | Editorial/competency review and role calibration | Check clarity, answer discrimination, suitable Senior/Staff/Principal probes, all five dimensions, authentic STAR framing, alternate valid paths and evidence modes. No role inference from recall alone. |
 | M01-D04 | Calibrated practical and learning workflow | Review/test the candidate task, reproduction, fix, happens-before diagram, oracle, bounded failure handling and limitations. Trial the pack with a representative learner or independent reviewer; record consented/anonymized usability findings, timebox and calibration decisions, not private answers. |
@@ -39,8 +39,8 @@ Establish the quality and authoring standard for all subsequent curriculum modul
 
 ## 4. Definition of done
 
-- [ ] Bootstrap verifies unchanged frozen PDF digest and 68 module IDs.
-- [ ] Coverage specification, complete pilot source ledger and objective denominator approved.
+- [x] Bootstrap verifies unchanged frozen PDF digest and 68 module IDs (revalidate before milestone acceptance).
+- [x] Coverage specification v1.0, complete pilot source ledger and objective denominator approved (M01-D01).
 - [ ] All 12 existing assessments reviewed, with any justified additions/changes traced and reviewed at current revisions.
 - [ ] All current in-scope approved pilot objectives Covered (100% of reviewed pilot denominator); all applicable dimension × scope and role/practical requirements pass. Module 1.01 complete according to COVERAGE-001.
 - [ ] Both technical and editorial decisions, mapping approvals, reference verification evidence/limits and calibration findings recorded.
