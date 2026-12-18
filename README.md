@@ -11,7 +11,7 @@ A Zaratech curriculum and competency-based preparation bank for Senior, Staff an
 
 - [MILESTONE-PLAN-001 — Product and project milestones](docs/planning/MILESTONE-PLAN-001.md): approved M00–M06 structure and acceptance gates; [individual milestone specifications](docs/planning/milestones).
 
-Product documents and milestone structure were approved by the product owner on 2026-12-18. M00 is complete; **M01 — Validated Content Pilot** is active. This approval does not change the frozen syllabus, mark COVERAGE-001 or the pilot approved, commit to a platform build or establish a commercial model. Complete M01 acceptance before authoring further modules.
+Product documents and milestone structure were approved by the product owner on 2026-12-18. M00 is complete; **M01 — Validated Content Pilot** is active. This product-planning approval does not change the frozen syllabus, mark the pilot approved, commit to a platform build or establish a commercial model. Complete M01 acceptance before authoring further modules.
 
 ## Start here
 
@@ -31,7 +31,7 @@ The approach draws inspiration from STAR (Situation, Task, Action, Result) for a
 
 ## Status
 
-The syllabus and prototype are preserved. FLASHCARD-SPEC-001 v1.0 and COMPETENCY-001 v1.0 are **approved**. COVERAGE-001 v1.0 and Module 1.01 inventory revision 2 were approved after the human product owner confirmed technical and editorial review on 2026-12-18 (M01-D01 complete). The inventory has 25 source clauses, 27 approved objectives and 12 rich draft assessments, plus a STAR companion and controlled-interleaving reference practical. 23/27 objectives are provisionally mapped; four explicit authoring gaps remain. **Approved pilot coverage: 0/27 (0%); approved syllabus coverage is not yet computable**. See [M01-D01 source/coverage review](docs/planning/reviews/M01-D01-source-and-coverage-review.md). Review the pilot before authoring the remaining 67 modules.
+The syllabus and prototype are preserved. FLASHCARD-SPEC-001 v1.0 and COMPETENCY-001 v1.0 are **approved**. COVERAGE-001 v1.0 and Module 1.01 inventory revision 2 were approved after the human product owner confirmed technical and editorial review on 2026-12-18 (M01-D01 complete). The inventory has 25 source clauses, 27 approved objectives and 12 rich draft assessments, plus a STAR companion and controlled-interleaving and concurrent-stress reference practical. M01-D02 technical pre-review addressed all four provisional gaps; 27/27 objectives are structurally provisionally mapped. Independent technical decision, editorial review, practical calibration and mapping approvals remain pending. **Approved pilot coverage: 0/27 (0%); approved syllabus coverage is not yet computable**. See [M01-D01 source/coverage review](docs/planning/reviews/M01-D01-source-and-coverage-review.md) and [M01-D02 technical pre-review](docs/planning/reviews/M01-D02-rich-assessment-technical-review.md). Review the pilot before authoring the remaining 67 modules.
 
 ## Repository layout
 
