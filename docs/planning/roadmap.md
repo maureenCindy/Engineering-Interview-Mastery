@@ -18,7 +18,7 @@
 - [x] M01-D01: Product owner accepted COVERAGE-001 v0.4 and 27-objective inventory revision 2 on 2026-12-18.
 - [x] M01-D01 complete (2026-12-18): confirmed human product-owner technical and editorial passes; approved COVERAGE-001 v1.0 and canonical 27-objective inventory revision 2. Approved pilot coverage 0/27 (cards/mappings draft).
 - [x] M01-D02 AI-assisted technical pre-review: inspect 12 assessments, resolve four provisional gaps (27/27 provisional), execute controlled and separate stress tests; [review findings](reviews/M01-D02-rich-assessment-technical-review.md).
-- [ ] M01-D02 independent technical decision on current revisions, sources, mappings and reference evidence/limits.
+- [x] M01-D02 complete: product owner accepted technical findings for reviewed snapshot 3e195ad on 2026-12-18; later revisions require targeted re-review. M01-D03 authorized.
 - [ ] M01-D03 editorial/competency review and role calibration.
 - [ ] M01-D04 independent practical/learner calibration.
 - [ ] M01-D05: Resolve findings, record actual approvals and validate 100% approved pilot coverage.

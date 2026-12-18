@@ -1,6 +1,6 @@
 # Pilot review pack — Module 1.01
 
-**Status:** Objective denominator approved (M01-D01 complete); M01-D02 technical pre-review complete and independent technical decision pending. Assessments and mappings remain draft. This is the first review-ready module, not a finished or approved syllabus release.
+**Status:** Objective denominator approved (M01-D01 complete); M01-D02 technical findings accepted by product owner for reviewed snapshot; M01-D03 active. Assessments and mappings remain draft. This is the first review-ready module, not a finished or approved syllabus release.
 
 ## Evidence
 
@@ -12,7 +12,7 @@
 
 - [M01-D01 review evidence](reviews/M01-D01-source-and-coverage-review.md): source comparison and approved COVERAGE-001 v1.0 (reviewed v0.4 rules), compiler/CPU split, Kotlin scope correction, mandatory stress requirement, validator hardening. Product owner accepted and explicitly confirmed both human technical/editorial review decisions on 2026-12-18; M01-D01 closed. Approved denominator 27; 23/27 provisionally mapped (001 Kotlin scope, 007, 025 and 027 gaps); zero approved mappings (0/27 approved coverage).
 
-- [M01-D02 technical pre-review](reviews/M01-D02-rich-assessment-technical-review.md): 12 assessments inspected; all four provisional gaps addressed, 27/27 provisionally mapped and zero approved covered. Human technical decision pending.
+- [M01-D02 technical pre-review](reviews/M01-D02-rich-assessment-technical-review.md): 12 assessments inspected; all four provisional gaps addressed, 27/27 provisionally mapped and zero approved covered. Product owner approved this technical review snapshot on 2026-12-18. Canonical current-revision review and approvals still required.
 
 ## Reproduce
 
@@ -36,7 +36,7 @@ The strict `--require-complete` command must fail until every baseline module qu
 - [x] M01-D02 pre-review addressed four provisional mapping gaps on current objective revisions; exact scope × dimension mappings proposed and stress-test evidence supplied (27/27 provisional). Independent semantic review still required.
 - [x] Candidate-facing technical answers use mechanism-specific formats; authentic STAR companion is separate.
 - [x] Controlled lost-update reference run, separate bounded concurrent stress run and automated structural checks (17 regression tests).
-- [ ] Technical reviewer checks each indicator and reference against the mapped objective, including Kotlin/JVM qualifiers and Java 21/25 APIs; record the actual review decisions and date.
+- [x] Product owner accepted M01-D02 technical review findings of the reviewed snapshot on 2026-12-18. Recheck any revised cards before canonical approval.
 - [ ] Editorial reviewer checks prompt focus, level calibration, scope, evidence and follow-ups; record decisions.
 - [ ] Review practical assessment with a real candidate or independent reviewer; calibrate timebox and scoring anchors.
 - [ ] Approve current card revisions and individual mappings after findings are resolved. Denominator already approved; set card/mapping review decisions to pass only with actual evidence; no automatic approval.

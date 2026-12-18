@@ -6,8 +6,8 @@
 | Dependency | M01-D01 complete; COVERAGE-001 v1.0, approved inventory revision 2 |
 | Module | 1.01 — Java Memory Model and Safe Publication |
 | Scope | 12 current assessments; all 27 approved objectives; mandatory practical |
-| Status | AI-assisted technical pre-review completed; independent human technical decision pending |
-| Decision | Proposed: accept the technical corrections for independent review; no canonical assessment or mapping approvals recorded |
+| Status | Accepted by product owner on 2026-12-18 for the reviewed revisions |
+| Decision | Product owner approved the technical findings and corrections and requested the next deliverable; canonical card and mapping approvals remain deferred to M01-D05 |
 
 ## 1. Scope and review method
 
@@ -65,7 +65,7 @@ JDK 25 runtime and Kotlin compiler were unavailable; no execution on them or on 
 - S12: [AtomicInteger Java 21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html), [Java 25](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html) — RMW, CAS contract.
 - S13: [CyclicBarrier Java 21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CyclicBarrier.html), [Java 25](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CyclicBarrier.html) — barrier rendezvous, timeout and failure semantics.
 
-## 6. Validation and decision requested
+## 6. Validation and decision requested at pre-review
 
 - Bootstrap passed: frozen syllabus digest, 68 modules and 20 illustrative prototype cards.
 - Coverage validator passed: 27/27 provisional, 0 approved covered, 12 current cards, no provisional gaps.
@@ -73,3 +73,7 @@ JDK 25 runtime and Kotlin compiler were unavailable; no execution on them or on 
 - Strict full-baseline gate rejected incomplete curriculum (exit 1), as expected.
 
 Independent human technical reviewer: inspect these exact assessment revisions, sources, indicator/objective connections and practical evidence; record pass or changes required, date, reviewer and rationale, including any accepted limitations. This document records the author/AI-assisted pre-review, not independent sign-off or candidate results. M01-D03 editorial and competency review, M01-D04 practical/learner calibration, M01-D05 approval of cards and mappings and M01-D06 acceptance remain pending. Do not author further modules or claim complete approved coverage yet.
+
+## 7. Acceptance record — 2026-12-18
+
+The human product owner responded “Approved, proceed to next” to the explicit request to review and approve M01-D02 technical findings. Acceptance applies to the exact technical review snapshot at GitHub commit [3e195ad](https://github.com/maureenCindy/Engineering-Interview-Mastery/commit/3e195adf1979d7c53c3f75d934620933d5ff4b21), with the card revisions listed above. M01-D02 is complete for that snapshot; M01-D03 is authorized. The product owner approved the findings; no separate external technical reviewer, JDK 25 or Kotlin execution, candidate run, or independent testing beyond the recorded evidence is claimed. Any subsequent card revision requires targeted technical re-review before canonical approval; acceptance of this snapshot does not automatically transfer to revised prompts or criteria. Canonical card/mapping status stays draft until M01-D05.
