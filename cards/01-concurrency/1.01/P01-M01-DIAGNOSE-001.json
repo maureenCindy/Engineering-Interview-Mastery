@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-DIAGNOSE-001",
-  "revision": 3,
+  "revision": 4,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -22,8 +22,8 @@
     "Principal": "Senior baseline plus I03–I04: choose proportionate portfolio-wide performance guidance, justify cost versus benefit, set exceptions, and define change/retirement triggers."
   },
   "evidence_mode": "hypothetical",
-  "prompt": "Hypothetical: a JVM service throughput collapses while independent per-thread counters are updated on different cores. Propose an investigation that distinguishes false sharing, true sharing and other causes. What evidence would support or falsify each hypothesis, and what mitigation would you trial?",
-  "recall_answer": "False sharing occurs when independent hot locations share a coherence line. Confirm with layout and cache-to-cache evidence plus a controlled separation experiment; true sharing requires reducing actual contention.",
+  "prompt": "Hypothetical evidence (illustrative, not a real benchmark): a JVM service slows as eight workers update counters. In workload A, independent counters occupy the same cache line; separating their locations coincides with lower cache-to-cache traffic and higher throughput. In workload B, workers update one shared logical counter, which remains a hot line after separating unrelated fields. Interpret both observations, distinguish false and true sharing, identify remaining alternative causes/controls, and propose a mitigation and falsification test for each.",
+  "recall_answer": "A supports false sharing: independent hot locations share a coherence line and separation reduces contention. B supports true sharing of a single logical counter; reduce actual contention while preserving semantics. Check workload equivalence, layout, cache traffic, GC/locks/scheduling and independent repeated measurements before claiming root cause.",
   "answer_framework": [
     "Establish baseline throughput, tail latency, CPU, allocation/GC and workload.",
     "Inspect actual field layout and cache-line ownership traffic using supported platform tooling; do not assume a fixed cache-line size or Java object layout.",
@@ -32,11 +32,11 @@
   "expected_indicators": [
     {
       "id": "I01",
-      "criterion": "Identify independent locations on one coherence line, with at least one frequently written and another frequently read or written by another core. Seek cache-to-cache/line contention plus actual layout evidence and a matched separation experiment; two writers are sufficient but not necessary."
+      "criterion": "Interpret A as evidence supporting false sharing: independent locations on one coherence line, with at least one frequently written and another frequently read/written by another core. Improved throughput and reduced cache-to-cache traffic after verified separation support the hypothesis; confirm actual layout, matched workload and repetitions, and do not treat improvement alone as proof."
     },
     {
       "id": "I02",
-      "criterion": "Differentiate true sharing of one logical counter from adjacent independent fields. Mitigate actual sharing through partitioning/batching or redesigned aggregation, false sharing through verified separation; rule out locking, GC and scheduler effects."
+      "criterion": "Interpret B as likely true sharing of one logical counter, not merely adjacent independent fields. Physical separation of unrelated fields cannot eliminate the actual sharing. Compare partitioning, batching or redesigned aggregation if the required semantics allow it; for A compare verified location separation. Check remaining causes such as locking, GC and scheduling; propose evidence that would falsify each diagnosis."
     },
     {
       "id": "I03",
@@ -109,7 +109,7 @@
     "Java-21",
     "Java-25"
   ],
-  "verification": "Design a controlled benchmark with warmup, repeated measurements, hardware/JVM metadata and matched semantics; no measured false-sharing result is claimed.",
+  "verification": "Interpret the explicitly hypothetical observations, then design a controlled benchmark with warmup, repeated measurements, hardware/JVM metadata, actual layout and matched semantics; no measured false-sharing result is claimed.",
   "mappings": [
     {
       "objective_id": "LO-1.01-004",

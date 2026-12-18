@@ -1,6 +1,6 @@
 # Module 1.01 — Interviewer and self-review guide
 
-**Status:** Draft, M01-D03 editorial calibration proposal. Uses approved COMPETENCY-001 v1.0 and FLASHCARD-SPEC-001 v1.0. Does not record actual learner performance, a timed trial or independent approval.
+**Status:** Draft, M01-D03 editorial calibration proposal with D05 preparation corrections. Uses approved COMPETENCY-001 v1.0 and FLASHCARD-SPEC-001 v1.0. Does not record actual learner performance, a timed trial or independent approval.
 
 ## 1. How to run an assessment
 
@@ -17,7 +17,7 @@ Identifiers below share prefix P01-M01-. Core indicators are the initial answer 
 | Card (current draft rev) | Evidence mode and core criteria | Follow-up / discrimination |
 |---|---|---|
 | CONCEPT-001 r4 | Recall, understand: I01–I03; both Java and Kotlin/JVM cases. | I04: sleep workaround; do not credit atomicity merely because volatile is present. |
-| CONCEPT-002 r4 | Recall, understand: I01, I02, I03, I05; show SC contradiction, both compiler and hardware mechanisms independently. | I04: volatile variant; a particular machine instruction or CPU trace is neither required nor proven. |
+| CONCEPT-002 r5 | Recall, understand: I01, I02, I03, I05; show SC contradiction and read-from ordering, both compiler and hardware mechanisms independently. | I04: volatile variant; a particular machine instruction or CPU trace is neither required nor proven. |
 | CONCEPT-003 r3 | Recall/diagram, understand: I01–I02; same vs unrelated monitor and Kotlin/JVM. | I03: join/start alternative; accept sound transitive proof. |
 | CONCEPT-004 r3 | Recall, understand: I01–I02; coherence vs ordering and architecture-dependent barriers. | I03: portability; distinguish language guarantees from implementation choices. |
 | COMPARE-001 r3 | Hypothetical, design I01 / understand I02; compare all modes, justify one-shot protocol and fence constraints. | I03: reset/reuse; accept volatile or matching release/acquire, not opaque alone under stated protocol. |
@@ -25,7 +25,7 @@ Identifiers below share prefix P01-M01-. Core indicators are the initial answer 
 | IMPLEMENT-002 r3 | Hypothetical repair, implement I01; show interleaving, corrected invariant and race oracle. | I02: fairness/contention; either correct CAS retry/recheck or shared-lock protocol. |
 | IMPLEMENT-003 r3 | Hypothetical repair, implement I01; volatile DCL or class initialization. | I02: second check; hypothetical proof is not an executed implementation. |
 | DESIGN-001 r3 | Hypothetical, design I01, I02, I05; one-version-per-request/immutable snapshot with oracle. | I03 Staff / I04 Principal; permit lock or reference-based handoff where assumptions hold. Class initialization alone applies only to fixed initialization, not refreshes. |
-| DIAGNOSE-001 r3 | Hypothetical, diagnose I01, I02, I05; independent evidence, matched control, alternative causes and a falsification check. | I03 Staff / I04 Principal; measurement proposal is not observed profile evidence. |
+| DIAGNOSE-001 r4 | Hypothetical, diagnose I01, I02, I05; interpret supplied hypothetical A/B observations, independent evidence, matched control, alternative causes and a falsification check. | I03 Staff / I04 Principal; supplied evidence is explicitly illustrative; measurement proposal is not observed profile evidence. |
 | VERIFY-001 r2 | Hypothetical, verify I01, I03; independent reasoning, oracle, targeted tests and limits. | I02 Staff / I04 Principal; a plausible verification plan does not prove deployment correctness. |
 | VERIFY-002 r4 | Practical, diagnose I01 / implement I02 / verify I03–I05; runnable candidate artifact and actual before/after and stress results. | I06 lost-update or I09 unsafe-publication alternative (choose one); I07 Staff / I08 Principal. Policy follow-ups are hypothetical; practical criteria require actual execution. |
 
