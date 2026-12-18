@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed — review requested |
-| Version | 0.2 |
+| Status | Adopted for pilot implementation — final review pending |
+| Version | 0.3 |
 | Date | 2026-12-18 |
 | Owner | Zaratech |
 | Baseline | SYLLABUS-001 v1.0 |
@@ -35,11 +35,13 @@ Coding/algorithms and behavioral/leadership (tracks 09/10), low-level design and
 4. A technical/editorial review of decomposition must check for missing clauses, misleading subdivisions, silent exclusions, duplicated objectives, and the fit of each dimension. Record reviewer, revision, decision and rationale. Approve the inventory before claiming a denominator. If any in-scope source concept is missing, return it to draft. Out-of-scope decisions that change the baseline require explicit approval and a new baseline version; do not use discretionary exclusions to inflate coverage.
 5. Use the reviewed objectives to author flashcards and exercises, rather than writing questions first and searching for superficial matching keywords.
 
-The [Module 1.01 pilot inventory](objectives/LO-1.01.md) demonstrates this decomposition at source-clause granularity. It is a proposed inventory for review, not a set of approved cards. It includes the source outcome and practical evidence.
+The [Module 1.01 pilot inventory](objectives/LO-1.01.md) records the source decomposition and practical evidence. The canonical machine-readable inventory is `coverage/inventories/1.01.json`; the Markdown ledger is an explanatory snapshot. Keep the source clause and objective IDs stable.
 
 ## 3. Objective and assessment records
 
-The canonical machine-readable schema and validator are the next implementation task; the following is their logical contract, not an implemented schema.
+The pilot uses JSON Schema Draft 2020-12 under `schemas/`, with versioned JSON inventories in `coverage/inventories/` and one rich card per JSON file under the pillar directory. Card-local mapping records are canonical; the card's objective ID index is validated against them. Indicator IDs are local to a card revision. A mapped indicator must explicitly test that objective, not merely mention it. Practical exercises are rich cards with practical evidence mode and an accompanying reproducible artifact where appropriate. Superseded revisions remain in Git; on-disk records can retain retired revisions, but only the highest current revision of each stable ID may count.
+
+Reviews record a technical and editorial decision, reviewer, date and rationale for the actual record revision. Draft records have null reviews or pending decisions; approval requires both passes. The pilot inventory records separate inventory review, plus objective-level review. Approval is a human editorial/technical decision, not a validator side effect. Do not copy approvals onto a changed revision. The validator reports provisional authored mappings separately from approved coverage and refuses a claimed complete release when any module is missing or incomplete. Scope keys are explicit version/technology tokens; a mapping must use a subset of both the objective and artifact scope. Required dimensions and scope are checked as dimension × scope pairs, not independent unions that could mask a version-specific gap.
 
 ### Objective record
 
@@ -111,10 +113,6 @@ Structural validation is necessary, not sufficient to establish semantic correct
 - Review, verify and calibrate the pilot before generating the remaining modules. Iterate without altering approved identifiers or omitting source topics.
 - Proceed pillar by pillar, using the validation report to determine the next underserved objectives. Complete supplemental tracks and cross-pillar scenario packs, then verify releases/exports.
 
-## 8. Current state
+## 8. Implementation boundary and review gate
 
-- 68 baseline module IDs inventoried.
-- One module (1.01) has a proposed source-clause ledger and objective inventory, pending review; remaining module decompositions pending.
-- The 20 existing prototype cards are illustrative, not approved or mapped assessments.
-- Integrated scenarios, formal schemas, automated coverage validator and approved mappings are not yet implemented.
-- **Verified syllabus coverage: Not yet computable.** No module is claimed complete.
+The pilot plan is adopted for implementation in response to the project owner's request to complete the next milestone. Formal acceptance of the denominator, assessment content, and mappings remains pending explicit review. No later module generation or release completeness claim should bypass the pilot review. The original 20 prototype cards remain illustrative and excluded from coverage.
