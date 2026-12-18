@@ -1,14 +1,13 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-CONCEPT-002",
-  "revision": 1,
+  "revision": 2,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
   "module_id": "1.01",
   "objective_ids": [
     "LO-1.01-003",
-    "LO-1.01-007",
     "LO-1.01-008"
   ],
   "type": "CONCEPT",
@@ -98,26 +97,6 @@
       ],
       "indicator_ids": [
         "I01"
-      ],
-      "status": "draft",
-      "review": null
-    },
-    {
-      "objective_id": "LO-1.01-007",
-      "objective_revision": 1,
-      "dimensions": [
-        "understand"
-      ],
-      "levels": [
-        "Senior"
-      ],
-      "scope": [
-        "Java-21",
-        "Java-25",
-        "CPU-model-dependent"
-      ],
-      "indicator_ids": [
-        "I02"
       ],
       "status": "draft",
       "review": null

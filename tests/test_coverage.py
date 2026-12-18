@@ -27,7 +27,7 @@ class CoverageTests(unittest.TestCase):
           "type":"CONCEPT","target_levels":["Senior"],"level_expectations":{"Senior":"Synthetic expectation"},"evidence_mode":"recall","prompt":"Synthetic test fixture","recall_answer":"Synthetic","answer_framework":["Synthetic"],
           "expected_indicators":[{"id":"I01","criterion":"Synthetic"}],"follow_ups":[{"prompt":"Synthetic?","indicator_ids":["I01"]}],"red_flags":["Synthetic"],"competency_dimensions":["understand"],"leadership_competencies":[],
           "references":[{"title":"Synthetic","locator":"§1","version":"test","checked_date":"2026-12-18","url":"https://example.invalid"}],"technology_scope":o["scope"],"verification":"Synthetic only",
-          "mappings":[{"objective_id":o["id"],"objective_revision":1,"dimensions":["understand"],"levels":["Senior"],"scope":o["scope"],"indicator_ids":["I01"],"status":"draft","review":None}]}
+          "mappings":[{"objective_id":o["id"],"objective_revision":o["revision"],"dimensions":["understand"],"levels":["Senior"],"scope":o["scope"],"indicator_ids":["I01"],"status":"draft","review":None}]}
     def tearDown(self):
         self.temp.cleanup()
     def write(self):
@@ -46,7 +46,7 @@ class CoverageTests(unittest.TestCase):
         self.approve();self.card["mappings"][0]["scope"]=["Java-21"]
         r=self.result();self.assertEqual(r["errors"],[]);self.assertEqual(r["modules"][0]["approved_covered"],0)
     def test_stale_revision(self):
-        self.card["mappings"][0]["objective_revision"]=2
+        self.card["mappings"][0]["objective_revision"]+=1
         self.assertTrue(any("stale" in x for x in self.result()["errors"]))
     def test_unknown_indicator(self):
         self.card["mappings"][0]["indicator_ids"]=["I99"]
@@ -68,7 +68,7 @@ class CoverageTests(unittest.TestCase):
         self.assertTrue(any("index mismatch" in x for x in self.result()["errors"]))
     def test_practical_not_recall(self):
         o=self.inv["objectives"][4];self.card["objective_ids"]=[o["id"]];self.card["competency_dimensions"]=["diagnose"]
-        self.card["mappings"][0].update(objective_id=o["id"],dimensions=["diagnose"])
+        self.card["mappings"][0].update(objective_id=o["id"],objective_revision=o["revision"],dimensions=["diagnose"])
         self.assertTrue(any("non-practical" in x for x in self.result()["errors"]))
     def test_approved_stale_artifact(self):
         self.approve();self.write()

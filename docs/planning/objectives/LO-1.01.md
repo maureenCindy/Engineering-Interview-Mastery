@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Status | Draft — source checked; approval pending |
-| Version | 0.2 |
+| Status | Draft — revised following M01-D01 pre-review; human approval pending |
+| Version | 0.3 (canonical inventory revision 2) |
 | Baseline | SYLLABUS-001 v1.0 |
 | Source location | PDF p. 4, Module 1.01 |
 | Scope | Java 21/25, Kotlin/JVM where applicable; distinguish Java specifications from JVM/hardware implementation details |
@@ -43,17 +43,17 @@ Source: [frozen syllabus PDF](../../../curriculum/Advanced_Backend_Engineering_C
 
 ## 2. Proposed atomic objectives
 
-All objectives below are draft, revision 1, unreviewed, with no approved assessment mappings. Required dimensions specify the minimum intended assessment mode; the module as a whole exercises all five dimensions. Scope qualifiers are recorded in the JSON inventory. Formal technical/editorial approval remains pending. The draft IDs retain the intent of the v0.1 illustrative examples while splitting additional independent concepts.
+All objectives below remain draft with no approved assessment mappings. Objectives 001, 007 and 025 are revision 2; all other existing objectives and new 027 are revision 1. Required dimensions specify the minimum intended assessment mode; the module as a whole exercises all five dimensions. Scope qualifiers are recorded in the JSON inventory. Formal technical/editorial approval remains pending. Existing IDs are preserved; objective 027 separates CPU optimization behavior from compiler/JIT optimization (007). The source ledger remains unchanged.
 
 | Objective ID | Source clauses | Independently assessable target | Required dimension |
 |---|---|---|---|
-| LO-1.01-001 | O1, T1.1 | Distinguish visibility and atomicity of shared-state operations, including the consequences of treating them as interchangeable. | understand |
+| LO-1.01-001 | O1, T1.1 | Distinguish visibility and atomicity of shared-state operations in Java and Kotlin/JVM, including the consequences of treating them as interchangeable. | understand |
 | LO-1.01-002 | O1, T2.3 | Select and justify a safe publication mechanism for a shared object under stated concurrency constraints. | design |
 | LO-1.01-003 | T1.3 | Reason about permitted instruction reordering in a stated concurrent program and why source order alone is insufficient across threads. | understand |
 | LO-1.01-004 | T4.2 | Diagnose false sharing in a supplied workload and identify measurements that would distinguish it from other contention. | diagnose |
 | LO-1.01-005 | P1 | Reproduce one unsafe-publication or lost-update bug with a controlled, observable example. Either pathway is permitted by the practical requirement. | diagnose |
 | LO-1.01-006 | T1.2 | Identify data races in a supplied code example using the Java memory model's definition. | understand |
-| LO-1.01-007 | T1.4 | Explain how compiler and CPU optimizations can affect observed shared-state behavior without assuming a particular processor execution order. | understand |
+| LO-1.01-007 | T1.4 | Explain how compiler or JIT optimizations can affect observable shared-state behavior within Java memory-model constraints, without inferring a specific physical execution order. | understand |
 | LO-1.01-008 | T1.5 | Explain sequential consistency and its relationship to correctly synchronized Java programs; identify why it cannot be assumed for arbitrary racy execution. | understand |
 | LO-1.01-009 | O1, T1.5 | Determine whether a happens-before relationship exists using relevant synchronization and program-order rules; explain its implications for visibility. | understand |
 | LO-1.01-010 | T2.1 | Explain the memory visibility and ordering effects of monitor acquisition/release on the same monitor. | understand |
@@ -71,20 +71,21 @@ All objectives below are draft, revision 1, unreviewed, with no approved assessm
 | LO-1.01-022 | T4.5 | Distinguish Java language guarantees from hardware-specific observations and identify an invalid portability assumption in a supplied design. | verify |
 | LO-1.01-023 | P2 | Correct the selected reproducible unsafe-publication or lost-update bug with a mechanism that preserves the stated shared-state invariant. | implement |
 | LO-1.01-024 | O1, P3 | Produce a happens-before diagram for the selected corrected example and identify the relevant synchronization edges and visibility argument. | verify |
-| LO-1.01-025 | P4 | Create a repeatable stress or controlled-interleaving test of the selected failure and fix; document runtime, workload, controls, outcomes and limits. | verify |
+| LO-1.01-025 | P4 | Create and execute a repeatable concurrent stress test for the selected defect and fix beyond a single forced schedule; document runtime, workload, repetitions, controls, invariant/oracle, observed outcomes, errors and limits. | verify |
 | LO-1.01-026 | P5 | Explain why a single successful execution is insufficient evidence of concurrency correctness and what independent reasoning or additional testing is required. | verify |
+| LO-1.01-027 | T1.4 | Explain how CPU memory-system behavior (e.g. store buffering) can affect observations in a concurrent program; distinguish model-permitted outcomes from architecture-specific explanations and avoid assuming a specific hardware execution trace. | understand |
 
 ## 3. Practical evidence and planned assessment
 
-P1–P5 form an integrated practical requirement (LO-1.01-005, 023–026). The candidate can choose unsafe publication **or** lost update for the practical reproduction/correction, as stipulated in the baseline; the concept and reasoning objectives address both visibility and atomicity. The chosen example must have a valid invariant, a correction, a happens-before diagram where applicable to the correct synchronization argument, and a repeatable stress test with stated limitations. Do not treat a reproduced flaw or its fix as verified solely from a single passing run.
+P1–P5 form an integrated practical requirement (LO-1.01-005, 023–026). The candidate can choose unsafe publication **or** lost update for the practical reproduction/correction, as stipulated in the baseline; the concept and reasoning objectives address both visibility and atomicity. The chosen example must have a valid invariant, a correction, a happens-before diagram where applicable to the correct synchronization argument, and a repeatable stress test with stated limitations. A deterministic controlled interleaving is valuable reproduction/regression evidence but does not replace the repeatable concurrent stress workload required by P4. The reference practical must be extended and reviewed in M01-D02–D04; the current 200 controlled rounds are not represented as a stress-test pass. Do not treat a reproduced flaw or its fix as verified solely from a single passing run.
 
 Use focused recall and comparison cards for key mechanisms; implementation/code review for publication, atomic compound updates and double-checked locking; diagnosis for cache-line contention and race reproduction; verification for diagrams, controlled stress, invariants and portability. Cross-team or principal-level follow-ups may ask about adoption of concurrency standards, systemic investigation and assurance practices; they must not substitute leadership stories for required technical correctness.
 
 ## 4. Initial coverage status
 
 - **25** proposed source clauses (outcome, all topic fragments and practical evidence).
-- **26** draft atomic objectives, linked to the proposed clause ledger; all source-clause IDs referenced and all five dimensions represented in the intended objectives.
-- **0** approved assessment mappings. No flashcards or exercises are authored/approved by this inventory.
+- **27** draft atomic objectives, linked to the proposed clause ledger; all source-clause IDs referenced and all five dimensions represented in the intended objectives.
+- **0** approved assessment mappings. The 12 rich draft assessments exist separately. After revision, 23/27 objectives are structurally provisionally mapped; 001 is missing Kotlin-JVM scope and 007, 025, 027 lack current proposed mappings. This is an honest authoring gap for the next reviews, not an approved coverage result.
 - **Verified coverage: Not yet computable** — the source and objective inventory is pending review.
 
 Scope, objective decomposition and practical evidence must be reviewed before this denominator can be used in an approved coverage calculation. Card count is intentionally unspecified until the mapping and schema are agreed; not all objectives need the same number of cards.
@@ -92,8 +93,8 @@ Scope, objective decomposition and practical evidence must be reviewed before th
 ## 5. Review checklist
 
 - [x] Checked ledger against extracted PDF p. 4 and catalogue; all 25 fragments, outcome and practical evidence retained (2026-12-18).
-- [ ] Confirm independently assessable objectives, scope and JDK version treatment.
-- [ ] Confirm all five competency dimensions and relevant cross-team/organization-scope probes.
+- [x] AI-assisted pre-review separated compiler/JIT and CPU reasoning, added explicit Kotlin/JVM visibility/atomicity scope and restored the mandatory repeatable stress test. Human technical/editorial decisions are still pending.
+- [ ] Human review confirms all five dimensions, technology scope and relevant cross-team/organization-scope probes; inspect exact indicators in D02/D03.
 - [ ] Review objective IDs and revisions; approve the inventory.
 - [ ] Author and review cards/exercises and explicit assessment mappings; require real evidence for practical claims.
 - [ ] Validate coverage and report uncovered objectives before approving the pilot.

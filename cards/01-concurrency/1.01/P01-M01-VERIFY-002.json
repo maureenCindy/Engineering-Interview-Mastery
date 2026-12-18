@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-VERIFY-002",
-  "revision": 1,
+  "revision": 2,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -10,7 +10,6 @@
     "LO-1.01-005",
     "LO-1.01-023",
     "LO-1.01-024",
-    "LO-1.01-025",
     "LO-1.01-026"
   ],
   "type": "VERIFY",
@@ -188,27 +187,6 @@
       ],
       "indicator_ids": [
         "I03"
-      ],
-      "status": "draft",
-      "review": null
-    },
-    {
-      "objective_id": "LO-1.01-025",
-      "objective_revision": 1,
-      "dimensions": [
-        "verify"
-      ],
-      "levels": [
-        "Senior",
-        "Staff",
-        "Principal"
-      ],
-      "scope": [
-        "Java-21",
-        "Java-25"
-      ],
-      "indicator_ids": [
-        "I04"
       ],
       "status": "draft",
       "review": null

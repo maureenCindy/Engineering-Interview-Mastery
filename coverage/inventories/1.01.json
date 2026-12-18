@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "baseline": "SYLLABUS-001 v1.0",
   "module_id": "1.01",
-  "revision": 1,
+  "revision": 2,
   "status": "draft",
   "review": null,
   "pdf_page": 4,
@@ -137,20 +137,21 @@
   "objectives": [
     {
       "id": "LO-1.01-001",
-      "revision": 1,
+      "revision": 2,
       "status": "draft",
       "review": null,
       "source_clause_ids": [
         "O1",
         "T1.1"
       ],
-      "statement": "Distinguish visibility and atomicity of shared-state operations, including the consequences of treating them as interchangeable.",
+      "statement": "Distinguish visibility and atomicity of shared-state operations in Java and Kotlin/JVM, including the consequences of treating them as interchangeable.",
       "required_dimensions": [
         "understand"
       ],
       "scope": [
         "Java-21",
-        "Java-25"
+        "Java-25",
+        "Kotlin-JVM"
       ],
       "practical": false
     },
@@ -250,20 +251,19 @@
     },
     {
       "id": "LO-1.01-007",
-      "revision": 1,
+      "revision": 2,
       "status": "draft",
       "review": null,
       "source_clause_ids": [
         "T1.4"
       ],
-      "statement": "Explain how compiler and CPU optimizations can affect observed shared-state behavior without assuming a particular processor execution order.",
+      "statement": "Explain how compiler or JIT optimizations can affect observable shared-state behavior within Java memory-model constraints, without inferring a specific physical execution order.",
       "required_dimensions": [
         "understand"
       ],
       "scope": [
         "Java-21",
-        "Java-25",
-        "CPU-model-dependent"
+        "Java-25"
       ],
       "practical": false
     },
@@ -588,13 +588,13 @@
     },
     {
       "id": "LO-1.01-025",
-      "revision": 1,
+      "revision": 2,
       "status": "draft",
       "review": null,
       "source_clause_ids": [
         "P4"
       ],
-      "statement": "Create a repeatable stress or controlled-interleaving test of the selected failure and fix; document runtime, workload, controls, outcomes and limits.",
+      "statement": "Create and execute a repeatable concurrent stress test for the selected defect and fix beyond a single forced schedule; document runtime, workload, repetitions, controls, invariant/oracle, observed outcomes, errors and limits.",
       "required_dimensions": [
         "verify"
       ],
@@ -621,6 +621,25 @@
         "Java-25"
       ],
       "practical": true
+    },
+    {
+      "id": "LO-1.01-027",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T1.4"
+      ],
+      "statement": "Explain how CPU memory-system behavior (e.g. store buffering) can affect observations in a concurrent program; distinguish model-permitted outcomes from architecture-specific explanations and avoid assuming a specific hardware execution trace.",
+      "required_dimensions": [
+        "understand"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "CPU-model-dependent"
+      ],
+      "practical": false
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "P01-M01-CONCEPT-001",
-  "revision": 1,
+  "revision": 2,
   "status": "draft",
   "review": null,
   "pillar_id": "01",
@@ -100,7 +100,7 @@
   "mappings": [
     {
       "objective_id": "LO-1.01-001",
-      "objective_revision": 1,
+      "objective_revision": 2,
       "dimensions": [
         "understand"
       ],
