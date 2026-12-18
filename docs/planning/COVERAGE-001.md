@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Status | Product-owner approved — separate human technical/editorial sign-off pending |
+| Status | Approved — product owner confirmed technical and editorial review |
 | Owner approval date | 2026-12-18 |
-| Version | 0.4 |
+| Version | 1.0 (approved v0.4 rules; no substantive rule changes) |
 | Date | 2026-12-18 |
 | Owner | Zaratech |
 | Baseline | SYLLABUS-001 v1.0 |
@@ -116,4 +116,4 @@ The current pilot validator does not independently verify PDF page extraction, j
 
 ## 8. Implementation boundary and review gate
 
-The pilot plan was adopted for implementation; v0.4 contains the M01-D01 pre-review findings and clarifications. See [M01-D01 source and coverage review evidence](reviews/M01-D01-source-and-coverage-review.md). The product owner accepted COVERAGE-001 v0.4 and the revised 27-objective inventory on 2026-12-18. Separate human technical/editorial approval of the coverage plan and denominator, and subsequent artifact/mapping review, remains pending. The plan itself does not approve the denominator or assessment content. No later module generation or release completeness claim should bypass the pilot review. The original 20 prototype cards remain illustrative and excluded from coverage.
+The pilot plan was adopted for implementation; v0.4 contains the M01-D01 pre-review findings and clarifications. See [M01-D01 source and coverage review evidence](reviews/M01-D01-source-and-coverage-review.md). The product owner accepted COVERAGE-001 v0.4 and the revised 27-objective inventory on 2026-12-18. The same human product owner subsequently explicitly confirmed both technical and editorial review and approval on 2026-12-18. The v0.4 rules are promoted to approved v1.0 without substantive changes; Module 1.01 inventory revision 2 and its 27 current objective revisions carry actual review decisions in the canonical record. All assessment cards and mappings remain draft pending their own technical/editorial and practical review gates. No later module generation or release completeness claim should bypass the pilot review. The original 20 prototype cards remain illustrative and excluded from coverage.

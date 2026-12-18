@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Status | Draft — product owner accepted revision 2 scope; human technical/editorial approval pending |
+| Status | Approved — technical/editorial sign-offs recorded in canonical inventory |
 | Owner acceptance date | 2026-12-18 |
-| Version | 0.3 (canonical inventory revision 2) |
+| Version | 1.0 (canonical inventory revision 2; approved statements unchanged) |
 | Baseline | SYLLABUS-001 v1.0 |
 | Source location | PDF p. 4, Module 1.01 |
 | Scope | Java 21/25, Kotlin/JVM where applicable; distinguish Java specifications from JVM/hardware implementation details |
@@ -44,7 +44,7 @@ Source: [frozen syllabus PDF](../../../curriculum/Advanced_Backend_Engineering_C
 
 ## 2. Proposed atomic objectives
 
-All objectives below remain draft with no approved assessment mappings. Objectives 001, 007 and 025 are revision 2; all other existing objectives and new 027 are revision 1. Required dimensions specify the minimum intended assessment mode; the module as a whole exercises all five dimensions. Scope qualifiers are recorded in the JSON inventory. Formal technical/editorial approval remains pending. Existing IDs are preserved; objective 027 separates CPU optimization behavior from compiler/JIT optimization (007). The source ledger remains unchanged.
+All 27 objectives below are approved at the recorded current revisions, with no approved assessment mappings. Human technical and editorial passes were confirmed by the product owner on 2026-12-18. Objectives 001, 007 and 025 are revision 2; all other existing objectives and new 027 are revision 1. Required dimensions specify the minimum intended assessment mode; the module as a whole exercises all five dimensions. Scope qualifiers are recorded in the JSON inventory. Formal technical and editorial review decisions are recorded in the canonical JSON inventory. Existing IDs are preserved; objective 027 separates CPU optimization behavior from compiler/JIT optimization (007). The source ledger remains unchanged.
 
 | Objective ID | Source clauses | Independently assessable target | Required dimension |
 |---|---|---|---|
@@ -82,21 +82,21 @@ P1–P5 form an integrated practical requirement (LO-1.01-005, 023–026). The c
 
 Use focused recall and comparison cards for key mechanisms; implementation/code review for publication, atomic compound updates and double-checked locking; diagnosis for cache-line contention and race reproduction; verification for diagrams, controlled stress, invariants and portability. Cross-team or principal-level follow-ups may ask about adoption of concurrency standards, systemic investigation and assurance practices; they must not substitute leadership stories for required technical correctness.
 
-## 4. Initial coverage status
+## 4. Approved denominator and current coverage status
 
-- **25** proposed source clauses (outcome, all topic fragments and practical evidence).
-- **27** draft atomic objectives, linked to the proposed clause ledger; all source-clause IDs referenced and all five dimensions represented in the intended objectives.
+- **25** approved source clauses (outcome, all topic fragments and practical evidence).
+- **27** approved atomic objectives, linked to the reviewed clause ledger; all source-clause IDs referenced and all five dimensions represented in the intended objectives.
 - **0** approved assessment mappings. The 12 rich draft assessments exist separately. After revision, 23/27 objectives are structurally provisionally mapped; 001 is missing Kotlin-JVM scope and 007, 025, 027 lack current proposed mappings. This is an honest authoring gap for the next reviews, not an approved coverage result.
-- **Verified coverage: Not yet computable** — the source and objective inventory is pending review.
+- **Approved Module 1.01 objective coverage: 0/27 (0%)** — the denominator is approved; card and mapping approvals are pending. Approved baseline coverage remains Not yet computable because the remaining 67 module inventories are missing.
 
-Scope, objective decomposition and practical evidence must be reviewed before this denominator can be used in an approved coverage calculation. Card count is intentionally unspecified until the mapping and schema are agreed; not all objectives need the same number of cards.
+Scope, objective decomposition and the practical requirements were reviewed for the denominator. The actual card indicators, reference practical execution, stress evidence and role calibration still require review. Not all objectives need the same number of cards.
 
 ## 5. Review checklist
 
 - [x] Checked ledger against extracted PDF p. 4 and catalogue; all 25 fragments, outcome and practical evidence retained (2026-12-18).
-- [x] AI-assisted pre-review separated compiler/JIT and CPU reasoning, added explicit Kotlin/JVM visibility/atomicity scope and restored the mandatory repeatable stress test. Human technical/editorial decisions are still pending.
-- [ ] Human review confirms all five dimensions, technology scope and relevant cross-team/organization-scope probes; inspect exact indicators in D02/D03.
+- [x] AI-assisted pre-review separated compiler/JIT and CPU reasoning, added explicit Kotlin/JVM visibility/atomicity scope and restored the mandatory repeatable stress test. The human product owner subsequently confirmed both technical and editorial review.
+- [x] Human review and acceptance of the inventory dimensions, technology scope and practical intent recorded; inspect exact role/indicator evidence in D02/D03.
 - [x] Product owner accepted the revised objective inventory on 2026-12-18.
-- [ ] Record actual technical and editorial passes for the inventory and objective revisions; approve canonical records.
+- [x] Human product owner explicitly confirmed both technical and editorial sign-offs; recorded passes for inventory revision 2 and current objective revisions.
 - [ ] Author and review cards/exercises and explicit assessment mappings; require real evidence for practical claims.
 - [ ] Validate coverage and report uncovered objectives before approving the pilot.
