@@ -4,7 +4,7 @@
 |---|---|
 | Milestone | M01 |
 | Specification revision | 1.0 |
-| Status | In progress — M01-D01–D03 complete; D04 open (independent trial pending); D05 preparation in parallel, approval blocked |
+| Status | In progress — M01-D01–D03 complete; D04 open (independent trial pending); D05 review preparation complete in parallel, approval blocked |
 | Dependencies | M00 complete |
 | Owner | Zaratech product owner |
 | Target date | Not committed; estimate after review |
@@ -42,6 +42,10 @@ Establish the quality and authoring standard for all subsequent curriculum modul
 
 The product owner asked to keep D04 open and proceed. Proceed with reversible D05 preparation in parallel: current-revision technical delta and semantic mapping pre-review, draft corrections, review packet and structural QA. This is not a waiver, completion of D04, or authorization to promote any card/mapping or declare pilot acceptance. A consenting independent trial/walkthrough, actual calibration findings and timing/anchor decisions remain mandatory before D05 approval. If the trial changes an assessment, re-review the resulting revision and regenerate its candidate pack before approval. D06 and M02 remain gated. No calendar deadline or participant is assumed.
 
+### M01-D05 parallel preparation update (2026-12-18)
+
+[Current-revision technical and mapping pre-review](../reviews/M01-D05-current-revision-and-mapping-pre-review.md): review packet for 12 exact card revisions and all 27 proposed semantic mappings. Two draft corrections (SC definition and evidence-based sharing diagnosis), updated guide, fresh candidate prompt pack smoke and 21 passing tests. D04 independent trial and calibration still open; D05 human review/approval, D06 and M02 remain gated.
+
 ## 3. Deliverables
 
 | ID | Deliverable | Acceptance evidence |
@@ -50,7 +54,7 @@ The product owner asked to keep D04 open and proceed. Proceed with reversible D0
 | M01-D02 (complete) | Technical review of rich assessments | Inspect each prompt, answer, exact expected indicator, references/version scope, failure cases, red flags and verification limits. Verify API/spec claims against primary sources. Execute practical reference where applicable; document untested environments. Resolve blockers. |
 | M01-D03 (complete) | Editorial/competency review and role calibration | Check clarity, answer discrimination, suitable Senior/Staff/Principal probes, all five dimensions, authentic STAR framing, alternate valid paths and evidence modes. No role inference from recall alone. |
 | M01-D04 (open — independent trial pending) | Calibrated practical and learning workflow | Review/test the candidate task, reproduction, fix, happens-before diagram, oracle, bounded failure handling and limitations. Trial the pack with a representative learner or independent reviewer; record consented/anonymized usability findings, timebox and calibration decisions, not private answers. |
-| M01-D05 (preparation only — approval blocked by D04) | Approved inventory, artifacts and individual mappings | Record actual technical/editorial approvals of current revisions, inspect semantic indicator-to-objective coverage and validate all required dimensions/scope/roles/practical gates. Store governed review metadata, not private review histories. |
+| M01-D05 (pre-review ready — approval blocked by D04) | Approved inventory, artifacts and individual mappings | Record actual technical/editorial approvals of current revisions, inspect semantic indicator-to-objective coverage and validate all required dimensions/scope/roles/practical gates. Store governed review metadata, not private review histories. |
 | M01-D06 | Acceptance report and reusable module template | Update the pilot review pack with decision evidence, issue resolutions, validator output, accepted limitations and calibrated author/review workflow. Product owner explicitly accepts the pilot before next-module bulk authoring. |
 
 ## 4. Definition of done

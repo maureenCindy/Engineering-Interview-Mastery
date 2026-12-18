@@ -117,3 +117,7 @@ No changes to frozen PDF, inventory, card revisions or mappings. 27/27 provision
 ## 6. Open-item decision — 2026-12-18
 
 The product owner asked to mark the independent trial open and proceed to the next work. Keep D04 open instead of closing or waiving it. Start D05 **preparation** in parallel only (technical-delta/mapping audit, proposed corrections and review materials). The actual trial, calibration decision and applicable runtime-limitation decision remain acceptance blockers for D05 approval, D06 and M02. The trial owner is the product owner; a participant or independent reviewer/date has not been confirmed. Regenerate the candidate pack if draft assessments change, and record the exact snapshot actually trialed. Existing D04 author results describe the original tested snapshot, not future changed content.
+
+### D05 preparation update
+
+The [D05 pre-review](M01-D05-current-revision-and-mapping-pre-review.md) corrected CONCEPT-002 (now r5) and DIAGNOSE-001 (now r4). The original archive digest and author observations above refer to the earlier snapshot. A freshly generated pack verified all 12 current card hashes/revisions and starter smoke; regenerate it privately before the actual trial and record that trial’s manifest/digest. D04 remains open.

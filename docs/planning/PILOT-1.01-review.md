@@ -1,6 +1,6 @@
 # Pilot review pack — Module 1.01
 
-**Status:** Objective denominator approved (M01-D01 complete); M01-D02 technical findings accepted by product owner for reviewed snapshot; M01-D03 editorial findings accepted; M01-D04 open: author rehearsal and calibration kit ready; independent trial pending. D05 preparation may proceed in parallel, approval blocked by D04. Assessments and mappings remain draft. This is the first review-ready module, not a finished or approved syllabus release.
+**Status:** Objective denominator approved (M01-D01 complete); M01-D02 technical findings accepted by product owner for reviewed snapshot; M01-D03 editorial findings accepted; M01-D04 open: author rehearsal and calibration kit ready; independent trial pending. D05 review preparation complete in parallel; actual approvals blocked by D04. Assessments and mappings remain draft. This is the first review-ready module, not a finished or approved syllabus release.
 
 ## Evidence
 
@@ -50,7 +50,7 @@ The strict `--require-complete` command must fail until every baseline module qu
 - [ ] Targeted human technical delta review of D03 revisions remains pending (D05).
 - [x] Prepare candidate and reviewer separation, practical review criteria and privacy-safe findings form; author rehearsal and negative controls completed.
 - [ ] D04 OPEN: conduct actual independent human trial; record consented findings, timing and scoring-anchor calibration decisions.
-- [ ] D05 preparation: review current technical deltas and semantic indicator mappings, resolve draft issues; this is not approved coverage.
+- [x] D05 preparation: [current revision and mapping pre-review](reviews/M01-D05-current-revision-and-mapping-pre-review.md) of 12 assessments and 27 mappings; two draft corrections, fresh candidate pack smoke and 21 tests passed. Human technical/editorial and mapping decisions remain pending.
 - [ ] Approve current card revisions and individual mappings after findings are resolved. Denominator already approved; set card/mapping review decisions to pass only with actual evidence; no automatic approval.
 - [ ] Re-run the validator; approve this pilot before bulk authoring the remaining modules.
 
