@@ -61,7 +61,7 @@
     {
       "id": "T2.5",
       "kind": "topic",
-      "text": "constructor escape"
+      "text": "and constructor escape"
     },
     {
       "id": "T3.1",
@@ -81,7 +81,7 @@
     {
       "id": "T3.4",
       "kind": "topic",
-      "text": "memory fences"
+      "text": "and memory fences"
     },
     {
       "id": "T4.1",
@@ -101,7 +101,7 @@
     {
       "id": "T4.4",
       "kind": "topic",
-      "text": "memory barriers"
+      "text": "and memory barriers"
     },
     {
       "id": "T4.5",
@@ -126,7 +126,7 @@
     {
       "id": "P4",
       "kind": "practical",
-      "text": "a repeatable stress test"
+      "text": "and a repeatable stress test"
     },
     {
       "id": "P5",

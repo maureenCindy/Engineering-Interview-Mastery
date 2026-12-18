@@ -25,20 +25,20 @@ Source: [frozen syllabus PDF](../../../curriculum/Advanced_Backend_Engineering_C
 | T2.2 | final-field initialization guarantees |
 | T2.3 | safe publication |
 | T2.4 | immutability |
-| T2.5 | constructor escape |
+| T2.5 | and constructor escape |
 | T3.1 | Atomic read-modify-write versus compound operations |
 | T3.2 | double-checked locking |
 | T3.3 | VarHandle access modes |
-| T3.4 | memory fences |
+| T3.4 | and memory fences |
 | T4.1 | CPU cache coherence |
 | T4.2 | false sharing |
 | T4.3 | cache-line contention |
-| T4.4 | memory barriers |
+| T4.4 | and memory barriers |
 | T4.5 | distinguish language guarantees from hardware assumptions |
 | P1 | Reproduce an unsafe publication or lost-update bug |
 | P2 | then correct it |
 | P3 | Submit a happens-before diagram |
-| P4 | a repeatable stress test |
+| P4 | and a repeatable stress test |
 | P5 | explain why one passing run is insufficient |
 
 ## 2. Proposed atomic objectives
