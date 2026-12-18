@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Status | Draft — decomposition pending review |
-| Version | 0.1 |
+| Status | Draft — source checked; approval pending |
+| Version | 0.2 |
 | Baseline | SYLLABUS-001 v1.0 |
 | Source location | PDF p. 4, Module 1.01 |
 | Scope | Java 21/25, Kotlin/JVM where applicable; distinguish Java specifications from JVM/hardware implementation details |
@@ -11,7 +11,7 @@
 
 ## 1. Source-clause ledger
 
-Source: [frozen syllabus PDF](../../../curriculum/Advanced_Backend_Engineering_Complete_Syllabus.pdf) (p. 4) and [module catalogue](../../../curriculum/syllabus-modules.md#module-101--java-memory-model-and-safe-publication). Identifiers are local to this module. This table records exact source fragments; the objective table below is the canonical draft mapping from each objective to its source clauses.
+Source: [frozen syllabus PDF](../../../curriculum/Advanced_Backend_Engineering_Complete_Syllabus.pdf) (p. 4) and [module catalogue](../../../curriculum/syllabus-modules.md#module-101--java-memory-model-and-safe-publication). Identifiers are local to this module. This explanatory snapshot records the source fragments and intended decomposition. The [JSON inventory](../../../coverage/inventories/1.01.json) is canonical.
 
 | Source clause | Source fragment |
 |---|---|
@@ -43,7 +43,7 @@ Source: [frozen syllabus PDF](../../../curriculum/Advanced_Backend_Engineering_C
 
 ## 2. Proposed atomic objectives
 
-All objectives below are draft, revision 1, unreviewed, with no approved assessment mappings. Required dimensions specify the minimum intended assessment mode; the module as a whole exercises all five dimensions. Scope qualifiers, evidence criteria and formal schema will be refined during technical/editorial review. The draft IDs retain the intent of the v0.1 illustrative examples while splitting additional independent concepts.
+All objectives below are draft, revision 1, unreviewed, with no approved assessment mappings. Required dimensions specify the minimum intended assessment mode; the module as a whole exercises all five dimensions. Scope qualifiers are recorded in the JSON inventory. Formal technical/editorial approval remains pending. The draft IDs retain the intent of the v0.1 illustrative examples while splitting additional independent concepts.
 
 | Objective ID | Source clauses | Independently assessable target | Required dimension |
 |---|---|---|---|
@@ -91,7 +91,7 @@ Scope, objective decomposition and practical evidence must be reviewed before th
 
 ## 5. Review checklist
 
-- [ ] Check source ledger against PDF p. 4 and catalogue, including every phrase, outcome and practical evidence requirement.
+- [x] Checked ledger against extracted PDF p. 4 and catalogue; all 25 fragments, outcome and practical evidence retained (2026-12-18).
 - [ ] Confirm independently assessable objectives, scope and JDK version treatment.
 - [ ] Confirm all five competency dimensions and relevant cross-team/organization-scope probes.
 - [ ] Review objective IDs and revisions; approve the inventory.

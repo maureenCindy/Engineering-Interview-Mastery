@@ -1,0 +1,626 @@
+{
+  "schema_version": "1.0",
+  "baseline": "SYLLABUS-001 v1.0",
+  "module_id": "1.01",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pdf_page": 4,
+  "catalogue_heading": "### Module 1.01 \u2014 Java Memory Model and safe publication",
+  "source_clauses": [
+    {
+      "id": "O1",
+      "kind": "outcome",
+      "text": "Explain memory visibility and establish the happens-before relations that make shared-state operations correct."
+    },
+    {
+      "id": "T1.1",
+      "kind": "topic",
+      "text": "Visibility versus atomicity"
+    },
+    {
+      "id": "T1.2",
+      "kind": "topic",
+      "text": "data races"
+    },
+    {
+      "id": "T1.3",
+      "kind": "topic",
+      "text": "instruction reordering"
+    },
+    {
+      "id": "T1.4",
+      "kind": "topic",
+      "text": "compiler and CPU optimizations"
+    },
+    {
+      "id": "T1.5",
+      "kind": "topic",
+      "text": "sequential consistency and happens-before"
+    },
+    {
+      "id": "T2.1",
+      "kind": "topic",
+      "text": "Monitor and volatile semantics"
+    },
+    {
+      "id": "T2.2",
+      "kind": "topic",
+      "text": "final-field initialization guarantees"
+    },
+    {
+      "id": "T2.3",
+      "kind": "topic",
+      "text": "safe publication"
+    },
+    {
+      "id": "T2.4",
+      "kind": "topic",
+      "text": "immutability"
+    },
+    {
+      "id": "T2.5",
+      "kind": "topic",
+      "text": "constructor escape"
+    },
+    {
+      "id": "T3.1",
+      "kind": "topic",
+      "text": "Atomic read-modify-write versus compound operations"
+    },
+    {
+      "id": "T3.2",
+      "kind": "topic",
+      "text": "double-checked locking"
+    },
+    {
+      "id": "T3.3",
+      "kind": "topic",
+      "text": "VarHandle access modes"
+    },
+    {
+      "id": "T3.4",
+      "kind": "topic",
+      "text": "memory fences"
+    },
+    {
+      "id": "T4.1",
+      "kind": "topic",
+      "text": "CPU cache coherence"
+    },
+    {
+      "id": "T4.2",
+      "kind": "topic",
+      "text": "false sharing"
+    },
+    {
+      "id": "T4.3",
+      "kind": "topic",
+      "text": "cache-line contention"
+    },
+    {
+      "id": "T4.4",
+      "kind": "topic",
+      "text": "memory barriers"
+    },
+    {
+      "id": "T4.5",
+      "kind": "topic",
+      "text": "distinguish language guarantees from hardware assumptions"
+    },
+    {
+      "id": "P1",
+      "kind": "practical",
+      "text": "Reproduce an unsafe publication or lost-update bug"
+    },
+    {
+      "id": "P2",
+      "kind": "practical",
+      "text": "then correct it"
+    },
+    {
+      "id": "P3",
+      "kind": "practical",
+      "text": "Submit a happens-before diagram"
+    },
+    {
+      "id": "P4",
+      "kind": "practical",
+      "text": "a repeatable stress test"
+    },
+    {
+      "id": "P5",
+      "kind": "practical",
+      "text": "explain why one passing run is insufficient"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "LO-1.01-001",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "O1",
+        "T1.1"
+      ],
+      "statement": "Distinguish visibility and atomicity of shared-state operations, including the consequences of treating them as interchangeable.",
+      "required_dimensions": [
+        "understand"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.01-002",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "O1",
+        "T2.3"
+      ],
+      "statement": "Select and justify a safe publication mechanism for a shared object under stated concurrency constraints.",
+      "required_dimensions": [
+        "design"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.01-003",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T1.3"
+      ],
+      "statement": "Reason about permitted instruction reordering in a stated concurrent program and why source order alone is insufficient across threads.",
+      "required_dimensions": [
+        "understand"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.01-004",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T4.2"
+      ],
+      "statement": "Diagnose false sharing in a supplied workload and identify measurements that would distinguish it from other contention.",
+      "required_dimensions": [
+        "diagnose"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "CPU-model-dependent"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.01-005",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "P1"
+      ],
+      "statement": "Reproduce one unsafe-publication or lost-update bug with a controlled, observable example. Either pathway is permitted by the practical requirement.",
+      "required_dimensions": [
+        "diagnose"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "practical": true
+    },
+    {
+      "id": "LO-1.01-006",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T1.2"
+      ],
+      "statement": "Identify data races in a supplied code example using the Java memory model's definition.",
+      "required_dimensions": [
+        "understand"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.01-007",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T1.4"
+      ],
+      "statement": "Explain how compiler and CPU optimizations can affect observed shared-state behavior without assuming a particular processor execution order.",
+      "required_dimensions": [
+        "understand"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "CPU-model-dependent"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.01-008",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T1.5"
+      ],
+      "statement": "Explain sequential consistency and its relationship to correctly synchronized Java programs; identify why it cannot be assumed for arbitrary racy execution.",
+      "required_dimensions": [
+        "understand"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.01-009",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "O1",
+        "T1.5"
+      ],
+      "statement": "Determine whether a happens-before relationship exists using relevant synchronization and program-order rules; explain its implications for visibility.",
+      "required_dimensions": [
+        "understand"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.01-010",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T2.1"
+      ],
+      "statement": "Explain the memory visibility and ordering effects of monitor acquisition/release on the same monitor.",
+      "required_dimensions": [
+        "understand"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.01-011",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T2.1"
+      ],
+      "statement": "Explain volatile access semantics and distinguish their ordering/visibility guarantees from atomicity of compound operations.",
+      "required_dimensions": [
+        "understand"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.01-012",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T2.2"
+      ],
+      "statement": "Explain final-field initialization guarantees and their construction/publication constraints, without treating all reachable mutable state as immutable.",
+      "required_dimensions": [
+        "understand"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.01-013",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T2.4"
+      ],
+      "statement": "Design an immutable shared object and distinguish immutability from a final reference to mutable state.",
+      "required_dimensions": [
+        "design"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.01-014",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T2.5"
+      ],
+      "statement": "Identify premature constructor escape in a supplied example and repair the construction/publication boundary.",
+      "required_dimensions": [
+        "implement"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.01-015",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T3.1"
+      ],
+      "statement": "Choose an appropriate atomic read-modify-write operation or synchronization boundary for a compound invariant; identify when separately atomic operations are insufficient.",
+      "required_dimensions": [
+        "implement"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.01-016",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T3.2"
+      ],
+      "statement": "Inspect or repair a double-checked locking implementation and justify its publication and synchronization mechanism.",
+      "required_dimensions": [
+        "implement"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.01-017",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T3.3"
+      ],
+      "statement": "Compare VarHandle plain, opaque, acquire/release and volatile access modes for a given synchronization requirement and justify the selected mode.",
+      "required_dimensions": [
+        "design"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.01-018",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T3.4"
+      ],
+      "statement": "Explain the intended ordering guarantees and limitations of Java memory-fence APIs in a stated example; do not assume an arbitrary fence can replace correct synchronization.",
+      "required_dimensions": [
+        "understand"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.01-019",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T4.1"
+      ],
+      "statement": "Explain the role and limits of CPU cache coherence in understanding shared-memory behavior.",
+      "required_dimensions": [
+        "understand"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "CPU-model-dependent"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.01-020",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T4.3"
+      ],
+      "statement": "Distinguish cache-line contention for genuinely shared state from false sharing and reason about mitigation based on observed workload evidence.",
+      "required_dimensions": [
+        "diagnose"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "CPU-model-dependent"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.01-021",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T4.4"
+      ],
+      "statement": "Explain the role of hardware memory barriers in ordering memory operations, without assuming a fixed one-to-one correspondence with Java operations on all architectures.",
+      "required_dimensions": [
+        "understand"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "CPU-model-dependent"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.01-022",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T4.5"
+      ],
+      "statement": "Distinguish Java language guarantees from hardware-specific observations and identify an invalid portability assumption in a supplied design.",
+      "required_dimensions": [
+        "verify"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "CPU-model-dependent"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.01-023",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "P2"
+      ],
+      "statement": "Correct the selected reproducible unsafe-publication or lost-update bug with a mechanism that preserves the stated shared-state invariant.",
+      "required_dimensions": [
+        "implement"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "practical": true
+    },
+    {
+      "id": "LO-1.01-024",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "O1",
+        "P3"
+      ],
+      "statement": "Produce a happens-before diagram for the selected corrected example and identify the relevant synchronization edges and visibility argument.",
+      "required_dimensions": [
+        "verify"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "practical": true
+    },
+    {
+      "id": "LO-1.01-025",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "P4"
+      ],
+      "statement": "Create a repeatable stress or controlled-interleaving test of the selected failure and fix; document runtime, workload, controls, outcomes and limits.",
+      "required_dimensions": [
+        "verify"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "practical": true
+    },
+    {
+      "id": "LO-1.01-026",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "P5"
+      ],
+      "statement": "Explain why a single successful execution is insufficient evidence of concurrency correctness and what independent reasoning or additional testing is required.",
+      "required_dimensions": [
+        "verify"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "practical": true
+    }
+  ]
+}
