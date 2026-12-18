@@ -31,7 +31,7 @@ The approach draws inspiration from STAR (Situation, Task, Action, Result) for a
 
 ## Status
 
-The syllabus and prototype are preserved. FLASHCARD-SPEC-001 v1.0 and COMPETENCY-001 v1.0 are **approved**. COVERAGE-001 v0.4 is the M01-D01 pre-review candidate, pending human approval. Module 1.01 inventory revision 2 has 25 source clauses, 27 draft objectives and 12 rich draft assessments, plus a STAR companion and controlled-interleaving reference practical. 23/27 objectives are provisionally mapped; four explicit authoring gaps remain. **Approved syllabus coverage is not yet computable**. See [M01-D01 source/coverage review](docs/planning/reviews/M01-D01-source-and-coverage-review.md). Review the pilot before authoring the remaining 67 modules.
+The syllabus and prototype are preserved. FLASHCARD-SPEC-001 v1.0 and COMPETENCY-001 v1.0 are **approved**. COVERAGE-001 v0.4 and the revised inventory scope were accepted by the product owner on 2026-12-18; separate human technical/editorial sign-off is pending. Module 1.01 inventory revision 2 has 25 source clauses, 27 draft objectives and 12 rich draft assessments, plus a STAR companion and controlled-interleaving reference practical. 23/27 objectives are provisionally mapped; four explicit authoring gaps remain. **Approved syllabus coverage is not yet computable**. See [M01-D01 source/coverage review](docs/planning/reviews/M01-D01-source-and-coverage-review.md). Review the pilot before authoring the remaining 67 modules.
 
 ## Repository layout
 

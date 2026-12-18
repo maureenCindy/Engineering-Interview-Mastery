@@ -2,7 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Status | Draft — revised following M01-D01 pre-review; human approval pending |
+| Status | Draft — product owner accepted revision 2 scope; human technical/editorial approval pending |
+| Owner acceptance date | 2026-12-18 |
 | Version | 0.3 (canonical inventory revision 2) |
 | Baseline | SYLLABUS-001 v1.0 |
 | Source location | PDF p. 4, Module 1.01 |
@@ -95,6 +96,7 @@ Scope, objective decomposition and practical evidence must be reviewed before th
 - [x] Checked ledger against extracted PDF p. 4 and catalogue; all 25 fragments, outcome and practical evidence retained (2026-12-18).
 - [x] AI-assisted pre-review separated compiler/JIT and CPU reasoning, added explicit Kotlin/JVM visibility/atomicity scope and restored the mandatory repeatable stress test. Human technical/editorial decisions are still pending.
 - [ ] Human review confirms all five dimensions, technology scope and relevant cross-team/organization-scope probes; inspect exact indicators in D02/D03.
-- [ ] Review objective IDs and revisions; approve the inventory.
+- [x] Product owner accepted the revised objective inventory on 2026-12-18.
+- [ ] Record actual technical and editorial passes for the inventory and objective revisions; approve canonical records.
 - [ ] Author and review cards/exercises and explicit assessment mappings; require real evidence for practical claims.
 - [ ] Validate coverage and report uncovered objectives before approving the pilot.

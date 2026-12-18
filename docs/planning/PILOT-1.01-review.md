@@ -10,7 +10,7 @@
 - [Practical reference](../../scenarios/practical/1.01): reproducible JDK 21 lost-update exercise, fix, and happens-before diagram. 200 controlled rounds reproduced bug=1 and fix=2 on amd64; JDK 25 and Kotlin runs are not claimed.
 - [JSON schemas](../../schemas), [coverage validator](../../tools/validate_coverage.py), [tests](../../tests/test_coverage.py).
 
-- [M01-D01 review evidence](reviews/M01-D01-source-and-coverage-review.md): source comparison and proposed COVERAGE-001 v0.4, compiler/CPU split, Kotlin scope correction, mandatory stress requirement, validator hardening. Human denominator/coverage approval pending; 23/27 provisionally mapped (001 Kotlin scope, 007, 025 and 027 gaps), zero approved mappings.
+- [M01-D01 review evidence](reviews/M01-D01-source-and-coverage-review.md): source comparison and proposed COVERAGE-001 v0.4, compiler/CPU split, Kotlin scope correction, mandatory stress requirement, validator hardening. Product owner accepted coverage rules and revised denominator scope on 2026-12-18; actual technical/editorial sign-off pending; 23/27 provisionally mapped (001 Kotlin scope, 007, 025 and 027 gaps), zero approved mappings.
 
 ## Reproduce
 

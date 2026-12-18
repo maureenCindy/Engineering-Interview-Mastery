@@ -2,7 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed final review candidate — M01-D01 pre-review complete; human approval pending |
+| Status | Product-owner approved — separate human technical/editorial sign-off pending |
+| Owner approval date | 2026-12-18 |
 | Version | 0.4 |
 | Date | 2026-12-18 |
 | Owner | Zaratech |
@@ -115,4 +116,4 @@ The current pilot validator does not independently verify PDF page extraction, j
 
 ## 8. Implementation boundary and review gate
 
-The pilot plan was adopted for implementation; v0.4 contains the M01-D01 pre-review findings and clarifications. See [M01-D01 source and coverage review evidence](reviews/M01-D01-source-and-coverage-review.md). Formal human technical/editorial approval of the coverage plan and denominator, and subsequent artifact/mapping review, remains pending. The plan itself does not approve the denominator or assessment content. No later module generation or release completeness claim should bypass the pilot review. The original 20 prototype cards remain illustrative and excluded from coverage.
+The pilot plan was adopted for implementation; v0.4 contains the M01-D01 pre-review findings and clarifications. See [M01-D01 source and coverage review evidence](reviews/M01-D01-source-and-coverage-review.md). The product owner accepted COVERAGE-001 v0.4 and the revised 27-objective inventory on 2026-12-18. Separate human technical/editorial approval of the coverage plan and denominator, and subsequent artifact/mapping review, remains pending. The plan itself does not approve the denominator or assessment content. No later module generation or release completeness claim should bypass the pilot review. The original 20 prototype cards remain illustrative and excluded from coverage.

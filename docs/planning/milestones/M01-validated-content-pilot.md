@@ -24,7 +24,7 @@ Establish the quality and authoring standard for all subsequent curriculum modul
 
 ### M01-D01 pre-review update (2026-12-18)
 
-[Source and coverage review evidence](../reviews/M01-D01-source-and-coverage-review.md): all 25 clauses verified against the actual PDF and catalogue, proposed COVERAGE-001 v0.4 and inventory revision 2 (27 draft objectives), 23/27 provisional mappings with four explicit gaps, 17 passing regression tests. Actual technical/editorial decisions and owner acceptance remain pending; controlled reproduction is not the mandatory stress test.
+[Source and coverage review evidence](../reviews/M01-D01-source-and-coverage-review.md): all 25 clauses verified against the actual PDF and catalogue, proposed COVERAGE-001 v0.4 and inventory revision 2 (27 draft objectives), 23/27 provisional mappings with four explicit gaps, 17 passing regression tests. Product owner accepted coverage rules v0.4 and the 27-objective scope on 2026-12-18; actual technical/editorial decisions remain pending; controlled reproduction is not the mandatory stress test.
 
 ## 3. Deliverables
 

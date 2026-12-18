@@ -15,7 +15,8 @@
 - [x] Define rich-card / inventory schemas; structural validator and regression tests.
 - [x] Author Module 1.01 12 draft assessments and provisional mappings for all 26 draft objectives; execute controlled lost-update reference practical on JDK 21.
 - [x] M01-D01 AI-assisted pre-review: verify 25 source clauses, revise coverage rules to v0.4 and draft inventory to 27 objectives; preserve four explicit provisional gaps and harden validator. See [review evidence](reviews/M01-D01-source-and-coverage-review.md).
-- [ ] M01-D01: Actual human technical/editorial review and product-owner approval of COVERAGE-001 v0.4 and complete Module 1.01 denominator revision 2.
+- [x] M01-D01: Product owner accepted COVERAGE-001 v0.4 and 27-objective inventory revision 2 on 2026-12-18.
+- [ ] M01-D01: Record separate actual human technical/editorial decisions and approve canonical inventory/objective records.
 - [ ] M01-D02–D04: Independently review technical/editorial criteria, scope, reference evidence, role calibration and practical/learner trial.
 - [ ] M01-D05: Resolve findings, record actual approvals and validate 100% approved pilot coverage.
 - [ ] M01-D06: Complete pilot review pack; obtain explicit owner acceptance and authorize M02.

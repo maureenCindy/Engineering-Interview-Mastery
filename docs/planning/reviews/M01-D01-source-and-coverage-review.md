@@ -3,7 +3,8 @@
 | Field | Value |
 |---|---|
 | Date | 2026-12-18 |
-| Status | AI-assisted pre-review completed; human technical/editorial decisions and owner acceptance pending |
+| Status | AI-assisted pre-review completed; product-owner approval recorded; separate human technical/editorial decisions pending |
+| Owner approval date | 2026-12-18 |
 | Scope | COVERAGE-001 v0.4 and Module 1.01 source ledger / canonical inventory revision 2 |
 | Source | SYLLABUS-001 v1.0, PDF p. 4 |
 | Source SHA-256 | `6256d98a78125064b939d3b6b8d9fb90c581da74d93b384c278eac74051c878b` |
@@ -109,7 +110,7 @@ Primary references checked on 2026-12-18 for the intended boundaries (not a comp
 | D01-F01 — T1.4 compiler and CPU jointly tested with an either/or indicator | A learner could answer only one and satisfy old combined objective. | Split 007 rev 2 and new 027 rev 1 while retaining the same source clause. Remove obsolete draft mapping from CONCEPT-002 rev 2. Both objectives now explicit draft gaps; author/review independent criteria in D02. |
 | D01-F02 — Kotlin visibility/atomicity scope absent on 001 | Kotlin prompt existed but objective required Java only; completeness over Kotlin could be overstated. | 001 rev 2 adds Kotlin-JVM. CONCEPT-001 rev 2 remaps its still-proposed Java subset only; Kotlin indicator/evidence pending D02. |
 | D01-F03 — P4 stress requirement weakened to stress OR controlled interleaving | Reference repeats one forced schedule; cannot claim a concurrent stress workload. | 025 rev 2 requires repeatable concurrent stress beyond a single forced schedule. Remove obsolete mapping from VERIFY-002 rev 2 rather than granting credit. Keep correct reproduction/fix/diagram/limits draft mappings. D02–D04 must author and execute the stress task, review workload, evidence and untested-version limits before credit. |
-| D01-F04 — Coverage-rule ambiguity over draft versus approved mappings, PDF verification, scope, role tags and coherent practical path | Later reviews could over-credit tags, mixed practical examples or untested versions. | COVERAGE-001 v0.4 clarifies eligibility, dimension × scope evidence, actual PDF source review, integrated path requirement, structural limitations and fail-closed reports. Owner/human review pending. |
+| D01-F04 — Coverage-rule ambiguity over draft versus approved mappings, PDF verification, scope, role tags and coherent practical path | Later reviews could over-credit tags, mixed practical examples or untested versions. | COVERAGE-001 v0.4 clarifies eligibility, dimension × scope evidence, actual PDF source review, integrated path requirement, structural limitations and fail-closed reports. Owner accepted the revision; technical/editorial review decisions remain pending. |
 | D01-F05 — Invalid mappings could pollute per-module counts; wrong module on an approved mapping could crash; absolute practical paths could pass | Invalid dataset might show misleading derived metrics or terminate without report. | Validator skips invalid artifacts/mappings, handles absent inventory safely, rejects absolute paths and suppresses derived counts when any structural errors exist. Four additional regression tests cover these findings. No structural test establishes semantic adequacy or practical validity. |
 
 No removed source clauses, no retired objective IDs, no changes to syllabus bytes or technical model answers. Three draft cards were revised solely to invalidate outdated mappings and maintain traceability. Subsequent D02/D03 technical/editorial review must examine all 12, revise/add assessments as needed, and resolve the explicit gap list; no obsolete mapping receives credit.
@@ -123,7 +124,7 @@ No removed source clauses, no retired objective IDs, no changes to syllabus byte
 
 ## 7. Required decisions to close M01-D01
 
-- [ ] Product owner accepts COVERAGE-001 v0.4 or records requested changes.
+- [x] Product owner accepted COVERAGE-001 v0.4 and inventory revision 2 (27 objectives) on 2026-12-18 in response to the review report. Approval applies to the revised plan and denominator scope, not to card/mapping coverage; distinct technical/editorial decisions remain pending.
 - [ ] Actual technical reviewer inspects this evidence, all source clauses, objective revisions, dimensions/scope and practical conditions; records their decision, date, reviewer identity and rationale for inventory revision 2 and current objectives.
 - [ ] Actual editorial reviewer inspects independent assessability, traceability, phrasing, scope and practical intent; records decision, date, identity and rationale for the same revisions. One human may perform both roles if each decision is explicit.
 - [ ] Upon both actual passes and acceptance, record approved inventory/objective review fields (no invented reviewers or blanket approval without review); rerun validation. Approved pilot denominator may then be computed; cards/maps remain draft pending D02–D05.
