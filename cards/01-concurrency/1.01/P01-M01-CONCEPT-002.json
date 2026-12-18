@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M01-CONCEPT-002",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.01",
+  "objective_ids": [
+    "LO-1.01-003",
+    "LO-1.01-007",
+    "LO-1.01-008"
+  ],
+  "type": "CONCEPT",
+  "target_levels": [
+    "Senior"
+  ],
+  "level_expectations": {
+    "Senior": "Explain the mechanism accurately and identify the consequential service-level risk."
+  },
+  "evidence_mode": "recall",
+  "prompt": "Initially x=y=0. T1 writes x=1 then reads y; T2 writes y=1 then reads x, with plain fields. Can both reads see zero? Explain why this does not require a broken CPU.",
+  "recall_answer": "Zero/zero can be legal for racy plain fields. Compilers and CPUs may expose observations unlike one global source-order interleaving. Correctly synchronized Java programs have sequentially consistent behavior.",
+  "answer_framework": [
+    "Try constructing a sequentially consistent total order: zero/zero would require conflicting cyclic order constraints.",
+    "Separate language-permitted results from actual compiler/hardware actions.",
+    "Apply the correctly synchronized program guarantee; do not infer that race-free guarantees logical multi-step atomicity."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "Source order alone does not impose a global cross-thread order. Identify zero/zero as not sequentially consistent for the given program but possible with racy accesses."
+    },
+    {
+      "id": "I02",
+      "criterion": "Explain an allowed optimization or store-buffer effect as a possible mechanism, not a required instruction trace; the JMM constrains observable outcomes and an implementation may differ across processors."
+    },
+    {
+      "id": "I03",
+      "criterion": "Define sequential consistency as a single interleaving preserving each thread’s order; correctly synchronized Java programs have SC behavior, unlike arbitrary racy executions."
+    },
+    {
+      "id": "I04",
+      "criterion": "No for these four accesses: the total synchronization order consistent with program order prevents the cyclic zero/zero outcome. This still does not turn a sequence of operations into a transaction."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "Would replacing both with volatile fields permit zero/zero?",
+      "indicator_ids": [
+        "I04"
+      ]
+    }
+  ],
+  "red_flags": [
+    "Every read sees the most recent wall-clock write.",
+    "A happens-before edge is a claim about physical CPU execution order."
+  ],
+  "competency_dimensions": [
+    "understand"
+  ],
+  "leadership_competencies": [],
+  "references": [
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 21",
+      "locator": "§17.4.3–17.4.5, §17.4.8",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 25",
+      "locator": "§17.4.3–17.4.5, §17.4.8",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html",
+      "checked_date": "2026-12-18"
+    }
+  ],
+  "technology_scope": [
+    "CPU-model-dependent",
+    "Java-21",
+    "Java-25"
+  ],
+  "verification": "Derive the order constraints rather than assuming a particular instruction sequence; test litmus outcomes but do not infer impossibility from absence.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.01-003",
+      "objective_revision": 1,
+      "dimensions": [
+        "understand"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-007",
+      "objective_revision": 1,
+      "dimensions": [
+        "understand"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "CPU-model-dependent"
+      ],
+      "indicator_ids": [
+        "I02"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-008",
+      "objective_revision": 1,
+      "dimensions": [
+        "understand"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "indicator_ids": [
+        "I03"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ]
+}

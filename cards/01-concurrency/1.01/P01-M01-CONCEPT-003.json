@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M01-CONCEPT-003",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.01",
+  "objective_ids": [
+    "LO-1.01-009",
+    "LO-1.01-010"
+  ],
+  "type": "CONCEPT",
+  "target_levels": [
+    "Senior"
+  ],
+  "level_expectations": {
+    "Senior": "Explain the mechanism accurately and identify the consequential service-level risk."
+  },
+  "evidence_mode": "recall",
+  "prompt": "A writer sets payload=42 under monitor M; a reader later acquires M and reads payload. Draw the ordering edges. What if the reader synchronizes on N instead?",
+  "recall_answer": "The write precedes unlock(M); that release orders a later lock(M); the reader follows acquisition. Transitivity gives visibility. An unrelated monitor does not establish this edge.",
+  "answer_framework": [
+    "Identify program order within each thread.",
+    "Identify the same-monitor synchronizes-with edge.",
+    "Compose the edge with program order; check competing writes and other access paths."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "Draw write -> unlock(M) -> subsequent lock(M) -> read; distinguish happens-before from chronological observation. Equivalent Kotlin/JVM synchronized(M) uses the same JVM monitor."
+    },
+    {
+      "id": "I02",
+      "criterion": "The same monitor supplies mutual exclusion plus release/acquire visibility. Using a different monitor lacks that synchronization relation; other synchronization would need to be established separately."
+    },
+    {
+      "id": "I03",
+      "criterion": "Successful join orders the terminated writer’s actions before the joining thread; starting the reader afterwards can transitively establish the necessary edge."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "What if the reader starts after the writer has joined?",
+      "indicator_ids": [
+        "I03"
+      ]
+    }
+  ],
+  "red_flags": [
+    "Synchronizing on any object is sufficient.",
+    "All later wall-clock operations automatically see the write."
+  ],
+  "competency_dimensions": [
+    "understand"
+  ],
+  "leadership_competencies": [],
+  "references": [
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 21",
+      "locator": "§17.1, §17.4.4–17.4.5",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html",
+      "checked_date": "2026-12-18"
+    },
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 25",
+      "locator": "§17.1, §17.4.4–17.4.5",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html",
+      "checked_date": "2026-12-18"
+    }
+  ],
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "verification": "Annotate a concrete diagram and verify that all relevant accesses share the same coordination boundary.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.01-009",
+      "objective_revision": 1,
+      "dimensions": [
+        "understand"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-010",
+      "objective_revision": 1,
+      "dimensions": [
+        "understand"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I02"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ]
+}
