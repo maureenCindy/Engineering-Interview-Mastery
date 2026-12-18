@@ -1,6 +1,6 @@
 # Pilot review pack — Module 1.01
 
-**Status:** Objective denominator approved (M01-D01 complete); M01-D02 technical findings accepted by product owner for reviewed snapshot; M01-D03 editorial pre-review ready for human decision. Assessments and mappings remain draft. This is the first review-ready module, not a finished or approved syllabus release.
+**Status:** Objective denominator approved (M01-D01 complete); M01-D02 technical findings accepted by product owner for reviewed snapshot; M01-D03 editorial findings accepted; M01-D04 active. Assessments and mappings remain draft. This is the first review-ready module, not a finished or approved syllabus release.
 
 ## Evidence
 
@@ -15,7 +15,7 @@
 
 - [M01-D02 technical pre-review](reviews/M01-D02-rich-assessment-technical-review.md): 12 assessments inspected; all four provisional gaps addressed, 27/27 provisionally mapped and zero approved covered. Product owner approved this technical review snapshot on 2026-12-18. Canonical current-revision review and approvals still required.
 
-- [M01-D03 editorial pre-review](reviews/M01-D03-editorial-and-competency-review.md): all 12 card revisions refined, role-specific competency criteria and STAR evidence prompts. Mapped technical indicators and scopes unchanged; targeted human technical delta review and human editorial decision pending.
+- [M01-D03 editorial pre-review](reviews/M01-D03-editorial-and-competency-review.md): all 12 card revisions refined, role-specific competency criteria and STAR evidence prompts. Mapped technical indicators and scopes unchanged; product owner accepted the editorial findings on 2026-12-18; targeted human technical delta review remains pending.
 
 ## Reproduce
 
@@ -41,7 +41,8 @@ The strict `--require-complete` command must fail until every baseline module qu
 - [x] Controlled lost-update reference run, separate bounded concurrent stress run and automated structural checks (17 regression tests).
 - [x] Product owner accepted M01-D02 technical review findings of the reviewed snapshot on 2026-12-18. Recheck any revised cards before canonical approval.
 - [x] M01-D03 AI-assisted editorial pre-review: 12 cards, role-specific follow-ups, authentic STAR, interviewer guide and all five dimensions; no actual candidate trial.
-- [ ] Human reviewer accepts specific current editorial revision(s), records technical delta re-review decision and rationale (may complete technical review at D05).
+- [x] Product owner accepted D03 editorial findings and the reviewed snapshot on 2026-12-18.
+- [ ] Targeted human technical delta review of D03 revisions remains pending (D05).
 - [ ] Review practical assessment with a real candidate or independent reviewer; calibrate timebox and scoring anchors.
 - [ ] Approve current card revisions and individual mappings after findings are resolved. Denominator already approved; set card/mapping review decisions to pass only with actual evidence; no automatic approval.
 - [ ] Re-run the validator; approve this pilot before bulk authoring the remaining modules.

@@ -20,7 +20,7 @@
 - [x] M01-D02 AI-assisted technical pre-review: inspect 12 assessments, resolve four provisional gaps (27/27 provisional), execute controlled and separate stress tests; [review findings](reviews/M01-D02-rich-assessment-technical-review.md).
 - [x] M01-D02 complete: product owner accepted technical findings for reviewed snapshot 3e195ad on 2026-12-18; later revisions require targeted re-review. M01-D03 authorized.
 - [x] M01-D03 AI-assisted editorial pre-review: all 12 current draft revisions, distinct role-specific probes, guide and authentic STAR companion; [review findings](reviews/M01-D03-editorial-and-competency-review.md).
-- [ ] M01-D03 human editorial decision (targeted technical delta review required before D05 canonical approval).
+- [x] M01-D03 complete: product owner accepted editorial findings for snapshot f6fd703 on 2026-12-18; targeted technical delta review required at D05. M01-D04 authorized.
 - [ ] M01-D04 independent practical/learner calibration.
 - [ ] M01-D05: Resolve findings, record actual approvals and validate 100% approved pilot coverage.
 - [ ] M01-D06: Complete pilot review pack; obtain explicit owner acceptance and authorize M02.

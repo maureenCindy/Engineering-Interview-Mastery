@@ -6,9 +6,9 @@
 | Dependency | M01-D02 technical findings approved by product owner on 2026-12-18 for reviewed snapshot 3e195ad |
 | Module | 1.01 — Java Memory Model and Safe Publication |
 | Scope | All 12 draft rich assessments; interview and STAR guides |
-| Status | AI-assisted editorial pre-review complete; human editorial decision pending |
+| Status | Product owner accepted editorial findings and revised deck on 2026-12-18 |
 | Governing contracts | COMPETENCY-001 v1.0, FLASHCARD-SPEC-001 v1.0, COVERAGE-001 v1.0 |
-| Decision | Proposed to accept revised editorial approach, role-specific criteria and calibration guide for independent review. Canonical approvals remain deferred to D05. |
+| Decision | Editorial review deliverable accepted; D04 authorized. Targeted technical delta review and canonical approvals remain pending. |
 
 ## 1. Method and findings
 
@@ -66,3 +66,8 @@ Role representation: Senior 12 cards, Staff 4 scenarios, Principal 4 scenarios (
 - D03 is editorial **pre-review**, not an actual candidate calibration, human sign-off or demonstrated hiring validity. Proposed pacing, role differentiation and examples must be independently reviewed and tested in M01-D04. An actual consenting representative candidate/independent reviewer is needed for calibration; record only authorized anonymized findings, not personal practice answers.
 
 **Decision requested:** Product owner/human reviewer accepts the exact current editorial revisions and guide or requests changes; confirm technical delta review (or explicitly leave it pending for D05), and authorize M01-D04 practical/learner calibration. Preserve all draft card and mapping lifecycle metadata until D05; no M02 authoring before full pilot acceptance. Approved pilot coverage remains 0/27; full syllabus denominator not yet computable.
+
+
+## 6. Acceptance record — 2026-12-18
+
+The product owner responded “Approved proceed to next” to the M01-D03 editorial review and proposed M01-D04 next step. This accepts the editorial findings, revisions, interviewer and STAR guidance at [f6fd703](https://github.com/maureenCindy/Engineering-Interview-Mastery/commit/f6fd703a3a003b7dc5d4de068850d6772078fd72). M01-D03 is complete for this editorial snapshot. It does not certify learner outcomes, measured interview timing, a technical re-review of the revised assessments, or final approved cards/mappings. Targeted technical delta review of the D03 revisions remains pending for D05. Independent practical and usability calibration remains mandatory at D04.
