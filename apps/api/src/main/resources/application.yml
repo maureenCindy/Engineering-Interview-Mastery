@@ -9,7 +9,7 @@ server:
       timeout: 15m
       cookie:
         http-only: true
-        same-site: strict
+        same-site: lax
   error:
     include-message: never
     include-stacktrace: never

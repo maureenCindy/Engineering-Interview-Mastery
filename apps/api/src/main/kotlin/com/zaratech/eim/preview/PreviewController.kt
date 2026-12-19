@@ -1,6 +1,7 @@
 package com.zaratech.eim.preview
 
 import jakarta.servlet.http.HttpServletRequest
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.http.CacheControl
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
@@ -11,7 +12,7 @@ import java.util.UUID
 
 @RestController
 @RequestMapping("/api/v1/preview")
-class PreviewController(private val fixture: DevelopmentFixture) {
+class PreviewController(private val fixture: DevelopmentFixture, @Value("\${eim.learner.enabled:false}") private val learnerEnabled: Boolean) {
     private fun missing(): Nothing = throw ResponseStatusException(HttpStatus.NOT_FOUND)
     private fun conflict(): Nothing = throw ResponseStatusException(HttpStatus.CONFLICT)
     private fun ok(data: Any) = ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(data)
@@ -65,6 +66,7 @@ class PreviewController(private val fixture: DevelopmentFixture) {
 
     @PostMapping("/cards/{id}/attempt")
     fun attempt(@PathVariable id: String, request: HttpServletRequest): ResponseEntity<Any> {
+        if (learnerEnabled) missing()
         requireLocalMutation(request)
         val c = fixture.cards[id] ?: missing()
         val attempt = Attempt(id, c.get("revision").asInt(), UUID.randomUUID().toString())
@@ -74,6 +76,7 @@ class PreviewController(private val fixture: DevelopmentFixture) {
 
     @PostMapping("/cards/{id}/reveal")
     fun reveal(@PathVariable id: String, @RequestBody body: Reveal, request: HttpServletRequest): ResponseEntity<Any> {
+        if (learnerEnabled) missing()
         requireLocalMutation(request)
         val c = fixture.cards[id] ?: missing()
         val attempt = request.getSession(false)?.getAttribute("previewAttempt") as? Attempt ?: conflict()

@@ -17,3 +17,6 @@ exports/generated/
 **/playwright-report/
 **/test-results/
 apps/api/generated/
+
+# Disposable local identity realm, generated credentials and DB state
+apps/dev/generated/
