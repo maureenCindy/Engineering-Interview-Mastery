@@ -11,6 +11,8 @@ A Zaratech curriculum and competency-based preparation bank for Senior, Staff an
 
 - [MILESTONE-PLAN-001 — Product and project milestones](docs/planning/MILESTONE-PLAN-001.md): approved M00–M06 structure, parallel platform workstream and acceptance gates; [individual milestone specifications](docs/planning/milestones).
 
+- [PLATFORM-DIRECTION-001 — Approved portal technology direction](docs/planning/PLATFORM-DIRECTION-001.md): proposed implementation baseline approved for planning; detailed D01 design and build authorization still pending.
+
 Product documents and milestone structure were approved on 2026-12-18. On 2026-12-19 the product owner agreed to the revised subscription portal direction (product requirements and milestone plan v1.1). M00 is complete; **M01 — Validated Content Pilot** remains active and content-only. After actual M01 acceptance, M02 first-pillar content and M05 platform definition can proceed in parallel; build requires its own approval. Paid early access requires accepted M02 and M05 MVP plus the explicit M05-EA commercial/production gate. No price, provider or launch date is approved; M06 still requires the complete programme.
 
 ## Start here

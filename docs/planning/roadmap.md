@@ -54,6 +54,7 @@
 
 ## M05 — Subscription Learning Platform MVP (parallel with M02 after M01 acceptance)
 
+- [x] Record owner-approved [portal technology direction](PLATFORM-DIRECTION-001.md) (planning only; no D01/build acceptance).
 - [ ] M01 acceptance, then M05-D01: approve platform definition, UX, investment/build go/no-go, implementation/architecture, identity/billing/entitlement, privacy/security, accessibility and operations specifications.
 - [ ] Build and validate canonical content publishing/ingestion and candidate learning journeys, private data safeguards and MVP operational checks.
 - [ ] M05-D07: accounts, subscription checkout/lifecycle, entitlement enforcement and billing/self-service/security checks in sandbox.

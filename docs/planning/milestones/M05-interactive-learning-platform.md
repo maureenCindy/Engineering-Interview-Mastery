@@ -14,7 +14,7 @@
 
 Provide the browser-based, subscription-capable learning portal for Senior, Staff and Principal candidates. It consumes canonical approved releases and stores private practice evidence separately. The owner agreed on 2026-12-19 to begin M05 definition after M01 acceptance, parallel to M02, with implementation subject to D01. An MVP may be demonstrated against approved partial content; a paid early-access release requires accepted M02 and M05, production readiness and a separate scoped go/no-go. Full launch still depends on the complete programme.
 
-The approved milestone is a product target, not authorization to implement a particular stack, payment provider, authentication/data model or deployment. First use M01 and prospective learner evidence for demand, delivery preferences, build-versus-buy, cost, privacy/security and support. Incorporate M02 feedback as it arrives; revisit the business case if evidence changes.
+The approved milestone is a product target, not authorization to implement. The product owner approved the [platform technology direction](../PLATFORM-DIRECTION-001.md) on 2026-12-19 (Kotlin/Spring Boot modular monolith, React/TypeScript/MUI and PostgreSQL; human audience only). Detailed compatibility, architecture, providers, authentication/data model and deployment decisions remain subject to D01 and explicit build approval. First use M01 and prospective learner evidence for demand, delivery preferences, build-versus-buy, cost, privacy/security and support. Incorporate M02 feedback as it arrives; revisit the business case if evidence changes.
 
 ## 2. Candidate MVP capabilities
 
