@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Status | Approved by product owner |
-| Version | 1.0 |
-| Approval date | 2026-12-18 |
-| Date | 2026-12-18 |
+| Version | 1.1 |
+| Approval date | 2026-12-19 (delivery direction; prior v1.0 approved 2026-12-18) |
+| Date | 2026-12-19 |
 | Owner | Zaratech |
 | Product | Engineering Interview Mastery (working name) |
 | Source baseline | SYLLABUS-001 v1.0 |
@@ -67,7 +67,7 @@ The baseline remains the 68 modules of SYLLABUS-001 v1.0 (eight pillars). Coding
 | A — Calibrated content pilot | Module 1.01: reviewed objective denominator, assessments and reference practical; trial with representative learners or an independent reviewer | Review COVERAGE-001 and the pilot before bulk authoring. Current mappings are draft. |
 | B — Curated early-access learning packs | Deliver reviewed modules and selected supplementary practice in useful formats; gather feedback | Declare the exact released modules, objectives, roles and limitations. Not a complete curriculum. Technology/platform choices remain open. |
 | C — Complete curriculum release | All 68 module inventories and mappings pass approved coverage and practical/role/dimension gates; independently validate agreed supplemental tracks, mock loops and exports | A completeness claim must satisfy COVERAGE-001, FLASHCARD-SPEC-001 and release QA. |
-| D — Interactive candidate experience | Search, structured plans, active recall and spaced review, private STAR story practice, labs, design scenarios, mock interviews and evidence-based gap reporting | A future web platform is a product vision, not an existing implementation. Architecture, authentication, hosting, pricing and publication require separate decisions. The platform may be prototyped with approved partial content if scope is clear. |
+| D — Interactive candidate experience | Search, structured plans, active recall and spaced review, private STAR story practice, labs, design scenarios, mock interviews and evidence-based gap reporting | A browser-based subscription learning portal is the intended product. Plan its workstream after M01 acceptance, in parallel with Pillar 1 content. Architecture, providers, pricing, hosting and publication require separate decisions. A restricted MVP may use approved partial content; paid early access requires the entire first pillar and platform plus release/commercial readiness. |
 
 Content is maintained as versioned, portable repository records. A platform should consume the canonical content, not become an independently edited answer bank.
 
@@ -75,7 +75,7 @@ Content is maintained as versioned, portable repository records. A platform shou
 
 Engineering Interview Mastery supports individuals developing capability. Zaratech's AI-Native Engineering Capability initiative evaluates demonstrated engineering capability through practical, evidence-oriented assessments for organizations. Keep the products' purposes, rubrics, data, consent, releases and branding claims separate. Reuse general principles or explicitly licensed, independently reviewed content where appropriate; never transfer private candidate answers or assessment histories between products automatically.
 
-Potential business models (hypotheses, not commitments): self-study course packs, subscriptions to a maintained learning experience, instructor-led training and optional coaching. Pilot demand, willingness to pay and delivery effort before selecting a pricing model. Enterprise hiring assessment, hiring recommendations and certification are outside the initial product.
+On 2026-12-19 the product owner agreed to a subscription-based candidate web portal as the intended commercial direction, with early paid access targeted after the complete first pillar and platform MVP are accepted. Validate demand, willingness to pay, retention, learner usefulness, delivery/support cost and distribution rights before enabling checkout; pricing, plans, payment provider, launch date and actual market demand are not approved or established. Portable self-study packs remain a delivery capability; instructor-led training and optional coaching remain separate opportunities. Enterprise hiring assessment, hiring recommendations and certification are outside the initial product.
 
 ## 8. Success measures and constraints
 
@@ -93,7 +93,7 @@ We do not promise a job offer, employer-specific interview coverage, a formally 
 
 - Initial target personas, JVM-first focus and content-first path approved on 2026-12-18. Validate assumptions and determine release timing through the pilot.
 - Validate learner demand and usability; prioritize delivery formats based on evidence.
-- Decide audience access, ownership, licensing and commercial model separately.
+- Decide audience access, ownership, licensing, subscription terms, price, payment provider and launch go/no-go separately. Public development source is not a paywall or an exclusivity promise; paid value must be the maintained learning experience and clearly stated service features.
 - Product requirements and content strategy approved; complete the independent pilot review and acceptance before expanding.
 
 ## 10. Governing references
