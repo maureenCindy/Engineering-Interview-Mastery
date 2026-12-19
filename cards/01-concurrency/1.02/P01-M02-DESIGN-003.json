@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M02-DESIGN-003",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "objective_ids": [
+    "LO-1.02-013"
+  ],
+  "type": "DESIGN",
+  "target_levels": [
+    "Senior",
+    "Staff",
+    "Principal"
+  ],
+  "level_expectations": {
+    "Senior": "I01–I02: contract, counter/permit selection, benchmark and boundary.",
+    "Staff": "Core plus I03: cross-team contract and staged adoption.",
+    "Principal": "Core plus I03: portfolio-wide policy, risk/ownership and cost."
+  },
+  "evidence_mode": "hypothetical",
+  "prompt": "One JVM serves a highly contended request path. Team A wants a completion total scraped periodically; it may omit a concurrently completing request from that scrape. Team B needs exact local admission of at most K concurrent requests. Choose between LongAdder, AtomicLong and a higher-level coordination primitive for these two contracts. Explain Java and Kotlin/JVM use; propose a fair comparison without assuming LongAdder is always faster.",
+  "recall_answer": "LongAdder is suitable for statistical accumulation where concurrent sum is not an atomic snapshot; exact admission needs a coherent conditional transition or semaphore, not sum followed by increment.",
+  "answer_framework": [
+    "Separate measurement contract from correctness invariant.",
+    "Compare atomic point observation, throughput and summation costs.",
+    "Propose a constrained benchmark and lifecycle checks."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "LongAdder can distribute accumulation; sum() is accurate absent concurrent updates (within long range and no reset) but not an atomic snapshot during updates. AtomicLong supports atomic update/read and CAS for one value. Both JVM languages call the same APIs. For metrics choose established metrics API, potentially adder-based; for admission choose Semaphore.tryAcquire() with exactly-once release by the responsible operation (Semaphore itself has no thread ownership) or a correct AtomicLong CAS bound with release protocol. Checking even AtomicLong.get then increment separately is unsafe."
+    },
+    {
+      "id": "I02",
+      "criterion": "Compare equal workloads/semantics, thread counts/read-write ratios, final quiescent totals, update throughput and scrape latency; report memory overhead, tail contention and reset semantics. Avoid claiming live reset/sumThenReset create exact epochs while writes continue; account for overflow, exception cleanup and per-JVM boundary."
+    },
+    {
+      "id": "I03",
+      "criterion": "For Staff: establish documented distinct metrics/admission contracts across shared libraries; pilot alternatives with representative measurements and roll back on correctness/latency regressions. For Principal: set risk-tiered policy separating observational statistics from authoritative business invariants, review resource costs and exception ownership."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "How would you benchmark the two counters and prove the admission invariant independently?",
+      "indicator_ids": [
+        "I02"
+      ]
+    },
+    {
+      "prompt": "Several teams use telemetry totals for hard billing/quotas. What standards, migration and verification would you introduce?",
+      "indicator_ids": [
+        "I03"
+      ]
+    }
+  ],
+  "red_flags": [
+    "sum is an atomic live snapshot.",
+    "Use sum then increment for a strict limit.",
+    "Assume LongAdder always faster or reset is race-free.",
+    "Treat local metric as durable ledger."
+  ],
+  "competency_dimensions": [
+    "design"
+  ],
+  "leadership_competencies": [
+    "engineering_judgement",
+    "technical_leadership",
+    "accountability",
+    "business_impact"
+  ],
+  "references": [
+    {
+      "title": "LongAdder API",
+      "locator": "Class description, sum, reset and sumThenReset",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html"
+    },
+    {
+      "title": "LongAdder API",
+      "locator": "Class description, sum, reset and sumThenReset",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html"
+    },
+    {
+      "title": "AtomicLong API",
+      "locator": "get, compareAndSet, incrementAndGet",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicLong.html"
+    },
+    {
+      "title": "AtomicLong API",
+      "locator": "get, compareAndSet, incrementAndGet",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicLong.html"
+    },
+    {
+      "title": "Semaphore API",
+      "locator": "tryAcquire, release and memory consistency properties",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Semaphore.html"
+    },
+    {
+      "title": "Semaphore API",
+      "locator": "tryAcquire, release and memory consistency properties",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/Semaphore.html"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "locator": "Java API interoperability",
+      "version": "Kotlin/JVM",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/docs/java-interop.html"
+    }
+  ],
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "verification": "Proposed experiment only. Compare equivalent counting workload and deterministic admission oracle separately; no observed throughput claimed. Source-based draft; no runtime execution claimed for this card.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.02-013",
+      "objective_revision": 1,
+      "dimensions": [
+        "design"
+      ],
+      "levels": [
+        "Senior",
+        "Staff",
+        "Principal"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ]
+}

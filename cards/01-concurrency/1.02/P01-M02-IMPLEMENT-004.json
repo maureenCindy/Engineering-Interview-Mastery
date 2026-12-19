@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M02-IMPLEMENT-004",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "objective_ids": [
+    "LO-1.02-009"
+  ],
+  "type": "IMPLEMENT",
+  "target_levels": [
+    "Senior"
+  ],
+  "level_expectations": {
+    "Senior": "Demonstrate the mapped technical criteria accurately and justify the verification boundary."
+  },
+  "evidence_mode": "hypothetical",
+  "prompt": "A service may run one synchronous local refresh at a time. running is an AtomicBoolean initially false. Callers that cannot take ownership return BUSY; only the successful owner can release. Show a Java or Kotlin/JVM implementation of admission and exception-safe release, and explain how the other language calls the same atomic methods. Assume refresh() does not return until its work finishes.",
+  "recall_answer": "Use compareAndSet(false,true). On failure return BUSY without reset; the successful owner resets in finally after synchronous work finishes.",
+  "answer_framework": [
+    "Make admission a single conditional atomic transition.",
+    "Pair release with the successful owner on normal and exceptional exit.",
+    "State what changes if work becomes asynchronous."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "Java fragment: if (!running.compareAndSet(false,true)) return BUSY; try { refresh(); return OK; } finally { running.set(false); }. Kotlin/JVM uses the same AtomicBoolean API and try/finally (or a Kotlin return inside try); checked exception declarations are not required. A loser does not reset, and exception propagates unless explicit translation applies. No nested/reentrant refresh assumed."
+    },
+    {
+      "id": "I02",
+      "criterion": "If refresh schedules a future and returns early, a finally block would reset too early; release exactly once on terminal completion by the corresponding owner, or use a stronger generation/ownership protocol. Later successful work after release is allowed, so not exactly once; no cross-instance guarantee."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "What breaks if refresh() switches to returning a CompletableFuture immediately?",
+      "indicator_ids": [
+        "I02"
+      ]
+    }
+  ],
+  "red_flags": [
+    "Use get then set as acquisition.",
+    "Reset on failed acquisition.",
+    "Release before asynchronous completion.",
+    "Claim exactly-once execution across replicas."
+  ],
+  "competency_dimensions": [
+    "implement"
+  ],
+  "leadership_competencies": [],
+  "references": [
+    {
+      "title": "AtomicBoolean API",
+      "locator": "compareAndSet, set",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicBoolean.html"
+    },
+    {
+      "title": "AtomicBoolean API",
+      "locator": "compareAndSet, set",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicBoolean.html"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "locator": "Java API interoperability",
+      "version": "Kotlin/JVM",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/docs/java-interop.html"
+    }
+  ],
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "verification": "Propose a two-contender test holding the winning refresh until the losing call attempts entry, plus an injected exception and a subsequent successful attempt. Source-based draft; no runtime execution claimed for this card.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.02-009",
+      "objective_revision": 1,
+      "dimensions": [
+        "implement"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ]
+}

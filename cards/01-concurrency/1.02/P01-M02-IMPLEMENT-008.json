@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M02-IMPLEMENT-008",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "objective_ids": [
+    "LO-1.02-014"
+  ],
+  "type": "IMPLEMENT",
+  "target_levels": [
+    "Senior"
+  ],
+  "level_expectations": {
+    "Senior": "Demonstrate the mapped technical criteria accurately and justify the verification boundary."
+  },
+  "evidence_mode": "hypothetical",
+  "prompt": "A cache uses millions of Slot objects. In Java each Slot has a private volatile int hits; Slot methods must increment the field atomically using a shared AtomicIntegerFieldUpdater. A teammate proposes making hits an Integer, constructing an updater from an unrelated class despite private access, and mixing direct hits++ with updater.incrementAndGet. Repair the field and updater access protocol, and explain safe Kotlin/JVM consumption of the Java holder.",
+  "recall_answer": "Keep a legal volatile non-static primitive int, construct typed updater within permitted access scope, and route all shared writes through one atomic protocol.",
+  "answer_framework": [
+    "Identify field type/modifier/access requirements.",
+    "Show typed construction and per-instance invocation.",
+    "Explain updater limitations and JVM property/interoperability boundary."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "Correct illustrative holder: private volatile int hits; private static final AtomicIntegerFieldUpdater<Slot> HITS=AtomicIntegerFieldUpdater.newUpdater(Slot.class,\"hits\"); int recordHit(){ return HITS.incrementAndGet(this); }. Construct from permitted access context, retain correct non-static volatile primitive int. Do not use a boxed Integer, static or nonvolatile field. An updater can target separate Slot instances; all updates must follow compatible updater protocol, not direct hits++. Kotlin/JVM may simply call slot.recordHit(); a Kotlin-native holder requires verified JVM backing-field type/modifier/access, not just a val/var name."
+    },
+    {
+      "id": "I02",
+      "criterion": "AtomicLongFieldUpdater and AtomicReferenceFieldUpdater target their respective eligible field types. Standalone AtomicInteger may be easier to maintain; justify specialized updater with measured allocation/layout benefits and tests. The updater doesn't make unrelated state atomic."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "Why might you choose AtomicInteger instead despite the object-count hypothesis, and what would you verify?",
+      "indicator_ids": [
+        "I02"
+      ]
+    }
+  ],
+  "red_flags": [
+    "Construct updater for Integer or wrong access.",
+    "Mix direct ordinary increment with updater updates.",
+    "Assume all Kotlin properties are eligible JVM fields.",
+    "Claim updater proves unrelated state or business invariants."
+  ],
+  "competency_dimensions": [
+    "implement"
+  ],
+  "leadership_competencies": [],
+  "references": [
+    {
+      "title": "AtomicIntegerFieldUpdater API",
+      "locator": "Class description, newUpdater and incrementAndGet",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicIntegerFieldUpdater.html"
+    },
+    {
+      "title": "AtomicIntegerFieldUpdater API",
+      "locator": "Class description, newUpdater and incrementAndGet",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicIntegerFieldUpdater.html"
+    },
+    {
+      "title": "AtomicInteger API",
+      "locator": "get, compareAndSet, incrementAndGet",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html"
+    },
+    {
+      "title": "AtomicInteger API",
+      "locator": "get, compareAndSet, incrementAndGet",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "locator": "Java API interoperability",
+      "version": "Kotlin/JVM",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/docs/java-interop.html"
+    }
+  ],
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "verification": "Propose invalid-field initialization checks, concurrent same-slot increments, independent different slots and source review for bypass writes. Measure allocation before optimization. Source-based draft; no runtime execution claimed for this card.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.02-014",
+      "objective_revision": 1,
+      "dimensions": [
+        "implement"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ]
+}

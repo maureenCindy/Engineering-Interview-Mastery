@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M02-CONCEPT-002",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "objective_ids": [
+    "LO-1.02-008"
+  ],
+  "type": "CONCEPT",
+  "target_levels": [
+    "Senior"
+  ],
+  "level_expectations": {
+    "Senior": "Demonstrate the mapped technical criteria accurately and justify the verification boundary."
+  },
+  "evidence_mode": "hypothetical",
+  "prompt": "A Java/Kotlin-JVM worker implements a conditional counter increase using compareAndSet(old, old+1). A reads 40, B reads 40, B successfully changes 40 to 41, then A's CAS with expected 40 fails. The contract requires each accepted worker to contribute one increment. Explain the correct next action for A and why a failed CAS must not use an unconditional write. Assume no overflow and no other state participates.",
+  "recall_answer": "CAS conditionally commits if its expected value still matches. A rereads the latest value, recomputes and retries if needed; it must not overwrite B's update.",
+  "answer_framework": [
+    "State the one-variable invariant and the atomic condition.",
+    "Trace observed state, successful competitor and failed CAS.",
+    "Distinguish retry from failure/abort under the caller contract."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "For AtomicInteger in either language, compareAndSet(40,41) by A fails once current is 41. Read current again, compute candidate old+1 and attempt CAS. If one retry succeeds with expected 41, final value is 42 assuming no additional writers. Don't blindly set 41 or return success on the failed attempt; each accepted increment has one successful transition."
+    },
+    {
+      "id": "I02",
+      "criterion": "A retry loop can perform repeated pure calculations, and may not give any specific caller a bounded completion time. Avoid side effects inside retryable transformation; decide what timeout/cancellation means at the higher-level contract."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "What if each retry performs a database write before attempting CAS? Explain the consequence and a safer boundary.",
+      "indicator_ids": [
+        "I02"
+      ]
+    }
+  ],
+  "red_flags": [
+    "Assume failure means no other worker changed anything.",
+    "Return success on failed CAS.",
+    "Blindly overwrite the counter with the stale candidate.",
+    "Guarantee wait-free completion from the existence of CAS."
+  ],
+  "competency_dimensions": [
+    "understand"
+  ],
+  "leadership_competencies": [],
+  "references": [
+    {
+      "title": "AtomicInteger API",
+      "locator": "get, compareAndSet, incrementAndGet",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html"
+    },
+    {
+      "title": "AtomicInteger API",
+      "locator": "get, compareAndSet, incrementAndGet",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "locator": "Java API interoperability",
+      "version": "Kotlin/JVM",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/docs/java-interop.html"
+    }
+  ],
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "verification": "Worked trace is an oracle under the supplied assumptions. Propose a conformance test forcing this competing update; no physical interleaving or performance claim. Source-based draft; no runtime execution claimed for this card.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.02-008",
+      "objective_revision": 1,
+      "dimensions": [
+        "understand"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ]
+}

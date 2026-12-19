@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M02-DIAGNOSE-001",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "objective_ids": [
+    "LO-1.02-015",
+    "LO-1.02-016"
+  ],
+  "type": "DIAGNOSE",
+  "target_levels": [
+    "Senior"
+  ],
+  "level_expectations": {
+    "Senior": "Demonstrate the mapped technical criteria accurately and justify the verification boundary."
+  },
+  "evidence_mode": "hypothetical",
+  "prompt": "A local worker pool's head can reuse the same Node instance. Worker 1 observes head node A and next node C. While Worker 1 is paused, Worker 2 removes A, changes its link/ownership generation and reinstalls the same A with a different next node. Worker 1's CAS(A,C) succeeds. Diagnose why identity-only CAS may corrupt the current structure, then sketch an AtomicStampedReference repair in Java or Kotlin/JVM and its limitations.",
+  "recall_answer": "A -> B -> A preserves identity but hides changed history. Atomically compare reference and stamp, advance on every relevant transition; re-read/revalidate after failure and bound stamp reuse.",
+  "answer_framework": [
+    "Identify stale state and the required generation/ownership invariant.",
+    "Use an atomic reference-stamp observation and comparison.",
+    "State wrap, reclamation and algorithmic progress limits."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "Worker 1's CAS can succeed because the exact original A reference is current again, not because its next/generation remained unchanged. Using old C can discard or mis-handle the new next relationship. This is ABA when the algorithm relies on no intervening transition, not an issue for every value-based CAS contract. GC does not prevent reuse of a live node. Trace A -> B -> A."
+    },
+    {
+      "id": "I02",
+      "criterion": "Associate the state with a stamp; read ref and stamp together using get(int[] stampHolder), available to both Java and Kotlin/JVM (IntArray(1) in Kotlin). Suppose initial (A,7), intermediary (B,8), reinstalled (A,9). compareAndSet(A,C,7,8) fails. Re-read a consistent pair and recompute/revalidate links/ownership; use one atomic compareAndSet(ref,newRef,stamp,nextStamp) with advancement at every relevant state change. Avoid separate getReference/getStamp as a guaranteed atomic snapshot. Integer stamp may wrap/reuse; bound outstanding observations or use a stronger lifecycle/protocol. A stamped head alone is not a proof that all mutable links, reclamation or the full pool algorithm are correct."
+    },
+    {
+      "id": "I03",
+      "criterion": "Prefer a well-tested concurrent queue or immutable state transitions when appropriate. Explicitly verify all node lifecycle updates and use a forced schedule plus adversarial version reuse tests; don't claim progress for arbitrary external actions."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "If the stamp wraps while Worker 1 is still paused, what is the residual risk? Would you design your own pool?",
+      "indicator_ids": [
+        "I03"
+      ]
+    }
+  ],
+  "red_flags": [
+    "Treat reference equality as proof no change occurred.",
+    "Read or update the stamp separately as if both operations compose.",
+    "Assume ABA impossible with GC, or stamps cannot wrap.",
+    "Conclude entire structure correct from a successful stamped CAS."
+  ],
+  "competency_dimensions": [
+    "diagnose",
+    "implement"
+  ],
+  "leadership_competencies": [],
+  "references": [
+    {
+      "title": "AtomicStampedReference API",
+      "locator": "get(int[]), compareAndSet",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicStampedReference.html"
+    },
+    {
+      "title": "AtomicStampedReference API",
+      "locator": "get(int[]), compareAndSet",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicStampedReference.html"
+    },
+    {
+      "title": "AtomicReference API",
+      "locator": "get, compareAndSet, updateAndGet",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicReference.html"
+    },
+    {
+      "title": "AtomicReference API",
+      "locator": "get, compareAndSet, updateAndGet",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicReference.html"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "locator": "Java API interoperability",
+      "version": "Kotlin/JVM",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/docs/java-interop.html"
+    }
+  ],
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "verification": "Trace is hypothetical; propose a controlled interleaving with exact node identities and stamps, stale update rejected and safe recomputation/abort; wrap and lifecycle reasoning separate. Source-based draft; no runtime execution claimed for this card.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.02-015",
+      "objective_revision": 1,
+      "dimensions": [
+        "diagnose"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.02-016",
+      "objective_revision": 1,
+      "dimensions": [
+        "implement"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I02"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ]
+}

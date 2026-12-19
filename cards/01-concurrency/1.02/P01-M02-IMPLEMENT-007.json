@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M02-IMPLEMENT-007",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "objective_ids": [
+    "LO-1.02-012"
+  ],
+  "type": "IMPLEMENT",
+  "target_levels": [
+    "Senior"
+  ],
+  "level_expectations": {
+    "Senior": "Demonstrate the mapped technical criteria accurately and justify the verification boundary."
+  },
+  "evidence_mode": "hypothetical",
+  "prompt": "A configuration updater maintains AtomicReference<Snapshot> containing an immutable map of region rules. Each request adds one region without losing any other region. Two callers compute independently from the same original Snapshot. The current code computeOnce(old) then set(candidate) loses edits. Repair the update algorithm and explain how it works for Java/Kotlin-JVM callers. Assume the merge transformation is pure and creates a fresh immutable snapshot without mutable aliases.",
+  "recall_answer": "Read the current snapshot, derive a new immutable snapshot, CAS using the observed reference; on failure reread and recompute from the new snapshot.",
+  "answer_framework": [
+    "Define the immutable aggregate and preservation of independent edits.",
+    "Compare expected identity, not value-equality.",
+    "Keep transformation pure and independent from external effects."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "Java sketch: for (;;) { Snapshot old=ref.get(); Snapshot updated=merge(old,rule); if(ref.compareAndSet(old,updated)) return; }. Kotlin/JVM same typed AtomicReference and while(true). Expected is exact old reference (not a value-equal copy). If B's CAS fails after A succeeds, B must merge on A's snapshot, not retry the original candidate against a new expected value. Reader captures a single get result, immutable across use."
+    },
+    {
+      "id": "I02",
+      "criterion": "updateAndGet with the pure merge may retry the function; neither CAS nor immutable reference guarantees exactly-once remote messaging. External work needs a reliable/idempotent boundary; snapshot allocation and contention may justify a lock."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "Could you publish an external notification from inside an updateAndGet lambda? How would you separate effects?",
+      "indicator_ids": [
+        "I02"
+      ]
+    }
+  ],
+  "red_flags": [
+    "Compare by equals instead of identity.",
+    "Use stale computed snapshot after re-reading expected.",
+    "Mutate old published data or shallow-copy mutable aliases.",
+    "Assume retry lambda runs once or remote effects are atomic."
+  ],
+  "competency_dimensions": [
+    "implement"
+  ],
+  "leadership_competencies": [],
+  "references": [
+    {
+      "title": "AtomicReference API",
+      "locator": "get, compareAndSet, updateAndGet",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicReference.html"
+    },
+    {
+      "title": "AtomicReference API",
+      "locator": "get, compareAndSet, updateAndGet",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicReference.html"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "locator": "Java API interoperability",
+      "version": "Kotlin/JVM",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/docs/java-interop.html"
+    }
+  ],
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "verification": "Propose a controlled first attempt from the same snapshot, then verify both rules after conflict retries and immutable consistency under concurrent readers. Source-based draft; no runtime execution claimed for this card.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.02-012",
+      "objective_revision": 1,
+      "dimensions": [
+        "implement"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ]
+}

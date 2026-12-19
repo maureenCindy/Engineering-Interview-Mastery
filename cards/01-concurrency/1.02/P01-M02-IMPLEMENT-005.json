@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M02-IMPLEMENT-005",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "objective_ids": [
+    "LO-1.02-010"
+  ],
+  "type": "IMPLEMENT",
+  "target_levels": [
+    "Senior"
+  ],
+  "level_expectations": {
+    "Senior": "Demonstrate the mapped technical criteria accurately and justify the verification boundary."
+  },
+  "evidence_mode": "hypothetical",
+  "prompt": "A local inventory simulator uses AtomicInteger remaining, initialized to a nonnegative value. reserve(n) accepts only if n > 0 and remaining >= n at the decision point, then subtracts exactly n once. The existing code tests remaining.get() >= n and calls addAndGet(-n). Repair it with a conditional atomic update, including the rejected cases and Java/Kotlin-JVM API equivalence.",
+  "recall_answer": "Reject nonpositive n; loop reading r, reject if r < n, otherwise CAS(r,r-n); return accepted only on success, and reread after failure.",
+  "answer_framework": [
+    "Specify remaining >= 0 and one decrement per accepted operation.",
+    "Keep validation and update coherent using a CAS loop.",
+    "Handle boundary, competing changes and release-policy limits."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "Correct pseudocode: if n<=0 reject; while true { r=remaining.get(); if r<n reject; if remaining.compareAndSet(r,r-n) accept; }. Java int and Kotlin/JVM Int values with the same AtomicInteger methods; subtraction stays in range because 0<n<=r. No successful update is performed on rejection. A failed CAS requires a fresh bound check."
+    },
+    {
+      "id": "I02",
+      "criterion": "If two callers reserve 2 from 3, one CAS gives 1; second fails or reads 1 and rejects. If a future release increases remaining with a maximum-capacity invariant, it needs its own coherent overflow/ownership-aware transition; the sketch assumes only reservations."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "Trace two reserve(2) calls from remaining=3, and state the extra requirement if permits can be returned.",
+      "indicator_ids": [
+        "I02"
+      ]
+    }
+  ],
+  "red_flags": [
+    "Separate atomic check and decrement.",
+    "Negate arbitrary invalid n or allow negative result.",
+    "Return success after failed CAS.",
+    "Treat the process-local reserve as durable capacity."
+  ],
+  "competency_dimensions": [
+    "implement"
+  ],
+  "leadership_competencies": [],
+  "references": [
+    {
+      "title": "AtomicInteger API",
+      "locator": "get, compareAndSet, incrementAndGet",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html"
+    },
+    {
+      "title": "AtomicInteger API",
+      "locator": "get, compareAndSet, incrementAndGet",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "locator": "Java API interoperability",
+      "version": "Kotlin/JVM",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/docs/java-interop.html"
+    }
+  ],
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "verification": "Propose range tests n<=0, n==remaining, n>remaining, and a forced competitor; verify final remaining plus accepted amounts equals initial value (no releases). Source-based draft; no runtime execution claimed for this card.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.02-010",
+      "objective_revision": 1,
+      "dimensions": [
+        "implement"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ]
+}

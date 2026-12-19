@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M02-IMPLEMENT-006",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "objective_ids": [
+    "LO-1.02-011"
+  ],
+  "type": "IMPLEMENT",
+  "target_levels": [
+    "Senior"
+  ],
+  "level_expectations": {
+    "Senior": "Demonstrate the mapped technical criteria accurately and justify the verification boundary."
+  },
+  "evidence_mode": "hypothetical",
+  "prompt": "A local batch worker issues increasing nonnegative sequence numbers from an AtomicLong lastIssued initially 0. Numbers must be unique within the same initialized process with no reset, and exhaustion must reject rather than wrap. Repair nextNumber(), which currently calls incrementAndGet() unconditionally. Show the atomic update in Java or Kotlin/JVM and identify exactly what number the successful caller returns.",
+  "recall_answer": "Read current, reject Long.MAX_VALUE, CAS(current,current+1); retry on failure and return the value actually committed. No restart or distributed uniqueness guarantee.",
+  "answer_framework": [
+    "Identify allowed range and explicitly handle exhaustion before addition.",
+    "Use one conditional update and return its result without a second read.",
+    "State assumptions about identity, lifetime and reset."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "Loop: s=lastIssued.get(); if s==Long.MAX_VALUE reject; candidate=s+1; if lastIssued.compareAndSet(s,candidate) return candidate; otherwise retry with a fresh s. Java long/Long.MAX_VALUE or Kotlin Long/Long.MAX_VALUE with the Java AtomicLong API (no narrowing). Under initial nonnegative invariant and no reset, overflow is prevented and distinct successful CAS transitions yield distinct returned numbers. A later get must not stand in for the caller's committed result."
+    },
+    {
+      "id": "I02",
+      "criterion": "Wider range does not prevent wrap of an unconditional increment. At MAX_VALUE-1 with two contenders, only one can return MAX_VALUE, other retries and rejects. Multiple JVMs, restarts, reset or ranges allocated elsewhere require a different identifier/consistency design."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "At MAX_VALUE-1 two threads request the next number. Which outcomes are legal, and is this a global ID service?",
+      "indicator_ids": [
+        "I02"
+      ]
+    }
+  ],
+  "red_flags": [
+    "Check overflow outside a coherent retry then increment.",
+    "Use unconditional increment near exhaustion.",
+    "Return a separate get after successful update.",
+    "Use AtomicLong as proof of global/durable uniqueness."
+  ],
+  "competency_dimensions": [
+    "implement"
+  ],
+  "leadership_competencies": [],
+  "references": [
+    {
+      "title": "AtomicLong API",
+      "locator": "get, compareAndSet, incrementAndGet",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicLong.html"
+    },
+    {
+      "title": "AtomicLong API",
+      "locator": "get, compareAndSet, incrementAndGet",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicLong.html"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "locator": "Java API interoperability",
+      "version": "Kotlin/JVM",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/docs/java-interop.html"
+    }
+  ],
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "verification": "Propose test starting near MAX_VALUE; concurrent contenders, no negative results and rejection without update at exhaustion. Source-based draft; no runtime execution claimed for this card.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.02-011",
+      "objective_revision": 1,
+      "dimensions": [
+        "implement"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ]
+}
