@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | MVP direction accepted by owner; D01 detailed modelling in progress — no build approval |
+| Status | MVP direction accepted; consolidated D01 build specification prepared for review — no build approval |
 | Revision | 0.3 |
 | Date | 2026-12-19 |
 | Owner | Zaratech |
@@ -10,9 +10,11 @@
 | Governing requirements | [PRODUCT-SPEC-001 v1.3](../PRODUCT-SPEC-001.md), [M05](../../planning/milestones/M05-interactive-learning-platform.md), [PLATFORM-DIRECTION-001](../../planning/PLATFORM-DIRECTION-001.md) |
 | Entry decision | [Conditional M01 development acceptance](../../planning/milestones/M01-validated-content-pilot.md#conditional-development-acceptance--2026-12-19) |
 
+**Next review:** [PLAT-BUILD-2026-001](PLAT-BUILD-2026-001.md) consolidates the build decisions and tasks after the platform-first checkpoint (including confirmed South African merchant direction and Paystack sandbox recommendation). It is proposed for explicit non-commercial development go/no-go. The prior sections below document the definition history; the build package refines their implementation choices on approval.
+
 ## 1. Product slice and scope
 
-Deliver a responsive, human-focused interview preparation portal that helps experienced backend engineers study, practise and prepare for Senior, Staff or Principal interviews with a paid subscription. Initially release only the complete reviewed Pillar 1 learning pack (Java/Kotlin/JVM concurrency). No live payment or public paid release before M05-EA. Module 1.01 independent calibration/current-revision approvals remain outstanding; do not assume results. Use synthetic fixtures for early development; actual releases must be eligible approved content.
+Deliver a responsive, human-focused interview preparation portal that helps experienced backend engineers study, practise and prepare for Senior, Staff or Principal interviews with a paid subscription. Initially release only the complete reviewed Pillar 1 learning pack (Java/Kotlin/JVM concurrency). No live payment or public paid release before M05-EA. Module 1.01 independent calibration/current-revision approvals remain outstanding; do not assume results. Use synthetic accounts and the exact isolated development fixture authorized by the [platform-first checkpoint](../../planning/decisions/DEC-2026-12-19-platform-first.md); actual releases must be eligible approved content.
 
 **MVP objective:** a paying learner can discover the offer, create an account, choose a target and a study module, read contextual learning notes, start related practice, consult a note and return to the active question, attempt questions before revealing answers, schedule reviews, work through private authentic STAR/practical and guided mock preparation, see progress/gaps, and manage their subscription. An authorized operator can publish an approved canonical content release and roll it back. The experience must scale to later pillars without redesigning the content model.
 

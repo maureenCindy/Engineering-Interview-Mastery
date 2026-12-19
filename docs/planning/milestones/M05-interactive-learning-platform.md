@@ -4,7 +4,7 @@
 |---|---|
 | Milestone | M05 |
 | Specification revision | 1.3 |
-| Status | Current priority — M05-D01 in progress; separate build and early-access go/no-go decisions pending |
+| Status | Current priority — M05-D01 build package ready for owner review; separate build and early-access go/no-go decisions pending |
 | Dependencies | Conditional M01 development acceptance for D01; D01 approved for build; full M01 + M02 + M05 MVP accepted and commercial/production go/no-go for paid early access (M05-EA) |
 | Owner | Zaratech product owner |
 | Target date | Not committed |
@@ -19,6 +19,8 @@ Provide the browser-based, subscription-capable learning portal for Senior, Staf
 The approved milestone is a product target, not authorization to implement. The product owner approved the [platform technology direction](../PLATFORM-DIRECTION-001.md) on 2026-12-19 (Kotlin/Spring Boot modular monolith, React/TypeScript/MUI and PostgreSQL; human audience only). Detailed compatibility, architecture, providers, authentication/data model and deployment decisions remain subject to D01 and explicit build approval. First use existing M01 evidence (calibration still pending) and prospective learner evidence for demand, delivery preferences, build-versus-buy, cost, privacy/security and support. Incorporate M02 feedback as it arrives; revisit the business case if evidence changes.
 
 [Platform implementation specification v0.3](../../specifications/platform/PLAT-IMPL-SPEC-2026-001.md) records owner acceptance of the MVP direction; [logical domain/data model v0.2](../../specifications/platform/PLAT-DATA-MODEL-2026-001.md) is ready for review. Product-level scope and the approved technology direction govern the draft; domain modelling, integration decisions, build authorization and providers remain open.
+
+**D01 review package:** [PLAT-BUILD-2026-001](../../specifications/platform/PLAT-BUILD-2026-001.md) and [ADR-001](../../adr/ADR-001-mvp-platform-architecture.md) consolidate proposed UX, API/data, content import, identity/billing, scheduler, security/operations and acceptance tasks. South Africa and Paystack sandbox direction confirmed by owner; actual provider account/sandbox and selected toolchain build remain untested. Request limited non-commercial build authorization; P01.1 verifies real build tooling before claiming it works. D01 acceptance, M05 acceptance and EA activation are separate gates.
 
 ## 2. Candidate MVP capabilities
 

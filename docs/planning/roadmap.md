@@ -72,6 +72,7 @@
 - [x] M05-D01: prepare [draft MVP platform implementation specification](../specifications/platform/PLAT-IMPL-SPEC-2026-001.md) (definition kickoff; not a build approval).
 - [x] Owner approved MVP planning direction; prepared [draft domain and logical data model](../specifications/platform/PLAT-DATA-MODEL-2026-001.md) for review.
 - [x] Include notes reader/search, contextual note/practice navigation, release-pinned teaching links and assisted-study semantics in MVP design.
+- [x] M05-D01: prepared [consolidated build specification](../specifications/platform/PLAT-BUILD-2026-001.md) and [ADR-001](../adr/ADR-001-mvp-platform-architecture.md); owner confirmed South Africa merchant jurisdiction and Paystack test-mode direction. Actual stack build/toolchain, provider sandbox account and content release remain unverified.
 - [ ] Under conditional M01 development acceptance, M05-D01: review and approve platform definition, UX, investment/build go/no-go, implementation/architecture, identity/billing/entitlement, privacy/security, accessibility and operations specifications.
 - [ ] Build and validate canonical content publishing/ingestion and candidate learning journeys, private data safeguards and MVP operational checks.
 - [ ] M05-D07: accounts, subscription checkout/lifecycle, entitlement enforcement and billing/self-service/security checks in sandbox.

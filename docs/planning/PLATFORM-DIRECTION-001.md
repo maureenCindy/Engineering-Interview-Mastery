@@ -17,6 +17,8 @@ Favor technologies familiar to the product owner, a small deployable system and 
 
 ## 2. Preferred technology stack
 
+**2026-12-19 sandbox direction:** The owner confirmed South Africa as the future merchant entity country and agreed to Paystack as the proposed test-mode recurring billing integration. See the [consolidated build spec](../specifications/platform/PLAT-BUILD-2026-001.md) and [ADR-001](../adr/ADR-001-mvp-platform-architecture.md). No merchant account activation, payment credentials, pricing, production integration or live approval is implied.
+
 | Area | Preferred direction |
 |---|---|
 | Candidate web application | React, TypeScript, Vite, Material UI (MUI); responsive browser experience |
@@ -25,7 +27,7 @@ Favor technologies familiar to the product owner, a small deployable system and 
 | API contract | REST and OpenAPI |
 | Relational storage | PostgreSQL, Spring Data JPA/Hibernate, Flyway migrations |
 | Authentication and authorization | OpenID Connect identity provider and Spring Security; provider not selected; server-side ownership/entitlement enforcement |
-| Billing | Approved external subscription payment provider using hosted checkout; provider and commercial policy not selected |
+| Billing | Paystack test-mode hosted checkout and subscription adapter accepted as sandbox direction; production provider/commercial policy not selected |
 | Packaging and delivery | Docker; GitHub Actions CI/CD |
 | Testing | JUnit, Testcontainers, Vitest, Playwright |
 | Observability | Spring Boot Actuator and OpenTelemetry |

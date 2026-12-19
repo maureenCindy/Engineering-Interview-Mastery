@@ -9,6 +9,8 @@
 | Milestone | M05-D01; supports M05-D02–D07 |
 | Governing contracts | [PRODUCT-SPEC-001 v1.3](../PRODUCT-SPEC-001.md), [COMPETENCY-001](../../framework/COMPETENCY-001.md), [COVERAGE-001](../../planning/COVERAGE-001.md) |
 
+See the [consolidated build specification](PLAT-BUILD-2026-001.md) for proposed exact session/item state, ownership, payment facts and scheduler/ingestion refinements. Approve both together; the logical model remains under review, no migrations approved.
+
 ## 1. Design decisions proposed for review
 
 Build a modular monolith with one PostgreSQL database and explicit domain ownership. Start with individual accounts and one subscription offer granting access to currently eligible published premium content; recurring price/currency/terms and provider remain open. Do not introduce organization/tenant hierarchies, per-pillar paid tiers, role-based commercial plans, policy engines, AI-agent accounts, event streaming or separate databases in the MVP. Enforce entitlement and ownership on the server; private data must not enter public Git. Keep boundaries explicit so different subscription scopes, content tracks or learning modes can evolve later without migrating identity and learner evidence together.
