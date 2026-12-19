@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "baseline": "SYLLABUS-001 v1.0",
+  "id": "P01-M02-NOTE-003",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "title": "Condition: waiting for a predicate, not a notification",
+  "reading_minutes": 4,
+  "relevance": {
+    "understand": "Explain release, waiting and reacquisition.",
+    "apply": "Prefer bounded queues or implement a correct predicate protocol."
+  },
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "sections": {
+    "backend_relevance": "A producer can outrun a consumer; a request worker may need to wait until capacity is available. A condition variable supports waiting without monopolizing the lock needed by the other worker.",
+    "where_encountered": "Java Condition comes from a Lock via newCondition; Java and Kotlin/JVM use it through the same lock. BlockingQueue often handles the protocol for you. You generally need custom conditions only when the shared predicate is more complex than an existing queue abstraction.",
+    "concept_and_motivation": "For ReentrantLock, await releases its associated lock while waiting and reacquires before normal return or InterruptedException. Signaling makes a waiter eligible to resume, not the owner immediately. Waiters can wake spuriously, compete with others, or see a predicate become false again. The protected predicate, state transition and signal must share the lock; use a while loop, not an if. Distinct conditions can represent notEmpty and notFull.",
+    "decision_guidance": "Prefer ArrayBlockingQueue or another suitable bounded abstraction for common producer/consumer needs. Use custom Condition only when multiple explicit guarded predicates or composite state require it. Choose signal for an eligible homogeneous waiter when the protocol justifies it; signalAll may be safer for heterogeneous predicates or lifecycle changes, but can create extra wake-ups. Set interruption and close policies and never wait for application callbacks while holding the lock.",
+    "backend_scenario": "Illustrative worker pool with a small bounded queue: a producer waits for size < capacity while full; a consumer waits for size > 0 while empty. An if-based wait mistakenly removes from an empty queue after another consumer wins the lock.",
+    "example_and_verification": "Worked pseudocode: acquire guard; try { while (queue empty AND not closed) notEmpty.await(); if (queue empty AND closed) return END; item=remove; notFull.signal(); return item; } finally { unlock; }. Producer mirrors the predicate full AND not closed, rejects on close and signals notEmpty after append. Close changes state under guard and signals all waiters on both conditions. Apply the same sequence of Java calls from Kotlin. Test multiple consumers, concurrent producers, interrupt, close-empty, close-full and synthetic extra signals. Assert 0 <= size <= capacity and accepted work is not duplicated.",
+    "production_implications": "Look for high waiter counts, queue age and saturation rather than equate waiting with a deadlock. Avoid lost lifecycle signals, stuck shutdown, unbounded producer blocking and using signal without the corresponding protected state update. Use backpressure measured against downstream capacity.",
+    "role_consideration": "Senior: design predicate loops and cleanup. Staff: standardize bounded admission/close contracts between teams. Principal: favor common tested queue primitives and monitor overload risk across services.",
+    "key_takeaways": "Wait on state in a loop. Await gives up and reacquires the shared lock. Signal after state changes. Close and interrupt need explicit behavior."
+  },
+  "objective_links": [
+    {
+      "objective_id": "LO-1.02-005",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "example_and_verification",
+        "decision_guidance"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "references": [
+    {
+      "title": "Condition API",
+      "locator": "await, signal, signalAll and implementation considerations",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/Condition.html"
+    },
+    {
+      "title": "Condition API",
+      "locator": "await, signal, signalAll and implementation considerations",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/Condition.html"
+    },
+    {
+      "title": "ReentrantLock API",
+      "locator": "Ownership, fairness and acquisition forms",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html"
+    },
+    {
+      "title": "ReentrantLock API",
+      "locator": "Ownership, fairness and acquisition forms",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "locator": "Java API interoperability and exception handling",
+      "version": "Kotlin/JVM",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/docs/java-interop.html"
+    }
+  ],
+  "examples": [
+    {
+      "id": "EX-01",
+      "kind": "worked_reasoning",
+      "description": "Illustrative backend scenario and reasoned trace/proposed checks; not an executable program or runtime observation."
+    }
+  ]
+}

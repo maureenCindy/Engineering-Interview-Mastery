@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "baseline": "SYLLABUS-001 v1.0",
+  "id": "P01-M02-NOTE-004",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "title": "Read-write locks: concurrency for read-mostly state",
+  "reading_minutes": 4,
+  "relevance": {
+    "understand": "Explain reader/writer exclusion and transitions.",
+    "apply": "Choose a read/write lock only when the workload and invariants warrant it."
+  },
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "sections": {
+    "backend_relevance": "Read-heavy routing or reference-data services may spend CPU time serializing independent lookups. A read-write lock can permit parallel readers while preserving exclusive updates.",
+    "where_encountered": "It appears in mutable shared caches, indexes and library state. Java ReentrantReadWriteLock exposes readLock and writeLock; Kotlin/JVM uses those same locks. Most simple read-mostly configuration is better served by immutable snapshot replacement rather than fine-grained read locking.",
+    "concept_and_motivation": "Readers can hold the read lock concurrently when no conflicting writer holds it; a writer excludes other readers/writers. ReentrantReadWriteLock has optional fairness; neither a wait-time budget nor starvation freedom follows just from using two modes. A writer may acquire read while holding write, then release write to downgrade. A reader cannot safely upgrade by simply acquiring write while holding read; competing readers can block progress.",
+    "decision_guidance": "Choose a shared read/write lock when readers are genuinely parallel, hold duration is sufficient to justify overhead, updates are less frequent, and all readers/writers use the same lock. For short operations, one mutex may be simpler and faster. For immutable complete configurations prefer atomic/volatile snapshots. Do not put long I/O under read lock or allow references to mutable internal data to escape after unlock.",
+    "backend_scenario": "Illustrative local product catalogue: readers search an in-memory mutable index; a refresh updates several structures that must stay consistent. A read path wants to insert a missing entry. Calling write.lock() while holding read can block itself and other contenders.",
+    "example_and_verification": "Worked transition: capture the missing condition under read, release read, acquire write, recheck the condition because another thread may have inserted, then update if still needed. To downgrade a write after preparing state: acquire read while holding write, release write, read safely and finally release read. Use try/finally for each successful acquisition in Java or Kotlin/JVM. Test writer/read exclusion, the recheck race and exceptions; use a fixed workload to compare mutex vs read/write vs snapshots.",
+    "production_implications": "Watch writer wait distributions, throughput, read/write ratios and lock hold time. Long readers can delay owner updates; high write frequency, cache effects and lock bookkeeping may outweigh reader parallelism. Validate under realistic distribution and account for snapshot allocation cost.",
+    "role_consideration": "Senior: correctly choose modes and avoid read-to-write upgrade. Staff: design a migration with measurable read/write workloads. Principal: require performance evidence and consistency criteria before introducing shared-library locking complexity.",
+    "key_takeaways": "Read mode is not permission to write. Release/recheck/acquire for an attempted upgrade; writer-to-reader downgrade is supported. Measure instead of assuming read-heavy means faster."
+  },
+  "objective_links": [
+    {
+      "objective_id": "LO-1.02-006",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "decision_guidance",
+        "example_and_verification",
+        "production_implications"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "references": [
+    {
+      "title": "ReentrantReadWriteLock API",
+      "locator": "Reentrancy, fairness, read/write acquisition and downgrading",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.html"
+    },
+    {
+      "title": "ReentrantReadWriteLock API",
+      "locator": "Reentrancy, fairness, read/write acquisition and downgrading",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.html"
+    },
+    {
+      "title": "Lock API",
+      "locator": "Synchronization guarantees and usage",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/Lock.html"
+    },
+    {
+      "title": "Lock API",
+      "locator": "Synchronization guarantees and usage",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/Lock.html"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "locator": "Java API interoperability and exception handling",
+      "version": "Kotlin/JVM",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/docs/java-interop.html"
+    }
+  ],
+  "examples": [
+    {
+      "id": "EX-01",
+      "kind": "worked_reasoning",
+      "description": "Illustrative backend scenario and reasoned trace/proposed checks; not an executable program or runtime observation."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "baseline": "SYLLABUS-001 v1.0",
+  "id": "P01-M02-NOTE-005",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "title": "StampedLock: optimistic reads and validated snapshots",
+  "reading_minutes": 4,
+  "relevance": {
+    "understand": "Explain the optimistic mode's tentative observations.",
+    "apply": "Use or review a valid fallback read protocol."
+  },
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "sections": {
+    "backend_relevance": "A frequently queried mutable pair of values can be expensive to guard on every read. Optimistic read mode can reduce reader coordination in narrowly suitable performance-sensitive, read-mostly components.",
+    "where_encountered": "You may encounter Java StampedLock in specialized shared-state implementations. Kotlin/JVM uses the Java methods and long stamp value. Most backend data needs standard locks or immutable/atomic snapshots; don't assume the lower-level API is the default.",
+    "concept_and_motivation": "StampedLock has read, write and optimistic-read modes. A successful tryOptimisticRead returns a nonzero stamp without taking a read lock. Copy fields into local variables, then validate the stamp before using the snapshot; a failed validation means fallback is required. The tentative values may be inconsistent, so don't perform unsafe operations or side effects based on them. It is not reentrant and doesn't promise a particular fairness policy. Release actual read/write holds using the correct stamp/mode; optimistic stamps are not held locks to unlock.",
+    "decision_guidance": "Consider it only when the tentative reading is safe even if fields are temporarily inconsistent, all mutations use the same write lock, and measurement justifies the protocol. Prefer volatile immutable snapshots for copyable state; use a conventional lock for complex traversal of mutable structures or calls into code that may reenter. Never use a failed or stale stamp as a held read lock.",
+    "backend_scenario": "Illustrative in-process routing stats: a writer changes lower and upper thresholds together; reader must report one valid pair. Reader captures low, writer updates both, reader captures high. Using without validation can expose a pair that violates the invariant.",
+    "example_and_verification": "Worked Java/Kotlin-JVM algorithm: s = lock.tryOptimisticRead(); if s != 0 then copy low/high into locals and accept only if lock.validate(s); otherwise, or if validation fails, s = lock.readLock(); try { recopy both fields } finally { lock.unlockRead(s) }; return the accepted locals. Writer uses writeLock()/unlockWrite() with try/finally. Do not return values, call callbacks or traverse unstable pointers before validation; avoid unlock on optimistic stamps. Test overlapping writers and validation failures with an invariant over each returned pair; no performance result claimed.",
+    "production_implications": "High write rates can invalidate most reads; track fallback rates, latency and correctness against a simpler alternative. Non-reentrancy can deadlock a recursive code path. Treat stamps as local capability tokens, not durable versions or distributed fencing tokens.",
+    "role_consideration": "Senior: correctly validate and fall back. Staff: audit and benchmark a shared component and agree support boundaries. Principal: require specialist review and rollback criteria for rare optimized protocols rather than blanket adoption.",
+    "key_takeaways": "Copy, validate, then use. Failed optimistic read must reacquire and reread. Only release actual locks. Non-reentrancy and mutation discipline matter."
+  },
+  "objective_links": [
+    {
+      "objective_id": "LO-1.02-007",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "example_and_verification",
+        "decision_guidance",
+        "production_implications"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "references": [
+    {
+      "title": "StampedLock API",
+      "locator": "Optimistic reads, modes, validation and stamp lifecycle",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/StampedLock.html"
+    },
+    {
+      "title": "StampedLock API",
+      "locator": "Optimistic reads, modes, validation and stamp lifecycle",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/StampedLock.html"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "locator": "Java API interoperability and exception handling",
+      "version": "Kotlin/JVM",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/docs/java-interop.html"
+    }
+  ],
+  "examples": [
+    {
+      "id": "EX-01",
+      "kind": "worked_reasoning",
+      "description": "Illustrative backend scenario and reasoned trace/proposed checks; not an executable program or runtime observation."
+    }
+  ]
+}

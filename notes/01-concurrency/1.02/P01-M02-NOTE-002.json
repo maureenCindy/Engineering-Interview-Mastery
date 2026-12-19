@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "baseline": "SYLLABUS-001 v1.0",
+  "id": "P01-M02-NOTE-002",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "title": "ReentrantLock: deadlines, interruption and fairness",
+  "reading_minutes": 4,
+  "relevance": {
+    "apply": "Write exception-safe acquisition and release paths.",
+    "diagnose": "Interpret fairness and lock-wait differences."
+  },
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "sections": {
+    "backend_relevance": "Backend requests and batch workers cannot always wait indefinitely for a hot resource. Explicit JVM locks enable bounded or interruptible acquisition while retaining a shared-state guarantee.",
+    "where_encountered": "You see ReentrantLock in shared caches, admission controllers and library code. Java and Kotlin/JVM use the same object/API; Kotlin does not require a checked-exception declaration but interruption still changes control flow.",
+    "concept_and_motivation": "The owning thread may acquire repeatedly and must release each hold. lock() waits; lockInterruptibly() can abandon acquisition after interruption; tryLock() attempts immediate acquisition; timed tryLock can wait subject to budget and interruption. Release only a successfully acquired hold, generally using try/finally around the protected body. A fair ReentrantLock favors longer-waiting contenders when contended; the nonfair default can improve throughput but may postpone individuals. CPU scheduling and reentrance mean fairness is not a service-level deadline or FIFO completion guarantee. Untimed tryLock may acquire ahead of queued contenders even on a fair lock.",
+    "decision_guidance": "If simple monitor acquisition suffices, use it; if caller timeout or interruption is a contractual requirement, a shared ReentrantLock is a good fit. Consider fair mode for observed long-tail acquisition starvation and compare it against default under equal load; avoid trading throughput for unneeded ordering. Never silently convert interrupt to success or conflate timeout with business rejection.",
+    "backend_scenario": "Illustrative rate-admission service: deny BUSY after a failed 50 ms acquisition but distinguish it from NO_CAPACITY after locking and checking the ledger. Caller cancellation must not release a lock it never acquired.",
+    "example_and_verification": "Illustrative Java/Kotlin-JVM pattern (not a standalone program): if (!guard.tryLock(50, TimeUnit.MILLISECONDS)) return BUSY; try { return update(); } finally { guard.unlock(); }. The Java method declares InterruptedException or translates under a documented boundary policy; Kotlin can let it propagate too. For indefinite interruptible acquisition substitute lockInterruptibly() before try. If already reentrant, each successful additional hold still requires its own release. Test a different holder thread, timeout, interrupted waiter, update exception and a subsequent successful acquisition.",
+    "production_implications": "Measure throughput, wait-time percentiles and per-worker operations under controlled concurrency, separating acquisition time from service time. A fair lock often costs throughput; don't infer zero starvation for arbitrary scheduling or strict tail latency. Bound protected computations and avoid slow I/O within the lock.",
+    "role_consideration": "Senior: handle ownership, interrupt and timeout. Staff: standardize outcomes and measure workload fairness. Principal: agree risk-based service latency policies with measured exceptions rather than mandate fair locks everywhere.",
+    "key_takeaways": "Acquire before try/finally; only unlock after acquisition. Timeout, interruption and rejection differ. Lock fairness is a queueing policy, not a scheduling promise."
+  },
+  "objective_links": [
+    {
+      "objective_id": "LO-1.02-003",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.02-004",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "decision_guidance",
+        "production_implications",
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "references": [
+    {
+      "title": "ReentrantLock API",
+      "locator": "Ownership, fairness and acquisition forms",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html"
+    },
+    {
+      "title": "ReentrantLock API",
+      "locator": "Ownership, fairness and acquisition forms",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html"
+    },
+    {
+      "title": "Lock API",
+      "locator": "Synchronization guarantees and usage",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/Lock.html"
+    },
+    {
+      "title": "Lock API",
+      "locator": "Synchronization guarantees and usage",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/Lock.html"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "locator": "Java API interoperability and exception handling",
+      "version": "Kotlin/JVM",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/docs/java-interop.html"
+    }
+  ],
+  "examples": [
+    {
+      "id": "EX-01",
+      "kind": "worked_reasoning",
+      "description": "Illustrative backend scenario and reasoned trace/proposed checks; not an executable program or runtime observation."
+    }
+  ]
+}

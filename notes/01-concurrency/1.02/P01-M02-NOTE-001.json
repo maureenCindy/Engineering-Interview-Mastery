@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "baseline": "SYLLABUS-001 v1.0",
+  "id": "P01-M02-NOTE-001",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "title": "Intrinsic monitors: protecting a service invariant",
+  "reading_minutes": 4,
+  "relevance": {
+    "understand": "Identify monitor identity and the visibility contract.",
+    "apply": "Select the simplest lock that protects a shared invariant."
+  },
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "sections": {
+    "backend_relevance": "A singleton service may share mutable application state across requests. A monitor matters when you must make several changes appear indivisible, not merely make one read visible. You already rely indirectly on monitor/lock contracts when using synchronized library operations.",
+    "where_encountered": "In Java, instance synchronized methods use the receiver's monitor; static synchronized methods use the defining Class object's monitor. An explicit synchronized block uses the specified object's monitor. Kotlin/JVM synchronized(guard) uses the monitor of guard and can use Java locking APIs. Do not assume a framework singleton makes its fields thread-safe.",
+    "concept_and_motivation": "Only one thread at a time can own a given intrinsic monitor; the owner may enter it again (reentrancy). Exiting the block releases the matching acquisition, including exceptional exit. Unlock of the monitor happens-before a subsequent lock of that same monitor, so both exclusion and ordering depend on identical lock identity. Two unrelated monitors do not protect one invariant.",
+    "decision_guidance": "Use a private stable common monitor for brief, local shared-state transitions where unconditional acquisition is acceptable. Prefer a standard higher-level concurrent structure when its contract suffices. Choose ReentrantLock when acquisition must be timed or interruptible, or multiple conditions are needed (NOTE-002/003). Avoid unnecessary shared state, externally accessible lock objects, remote calls under lock and blocking where a nonblocking handoff is required.",
+    "backend_scenario": "Illustrative quota service: a local cache has capacity and reserved fields invariant 0 <= reserved <= capacity. Reservation and capacity changes must atomically check and update this relationship. Locking reservation on this while locking capacity changes on Config.class does not establish one shared exclusion boundary.",
+    "example_and_verification": "Worked decision: choose one private guard for both updates and snapshot reads. Java: synchronized(guard) { validate positive request; check remaining; commit reservation or reject; }. Kotlin/JVM: synchronized(guard) { the same check and transition }. These are pseudocode fragments. If a caller must abandon the attempt after a wait budget, replace both paths with the same explicit lock protocol; don't change just one. Verify competing requests, invalid size, failed validation and exceptions. The invariant must hold after every public operation; mutual exclusion alone cannot repair faulty arithmetic.",
+    "production_implications": "Slow critical sections can queue unrelated callers; profile lock wait and hold duration, not just CPU. Minimize protected work without splitting the invariant. A monitor is local to an object/process, not a transaction across replicas. A thread dump can identify involved monitors but not prove protocol correctness.",
+    "role_consideration": "Senior: find shared mutable state and precise ownership. Staff: align lock identity and access contracts across callers. Principal: favor understandable, evidence-backed synchronization defaults with exceptions for measured requirements.",
+    "key_takeaways": "One invariant, one shared protection protocol. Instance monitor and class monitor differ. Reentrancy isn't unlimited progress. Choose explicit acquisition features only when required."
+  },
+  "objective_links": [
+    {
+      "objective_id": "LO-1.02-001",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "decision_guidance",
+        "backend_scenario",
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.02-002",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "references": [
+    {
+      "title": "Java Language Specification",
+      "locator": "§17.1 and §17.4.5",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "title": "Java Language Specification",
+      "locator": "§17.1 and §17.4.5",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html"
+    },
+    {
+      "title": "Lock API",
+      "locator": "Synchronization guarantees and usage",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/Lock.html"
+    },
+    {
+      "title": "Lock API",
+      "locator": "Synchronization guarantees and usage",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/Lock.html"
+    },
+    {
+      "title": "Kotlin synchronized",
+      "locator": "JVM synchronization on the supplied lock",
+      "version": "Kotlin/JVM",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/synchronized.html"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "locator": "Java API interoperability and exception handling",
+      "version": "Kotlin/JVM",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/docs/java-interop.html"
+    }
+  ],
+  "examples": [
+    {
+      "id": "EX-01",
+      "kind": "worked_reasoning",
+      "description": "Illustrative backend scenario and reasoned trace/proposed checks; not an executable program or runtime observation."
+    }
+  ]
+}
