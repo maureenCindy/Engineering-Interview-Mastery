@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Status | Approved by product owner |
-| Version | 1.1 |
+| Version | 1.2 |
 | Approval date | 2026-12-19 (delivery direction; prior v1.0 approved 2026-12-18) |
 | Date | 2026-12-19 |
 | Owner | Zaratech |
@@ -67,7 +67,7 @@ The baseline remains the 68 modules of SYLLABUS-001 v1.0 (eight pillars). Coding
 | A — Calibrated content pilot | Module 1.01: reviewed objective denominator, assessments and reference practical; trial with representative learners or an independent reviewer | Review COVERAGE-001 and the pilot before bulk authoring. Current mappings are draft. |
 | B — Curated early-access learning packs | Deliver reviewed modules and selected supplementary practice in useful formats; gather feedback | Declare the exact released modules, objectives, roles and limitations. Not a complete curriculum. Technology/platform choices remain open. |
 | C — Complete curriculum release | All 68 module inventories and mappings pass approved coverage and practical/role/dimension gates; independently validate agreed supplemental tracks, mock loops and exports | A completeness claim must satisfy COVERAGE-001, FLASHCARD-SPEC-001 and release QA. |
-| D — Interactive candidate experience | Search, structured plans, active recall and spaced review, private STAR story practice, labs, design scenarios, mock interviews and evidence-based gap reporting | A browser-based subscription learning portal is the intended product. Plan its workstream after M01 acceptance, in parallel with Pillar 1 content. Architecture, providers, pricing, hosting and publication require separate decisions. A restricted MVP may use approved partial content; paid early access requires the entire first pillar and platform plus release/commercial readiness. |
+| D — Interactive candidate experience | Search, structured plans, active recall and spaced review, private STAR story practice, labs, design scenarios, mock interviews and evidence-based gap reporting | A browser-based subscription learning portal is the intended product. Plan its workstream after conditional M01 development acceptance, in parallel with Pillar 1 draft content; full M01 D04–D06 remain required before first-pillar acceptance. Architecture, providers, pricing, hosting and publication require separate decisions. A restricted MVP may use approved partial content; paid early access requires the entire first pillar and platform plus release/commercial readiness. |
 
 Content is maintained as versioned, portable repository records. A platform should consume the canonical content, not become an independently edited answer bank.
 
@@ -94,7 +94,7 @@ We do not promise a job offer, employer-specific interview coverage, a formally 
 - Initial target personas, JVM-first focus and content-first path approved on 2026-12-18. Validate assumptions and determine release timing through the pilot.
 - Validate learner demand and usability; prioritize delivery formats based on evidence.
 - Decide audience access, ownership, licensing, subscription terms, price, payment provider and launch go/no-go separately. Public development source is not a paywall or an exclusivity promise; paid value must be the maintained learning experience and clearly stated service features.
-- Product requirements and content strategy approved; complete the independent pilot review and acceptance before expanding.
+- Product requirements and content strategy approved; the 2026-12-19 conditional acceptance authorizes limited module-sized drafts and portal definition while completing independent pilot review; no bulk generation or release before full pilot acceptance.
 
 ## 10. Governing references
 

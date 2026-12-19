@@ -3,20 +3,20 @@
 | Field | Value |
 |---|---|
 | Milestone | M02 |
-| Specification revision | 1.1 |
-| Status | Planned — blocked by M01 |
-| Dependencies | M01 accepted |
+| Specification revision | 1.2 |
+| Status | In progress — conditional development authorized; release blocked until full M01 acceptance |
+| Dependencies | M01 conditional development acceptance for draft work; full D04–D06 acceptance before M02 acceptance/release |
 | Owner | Zaratech product owner |
 | Target date | Not committed |
 | Governing plan | MILESTONE-PLAN-001, PRODUCT-SPEC-001 stage B |
 
 ## 1. Outcome
 
-First usable, content-first release: a learner can independently prepare for concurrency and asynchronous-programming interviews through an eight-module learning pack. This is the first major content release, not the complete syllabus and not a requirement to build a web application. After M01 acceptance, M05 can proceed independently alongside M02; the approved first-pillar content release is one of two acceptance dependencies for M05-EA paid early access. Coordinate the versioned release contract with M05 without imposing platform dependencies on offline pack acceptance.
+First usable, content-first release: a learner can independently prepare for concurrency and asynchronous-programming interviews through an eight-module learning pack. This is the first major content release, not the complete syllabus and not a requirement to build a web application. After conditional M01 development acceptance, M05-D01 can proceed independently alongside M02; the approved first-pillar content release is one of two acceptance dependencies for M05-EA paid early access. Coordinate the versioned release contract with M05 without imposing platform dependencies on offline pack acceptance.
 
 ## 2. Scope
 
-Pillar 1 (modules 1.01–1.08) of frozen SYLLABUS-001 v1.0. Reuse accepted M01 assets; develop seven remaining modules one at a time. Include scoped practical exercises, role-specific authentic STAR practice, representative system design and mock interview practice. Supplementary practice has its own scope and is non-counting until supplemental/integrated mapping contracts are approved.
+Pillar 1 (modules 1.01–1.08) of frozen SYLLABUS-001 v1.0. Reuse the M01 framework as a provisional authoring template; do not treat its draft cards as approved. Develop seven remaining modules one at a time with focused review, incorporate trial findings and re-review affected work. Start 1.02 now. Include scoped practical exercises, role-specific authentic STAR practice, representative system design and mock interview practice. Supplementary practice has its own scope and is non-counting until supplemental/integrated mapping contracts are approved.
 
 ## 3. Deliverables
 
@@ -32,6 +32,8 @@ Pillar 1 (modules 1.01–1.08) of frozen SYLLABUS-001 v1.0. Reuse accepted M01 a
 
 ## 4. Delivery batches
 
+Until M01-D04–D06 are resolved, use module-sized, reviewable draft batches (not mass generation); flag source/version/evidence limits and review dependencies. Material pilot findings pause affected work and require an impact check before reusing an affected template. Draft content can be used in private development but not a release. Full first-pillar coverage and all existing release gates remain required. Avoid adding infrastructure or content outside the MVP merely to optimize for hypothetical future scale.
+
 - [ ] M02.1: Module 1.02 — review inventory, author, verify, review and approve.
 - [ ] M02.2: Module 1.03 — same gates.
 - [ ] M02.3: Module 1.04 — same gates.
@@ -44,7 +46,7 @@ Pillar 1 (modules 1.01–1.08) of frozen SYLLABUS-001 v1.0. Reuse accepted M01 a
 
 ## 5. Definition of done
 
-- [ ] M01 accepted; eight complete reviewed modules; all Pillar 1 approved atomic objectives covered under COVERAGE-001.
+- [ ] Full M01 accepted (D04–D06, not conditional development acceptance); eight complete reviewed modules; all Pillar 1 approved atomic objectives covered under COVERAGE-001.
 - [ ] Required practical and applicable competency/role evidence represented, with original references and actual review decisions.
 - [ ] Study guide, STAR practice, design case and representative mock loops are usable without a platform.
 - [ ] Manifest, selected export/learning format and packaging reproducibility validated; explicit partial-scope disclosure and no unresolved blocking technical/privacy/IP findings.

@@ -1,6 +1,6 @@
 # Pilot review pack — Module 1.01
 
-**Status:** Objective denominator approved (M01-D01 complete); M01-D02 technical findings accepted by product owner for reviewed snapshot; M01-D03 editorial findings accepted; M01-D04 open: author rehearsal and calibration kit ready; independent trial pending. D05 review preparation complete in parallel; actual approvals blocked by D04. Assessments and mappings remain draft. This is the first review-ready module, not a finished or approved syllabus release.
+**Status:** Objective denominator approved (M01-D01 complete); M01-D02 technical findings accepted by product owner for reviewed snapshot; M01-D03 editorial findings accepted; M01-D04 open: author rehearsal and calibration kit ready; independent trial pending. D05 review preparation complete in parallel; actual approvals blocked by D04. Assessments and mappings remain draft. This is the first review-ready module, not a finished or approved syllabus release. The owner granted [conditional development acceptance on 2026-12-19](milestones/M01-validated-content-pilot.md#conditional-development-acceptance--2026-12-19): M02 draft work and M05-D01 definition can proceed while D04–D06 remain open.
 
 ## Evidence
 
@@ -52,7 +52,7 @@ The strict `--require-complete` command must fail until every baseline module qu
 - [ ] D04 OPEN: conduct actual independent human trial; record consented findings, timing and scoring-anchor calibration decisions.
 - [x] D05 preparation: [current revision and mapping pre-review](reviews/M01-D05-current-revision-and-mapping-pre-review.md) of 12 assessments and 27 mappings; two draft corrections, fresh candidate pack smoke and 21 tests passed. Human technical/editorial and mapping decisions remain pending.
 - [ ] Approve current card revisions and individual mappings after findings are resolved. Denominator already approved; set card/mapping review decisions to pass only with actual evidence; no automatic approval.
-- [ ] Re-run the validator; approve this pilot before bulk authoring the remaining modules.
+- [ ] Re-run the validator; approve this pilot before M02 acceptance/release or bulk authoring; module-sized draft work is separately authorized.
 
 ## Limitations
 

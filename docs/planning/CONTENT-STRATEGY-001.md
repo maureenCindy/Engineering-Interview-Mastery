@@ -3,11 +3,11 @@
 | Field | Value |
 |---|---|
 | Status | Approved by product owner |
-| Version | 1.1 |
+| Version | 1.2 |
 | Approval date | 2026-12-19 (delivery direction; prior v1.0 approved 2026-12-18) |
 | Date | 2026-12-19 |
 | Owner | Zaratech |
-| Related | VISION-001 v1.1, PERSONAS-001 v1.0, PRODUCT-SPEC-001 v1.1, FLASHCARD-SPEC-001 v1.0, COMPETENCY-001 v1.0, COVERAGE-001 v1.0 |
+| Related | VISION-001 v1.2, PERSONAS-001 v1.0, PRODUCT-SPEC-001 v1.2, FLASHCARD-SPEC-001 v1.0, COMPETENCY-001 v1.0, COVERAGE-001 v1.0 |
 | Baseline | SYLLABUS-001 v1.0 (frozen) |
 
 ## 1. Objective
@@ -105,12 +105,12 @@ No candidate submissions, stories, credentials, confidential data or private rev
 | Wave | Deliverable | Dependencies / exit |
 |---|---|---|
 | 0 — Product alignment | Four product planning documents and repository links | Owner approved the four documents 2026-12-18; market hypotheses remain unvalidated; no feature development implied. |
-| 1 — Pilot calibration | Module 1.01 approved source/objective inventory, technical/editorial review, practical lab and role probes calibrated | Resolve pilot review findings; approve coverage rules and denominator, assessments/mappings and pilot calibration. No bulk generation prior to acceptance. |
-| 2 — Pillar 1 | Remaining seven concurrency/asynchronous modules in focused increments (1.02–1.08) | Pilot accepted; expand one module at a time, revise schema/validator only through separately reviewed changes. |
+| 1 — Pilot calibration | Module 1.01 approved source/objective inventory, technical/editorial review, practical lab and role probes calibrated | Resolve pilot review findings; approve coverage rules and denominator, assessments/mappings and pilot calibration. No bulk generation prior to full acceptance; the 2026-12-19 conditional development decision permits only sequential, reviewable draft batches. |
+| 2 — Pillar 1 | Remaining seven concurrency/asynchronous modules in focused increments (1.02–1.08) | Conditional M01 development acceptance permits one module-sized draft batch at a time; full M01 D04–D06 before M02 acceptance/release. Revisit affected work after calibration; revise schema/validator only through separately reviewed changes. |
 | 3 — Pillars 2–8 | Remaining 60 baseline modules | Per-module approved inventories, assessment plans and packages; validated pillar gate. Early access may release reviewed partial material with explicit gaps. |
 | 4 — Supplemental scope and integrated cases | Coding/LLD, leadership/STAR, architecture, AI-code review, incident and design cases, mock loops | Approve separate scope and cross-module registry/mapping contracts first; use case design and role calibration; can author drafts during baseline work but no unsupported credit. |
 | 5 — Complete content release | Coverage report, reviewed baseline bank, supplemental-track reports, practical and role gates, reproducible exports | Strict baseline gate, independent supplemental review, export QA, licensing/distribution approval and release decision. |
-| Parallel platform consumption (after M01, alongside M02+) | Subscription learning portal using canonical approved releases; private practice records outside Git | Separate product/architecture/build approval. Only approved content can be published. Paid early access requires all eight Pillar 1 modules, accepted platform MVP and scoped commercial go/no-go; no change to full content/format obligations. |
+| Parallel platform consumption (conditional M01 development acceptance, alongside M02+) | Subscription learning portal using canonical approved releases; private practice records outside Git | Separate product/architecture/build approval; define now, use synthetic/approved fixtures only for application development, publish only approved content. Paid early access requires all eight Pillar 1 modules, accepted platform MVP and scoped commercial go/no-go; no change to full content/format obligations. |
 
 The 68 baseline modules include Module 1.01, the remaining seven Pillar 1 modules and 60 modules in Pillars 2–8. Do not confuse total inventory with reviewed completion.
 
@@ -171,9 +171,9 @@ For each module or logical topic use small commits: objective inventory, assessm
 
 1. Product-owner approval of the four product documents recorded on 2026-12-18. This does not grant pilot acceptance, validate market hypotheses, approve a platform build or establish licensing.
 2. Complete independent technical/editorial review of COVERAGE-001 and Module 1.01. Inspect each clause and criterion, test applicable version-specific claims or record untested boundaries, run reference practical and calibrate with representative trial/reviewer.
-3. Resolve pilot findings in focused commits. Record actual review decisions and explicit pilot acceptance; validate the module and record remaining full-syllabus gaps.
-4. Begin Module 1.02 authoring in the approved process. Re-estimate workload after first subsequent reviewed modules.
-5. Decide early-access pack scope and license; build export tooling and supplemental contracts through explicit, tested implementation changes. In parallel after M01 acceptance, prepare the separately approved portal implementation spec and canonical release contract; coordinate ingestion with M02. The 2026-12-19 owner-agreed subscription direction changes delivery timing, not content quality, coverage or release approvals.
+3. Resolve pilot findings in focused commits. Record actual review decisions and explicit full pilot acceptance; validate the module and record remaining full-syllabus gaps. The owner granted conditional development acceptance on 2026-12-19, not D04–D06 completion.
+4. Begin Module 1.02 draft work in focused batches in parallel with D04–D06. Re-estimate workload and reconcile calibration changes after first subsequent reviewed modules. Full M01 remains required before M02 acceptance.
+5. Decide early-access pack scope and license; build export tooling and supplemental contracts through explicit, tested implementation changes. In parallel under conditional M01 development acceptance, prepare the separately approved portal implementation spec and canonical release contract; coordinate ingestion with M02. The 2026-12-19 owner-agreed subscription direction changes delivery timing, not content quality, coverage or release approvals.
 
 ## 12. References
 

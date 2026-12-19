@@ -89,3 +89,7 @@ All rows are proposed matches, not human-approved mappings. The table is a revie
 - [ ] M01-D06 acceptance report and reusable module template; explicit owner acceptance before M02.
 
 **Next action:** product owner arranges D04 independent trial; the current packet is ready for human review in parallel. D05 approval remains blocked. No approval fields were promoted.
+
+### Subsequent sequencing decision — 2026-12-19
+
+The owner granted [conditional M01 development acceptance](../milestones/M01-validated-content-pilot.md#conditional-development-acceptance--2026-12-19). Earlier sequencing restrictions on starting M02 draft work are superseded by that decision; no D04 or D05 acceptance, runtime verification, or new coverage credit is implied. D04 actual evidence precedes D05 approval; full D04–D06 remains required before M02 acceptance/release and paid early access.

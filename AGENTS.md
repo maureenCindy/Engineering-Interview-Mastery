@@ -2,7 +2,7 @@
 
 Read README.md, docs/specifications/FLASHCARD-SPEC-001.md, docs/framework/COMPETENCY-001.md and docs/planning/COVERAGE-001.md before editing the card bank.
 
-Before starting milestone work, read docs/planning/MILESTONE-PLAN-001.md and the relevant individual milestone specification; observe dependencies and approval gates. Link work to milestone/deliverable IDs, record actual acceptance evidence, and do not advance M02 until M01 is explicitly accepted.
+Before starting milestone work, read docs/planning/MILESTONE-PLAN-001.md and the relevant individual milestone specification; observe dependencies and approval gates. Link work to milestone/deliverable IDs, record actual acceptance evidence, and follow the explicit [M01 conditional development acceptance](docs/planning/milestones/M01-validated-content-pilot.md#conditional-development-acceptance--2026-12-19): M02 module-sized draft work and M05-D01 definition may begin, but D04–D06 remain required for full pilot/content release acceptance. No promotion of cards/mappings without actual governed decisions; apply feedback to dependent work. M05 build still requires its own D01 go/no-go.
 
 The syllabus PDF is a frozen source. Keep its bytes unchanged unless an explicit new baseline is approved; add a new version instead of silently replacing it. Treat prototype content and proposed specs as drafts. Make new cards original; verify technical claims and distinguish versions; never invent candidate accomplishments or confidential interview material. Mark gaps frankly and do not claim 100% coverage before objective inventory and approved mappings satisfy the coverage definition.
 

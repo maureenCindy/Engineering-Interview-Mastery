@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Revision | 1.0 |
+| Revision | 1.1 |
 | Status | Product owner approved technology direction; detailed implementation and build authorization pending M05-D01 |
 | Decision date | 2026-12-19 |
 | Owner | Zaratech |
@@ -13,7 +13,7 @@
 
 Following the discussion of the proposed portal stack, the product owner responded "Approved". Record the chosen direction for the human-focused, subscription-based interview preparation product. The earlier agent-audience discussion was explicitly dropped: no agent-customer API, skill packages, agent curriculum or agent evaluation product is included. Internal development tooling and optional future AI-assisted learning for humans are distinct from an agent audience.
 
-Favor technologies familiar to the product owner, a small deployable system and canonical content reuse. This is a planning decision, not approval of exact dependency versions, a completed architecture specification, a platform build, a paid launch or any M01 review outcome. M05-D01 begins only after M01 acceptance. Detailed requirements, compatibility and trade-offs must be reviewed then; update this direction explicitly if findings require a change.
+Favor technologies familiar to the product owner, a small deployable system and canonical content reuse. This is a planning decision, not approval of exact dependency versions, a completed architecture specification, a platform build, a paid launch or any M01 review outcome. M05-D01 definition is authorized by the owner’s conditional M01 development acceptance (2026-12-19); build still requires its own explicit D01 decision. Detailed requirements, compatibility and trade-offs must be reviewed then; update this direction explicitly if findings require a change.
 
 ## 2. Preferred technology stack
 

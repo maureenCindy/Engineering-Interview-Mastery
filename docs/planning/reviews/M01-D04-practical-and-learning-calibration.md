@@ -121,3 +121,7 @@ The product owner asked to mark the independent trial open and proceed to the ne
 ### D05 preparation update
 
 The [D05 pre-review](M01-D05-current-revision-and-mapping-pre-review.md) corrected CONCEPT-002 (now r5) and DIAGNOSE-001 (now r4). The original archive digest and author observations above refer to the earlier snapshot. A freshly generated pack verified all 12 current card hashes/revisions and starter smoke; regenerate it privately before the actual trial and record that trial’s manifest/digest. D04 remains open.
+
+### Subsequent sequencing decision — 2026-12-19
+
+The owner granted [conditional M01 development acceptance](../milestones/M01-validated-content-pilot.md#conditional-development-acceptance--2026-12-19). Earlier sequencing restrictions on starting M02 draft work are superseded by that decision; no D04 or D05 acceptance, runtime verification, or new coverage credit is implied. D04 actual evidence precedes D05 approval; full D04–D06 remains required before M02 acceptance/release and paid early access.

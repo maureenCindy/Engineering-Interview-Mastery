@@ -3,18 +3,18 @@
 | Field | Value |
 |---|---|
 | Milestone | M05 |
-| Specification revision | 1.1 |
-| Status | Planned — M01 acceptance required; separate build and early-access go/no-go decisions pending |
-| Dependencies | M01 accepted for D01; D01 approved for build; M02 + M05 MVP accepted and commercial/production go/no-go for paid early access (M05-EA) |
+| Specification revision | 1.2 |
+| Status | Definition authorized — M05-D01 in progress; separate build and early-access go/no-go decisions pending |
+| Dependencies | Conditional M01 development acceptance for D01; D01 approved for build; full M01 + M02 + M05 MVP accepted and commercial/production go/no-go for paid early access (M05-EA) |
 | Owner | Zaratech product owner |
 | Target date | Not committed |
 | Governing plan | MILESTONE-PLAN-001, PRODUCT-SPEC-001 stage D |
 
 ## 1. Outcome
 
-Provide the browser-based, subscription-capable learning portal for Senior, Staff and Principal candidates. It consumes canonical approved releases and stores private practice evidence separately. The owner agreed on 2026-12-19 to begin M05 definition after M01 acceptance, parallel to M02, with implementation subject to D01. An MVP may be demonstrated against approved partial content; a paid early-access release requires accepted M02 and M05, production readiness and a separate scoped go/no-go. Full launch still depends on the complete programme.
+Provide the browser-based, subscription-capable learning portal for Senior, Staff and Principal candidates. It consumes canonical approved releases and stores private practice evidence separately. The owner agreed on 2026-12-19 to begin M05 definition under conditional M01 development acceptance, parallel to M02, with implementation subject to D01. The goal is a usable, well-designed, flexible and scalable MVP, not perfection or premature infrastructure. An MVP may be demonstrated against approved partial content; a paid early-access release requires accepted M02 and M05, production readiness and a separate scoped go/no-go. Full launch still depends on the complete programme.
 
-The approved milestone is a product target, not authorization to implement. The product owner approved the [platform technology direction](../PLATFORM-DIRECTION-001.md) on 2026-12-19 (Kotlin/Spring Boot modular monolith, React/TypeScript/MUI and PostgreSQL; human audience only). Detailed compatibility, architecture, providers, authentication/data model and deployment decisions remain subject to D01 and explicit build approval. First use M01 and prospective learner evidence for demand, delivery preferences, build-versus-buy, cost, privacy/security and support. Incorporate M02 feedback as it arrives; revisit the business case if evidence changes.
+The approved milestone is a product target, not authorization to implement. The product owner approved the [platform technology direction](../PLATFORM-DIRECTION-001.md) on 2026-12-19 (Kotlin/Spring Boot modular monolith, React/TypeScript/MUI and PostgreSQL; human audience only). Detailed compatibility, architecture, providers, authentication/data model and deployment decisions remain subject to D01 and explicit build approval. First use existing M01 evidence (calibration still pending) and prospective learner evidence for demand, delivery preferences, build-versus-buy, cost, privacy/security and support. Incorporate M02 feedback as it arrives; revisit the business case if evidence changes.
 
 ## 2. Candidate MVP capabilities
 
@@ -35,7 +35,7 @@ The approved milestone is a product target, not authorization to implement. The 
 
 | ID | Deliverable | Acceptance evidence |
 |---|---|---|
-| M05-D01 | Platform go/no-go and implementation specification | Use M01 calibration, representative learner/demand evidence, alternatives/cost, scope/operating targets and technology choices; reassess with M02 feedback. Owner accepts business case, platform spec/UX, architecture, identity, billing/payment lifecycle and access policy, publishing contract, privacy/data handling, security, accessibility, support and deployment plans before development. Record ADRs; commercial terms and paid activation remain separately gated. |
+| M05-D01 | Platform go/no-go and implementation specification | Use available M01 evidence and clearly label outstanding calibration assumptions, representative learner/demand evidence, alternatives/cost, scope/operating targets and technology choices; reassess with actual D04/M02 feedback. Owner accepts business case, platform spec/UX, architecture, identity, billing/payment lifecycle and access policy, publishing contract, privacy/data handling, security, accessibility, support and deployment plans before development. Record ADRs; commercial terms and paid activation remain separately gated. |
 | M05-D02 | Canonical release consumption | Validated ingestion of eligible versioned releases, malformed content rejection, release scope/coverage visible, authorized publisher preview/publish/rollback with attribution and scope visibility while preserving attempt revision links; reject draft/stale/invalid releases. Implement EIM-CR-009–010; no competing editable answer bank. |
 | M05-D03 | Core interactive learning journeys | Implement and verify PRODUCT-SPEC-001 stage D (EIM-FR-013–018, EIM-CR-009–010 and applicable NFRs) plus delivered content behaviors. Representative learners complete onboarding, navigation, spaced review, a private story and practical/mock session, receive actionable evidence-linked next steps. |
 | M05-D04 | Private state and application security | Approved account/data policy, least privilege and access isolation, optional sharing only when explicitly authorized, export/delete/revocation, secure transport/storage, documented retention/backup controls. Test separate learners' isolation using synthetic data; never commit real stories or scores. |
@@ -49,7 +49,7 @@ D06 is the MVP acceptance gate and follows D07; existing deliverable IDs are pre
 
 This is a separate launch decision, not a requirement for M05 MVP acceptance or an indication that M03/M04 or M06 is complete.
 
-- [ ] M02 accepted: all eight Pillar 1 modules complete and reviewed, first-pillar manifest/release, scoped practical/STAR/design/mock exercises and learner feedback.
+- [ ] Full M01 D04–D06 accepted and M02 accepted: all eight Pillar 1 modules complete and reviewed, first-pillar manifest/release, scoped practical/STAR/design/mock exercises and learner feedback.
 - [ ] M05 MVP accepted; production deployment consumes the accepted M02 release, with end-to-end learner, publisher and subscription journey checks.
 - [ ] Publish truthful offer and scope: only Concurrency & Multithreading initially (Java/Kotlin/JVM focus, missing pillars and supplemental tracks explicit); no guaranteed job or 100% full-syllabus claim.
 - [ ] Approve plan/pricing/currency, renewal/cancellation/refund/support policy, payment provider, licensing/distribution and authority to sell; verify relevant commercial, privacy, payment, consumer and tax obligations for selected markets before activation. No specific legal or provider decision assumed.
@@ -61,7 +61,7 @@ Public source code/content is not a paywall. Existing GitHub visibility is uncha
 
 ## 4. Definition of done
 
-- [ ] M01 accepted; separate platform investment, scope, architecture, security/privacy, accessibility and operating targets approved (D01).
+- [ ] M01 conditional development acceptance recorded; separate platform investment, scope, architecture, security/privacy, accessibility and operating targets approved (D01); material calibration findings assessed and addressed in affected platform work.
 - [ ] Selected approved content release is consumable with stable IDs/revisions, tested upgrade/rollback and release scope disclosed.
 - [ ] All required candidate MVP journeys pass representative acceptance checks, with private data isolated and correct study/evidence/coverage semantics.
 - [ ] Application security/privacy, accessibility, usability and agreed operational criteria validated; no release-blocking defects.

@@ -3,12 +3,12 @@
 | Field | Value |
 |---|---|
 | Status | Approved by product owner |
-| Version | 1.1 |
+| Version | 1.2 |
 | Approval date | 2026-12-19 (delivery direction; prior v1.0 approved 2026-12-18) |
 | Date | 2026-12-19 |
 | Owner | Zaratech |
 | Product | Engineering Interview Mastery |
-| Related | VISION-001 v1.1, PERSONAS-001 v1.0, FLASHCARD-SPEC-001 v1.0, COMPETENCY-001 v1.0, COVERAGE-001 v1.0, CONTENT-STRATEGY-001 |
+| Related | VISION-001 v1.2, PERSONAS-001 v1.0, FLASHCARD-SPEC-001 v1.0, COMPETENCY-001 v1.0, COVERAGE-001 v1.0, CONTENT-STRATEGY-001 |
 
 ## 1. Purpose and outcome
 
@@ -33,11 +33,11 @@ The baseline is authoritative for content scope, the flashcard spec for content 
 
 ## 3. Delivery scope and priorities
 
-Requirements use delivery tags A (calibrate pilot), B (early-access content packs), C (complete curriculum release) and D (interactive platform). A/B/C describe content maturity; D is the parallel web-portal workstream planned after M01 acceptance, subject to the approved implementation/business case. D can be implemented while first-pillar content is developed. The product owner agreed to this revised direction on 2026-12-19; no platform work or pilot acceptance is implied. A stage tag indicates the earliest release at which the requirement must be satisfied, not an implementation order for every task. Requirements are cumulative when applicable.
+Requirements use delivery tags A (calibrate pilot), B (early-access content packs), C (complete curriculum release) and D (interactive platform). A/B/C describe content maturity; D is the parallel web-portal workstream authorized for definition after conditional M01 development acceptance, subject to separate implementation/business-case approval for build. D can be implemented while first-pillar content is developed. The product owner agreed to this revised direction on 2026-12-19; the owner subsequently granted conditional development acceptance on 2026-12-19. This authorizes M02 draft content and M05-D01, not full pilot/content approval or platform build. A stage tag indicates the earliest release at which the requirement must be satisfied, not an implementation order for every task. Requirements are cumulative when applicable.
 
 | Stage | In scope | Exit criteria |
 |---|---|---|
-| A — Pilot | Module 1.01 inventory and assessments, canonical schemas, source evidence, structural and semantic review, representative trial/calibration, gaps report | Approved coverage plan, pilot denominator/artifacts/mappings and product-owner pilot decision; findings resolved or documented. No bulk generation until accepted. |
+| A — Pilot | Module 1.01 inventory and assessments, canonical schemas, source evidence, structural and semantic review, representative trial/calibration, gaps report | Approved coverage plan, pilot denominator/artifacts/mappings and product-owner pilot decision; findings resolved or documented. Conditional development acceptance permits sequential module-sized draft work only; no bulk generation or M02 acceptance/release until full A approval (D04–D06). |
 | B — Scoped early access | Reviewed module packs, representative labs and STAR/system design practice, usable study guide and selected portable delivery format(s) | Only approved content released; exact scope, version and limitations shown. Usability feedback recorded. Licensing/distribution decision completed before distribution. |
 | C — Complete curriculum | All baseline modules, separately inventoried supplemental interview tracks, practical evidence, role-calibrated mock loops, release/export validation | Strict baseline release check passes; reviewed 100% approved objective coverage, plus independent supplemental-track gates, role/dimension and practical gates, export QA. No known blocking findings. |
 | D — Subscription web portal | Personalized learning plan, searchable content, study/review, private evidence/story workspace, exercises and mock interviews, gap reports and progress, account lifecycle, subscription/payment and governed publishing | Separate architecture, privacy/security, accessibility, operating-cost and product-readiness review; demonstrate candidate, publisher and billing journeys and controls. Paid early access requires accepted M02 + M05 MVP and an explicit scoped commercial release decision. |
@@ -157,10 +157,10 @@ The word **coverage** refers to approved source/objective traceability (see COVE
 ## 10. Release gates and outcome measurement
 
 - A: product owner reviews scope, competencies, coverage plan and pilot review pack; actual technical/editorial approval, semantic mapping review and a practical/learner calibration are recorded. Existing structural QA is necessary but not sufficient.
-- B: explicit approved scope and license/distribution decision; content/format QA, practical task verification, user-facing limitations, initial feedback and viable production process.
+- B: full M01 D04–D06 accepted; explicit approved scope and license/distribution decision; content/format QA, practical task verification, user-facing limitations, initial feedback and viable production process.
 - C: all baseline release gates plus separate supplemental-track scope and review; complete role/dimension/practical gates, mock-loop calibration, exports and release manifest. Use strict coverage validation plus human semantic approval. No unresolved release-blocking findings.
 - D: approved requirements for account, subscription/payment, content publishing, privacy, security, accessibility, support and operations; learner, billing and publisher journeys, release ingestion and rollback tested. Validate that platform does not introduce divergent content or misleading readiness claims.
-- Paid early access: M02 first-pillar content accepted and M05 MVP accepted; exact scope, licensing/distribution, pricing/terms, applicable obligations, billing controls, production/security/privacy/support readiness and product-owner go/no-go separately recorded. No real payment before that gate. Full product remains M06.
+- Paid early access: full M01 D04–D06 accepted, M02 first-pillar content accepted and M05 MVP accepted; exact scope, licensing/distribution, pricing/terms, applicable obligations, billing controls, production/security/privacy/support readiness and product-owner go/no-go separately recorded. No real payment before that gate. Full product remains M06.
 
 Measure learner task success, ability to explain reasoning on fresh variants, usefulness of gap feedback, practical completion and defect remediation. Track author/reviewer effort and turnaround for planning. For early access, establish privacy-conscious measures of activation, study engagement, voluntary feedback, conversion/renewal, cancellations, support demand and delivery cost; set targets from evidence rather than assuming willingness to pay. Establish baselines and agree numerical targets during pilot; do not report invented measurements, collapse ordinal ratings into a score, or correlate preparation with job offers without evidence.
 
@@ -178,7 +178,7 @@ Measure learner task success, ability to explain reasoning on fresh variants, us
 
 ## 12. Revision decision
 
-On 2026-12-19 the product owner agreed to keep M01 content-only and target parallel platform work after M01, including subscriptions, with paid early access conditional on the first pillar and MVP plus commercial release readiness. This revision translates that direction into testable product-level requirements; technical design, detailed commercial policies and go/no-go still need separate review. The M00 approval of v1.0 remains historical. No change to the frozen syllabus, target personas, approved content contracts or M01 gates.
+On 2026-12-19 the product owner agreed to keep M01 content-only and target parallel platform work after M01, including subscriptions, with paid early access conditional on the first pillar and MVP plus commercial release readiness. This revision translates that direction into testable product-level requirements; technical design, detailed commercial policies and go/no-go still need separate review. The M00 approval of v1.0 remains historical. No change to the frozen syllabus, target personas or approved content contracts. Revision 1.2 records the subsequent conditional development decision: keep actual M01 D04–D06 review and all content/paid-release gates; allow only small M02 draft batches and M05-D01 definition now. Keep MVP scope focused and avoid unnecessary infrastructure. No functional requirement has been silently removed.
 
 ## 13. References
 

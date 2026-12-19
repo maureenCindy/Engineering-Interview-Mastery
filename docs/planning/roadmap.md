@@ -8,7 +8,7 @@
 - [x] Record product-owner approval dated 2026-12-18; approve the milestone structure.
 - [x] 2026-12-19: owner agreed to parallel content and subscription web portal after M01; revised product requirements and milestone plan v1.1. Existing M01 gates unchanged.
 
-## M01 — Validated Content Pilot (active)
+## M01 — Validated Content Pilot (conditional development acceptance; full acceptance open)
 
 - [x] Record frozen syllabus PDF, 68-module catalogue and illustrative 20-question prototype.
 - [x] Approve FLASHCARD-SPEC-001 v1.0 and COMPETENCY-001 v1.0.
@@ -26,11 +26,13 @@
 - [ ] M01-D04 OPEN — actual independent trial and calibration decisions (consented/anonymized findings, timings, anchor decisions and runtime limitations).
 - [x] M01-D05 preparation (parallel with open D04): current-revision technical delta and all 27 semantic mapping pre-review, two draft corrections and [review packet](reviews/M01-D05-current-revision-and-mapping-pre-review.md).
 - [ ] M01-D05 approval gate: after actual D04 calibration, resolve findings, record actual current-revision approvals and validate 100% approved pilot coverage.
-- [ ] M01-D06: Complete pilot review pack; obtain explicit owner acceptance and authorize M02.
+- [x] 2026-12-19: [Conditional M01 development acceptance](milestones/M01-validated-content-pilot.md#conditional-development-acceptance--2026-12-19); M02 module-sized draft authoring and M05-D01 definition authorized, D04–D06 still open.
+- [ ] M01-D06: Complete pilot review pack and obtain explicit full owner acceptance before M02 acceptance/release.
 
-## M02 — Minimum Viable Learning Product
+## M02 — Minimum Viable Learning Product (draft development authorized)
 
-- [ ] Decompose, author, verify and approve remaining seven concurrency modules (1.02–1.08).
+- [ ] Begin 1.02 source/objective inventory; proceed one module-sized draft/review batch at a time, incorporate pilot feedback.
+- [ ] Decompose, author, verify and approve remaining seven concurrency modules (1.02–1.08); full M01 D04–D06 required before M02 acceptance.
 - [ ] Assemble all eight approved modules with practical, STAR, representative design/mock practice and role-based study guide.
 - [ ] Approve license/scope, validate selected learning format and manifest, trial with learners, resolve blocking findings and accept pack release. Re-estimate effort.
 
@@ -52,14 +54,14 @@
 - [ ] Calibrate Senior, Staff and Principal mock interview loops and evidence-linked gaps.
 - [ ] Verify independent supplemental coverage and export QA for print/PDF, Anki and interoperable JSON; accept complete content release (requires M03).
 
-## M05 — Subscription Learning Platform MVP (parallel with M02 after M01 acceptance)
+## M05 — Subscription Learning Platform MVP (definition authorized in parallel with M02)
 
 - [x] Record owner-approved [portal technology direction](PLATFORM-DIRECTION-001.md) (planning only; no D01/build acceptance).
-- [ ] M01 acceptance, then M05-D01: approve platform definition, UX, investment/build go/no-go, implementation/architecture, identity/billing/entitlement, privacy/security, accessibility and operations specifications.
+- [ ] Under conditional M01 development acceptance, M05-D01: define and approve platform definition, UX, investment/build go/no-go, implementation/architecture, identity/billing/entitlement, privacy/security, accessibility and operations specifications.
 - [ ] Build and validate canonical content publishing/ingestion and candidate learning journeys, private data safeguards and MVP operational checks.
 - [ ] M05-D07: accounts, subscription checkout/lifecycle, entitlement enforcement and billing/self-service/security checks in sandbox.
 - [ ] M05-D06: accept MVP with exact content scope and known limitations (may use approved partial content; no paid access).
-- [ ] M05-EA: M02 first pillar + M05 MVP accepted, scoped production/commercial/license/terms/payment readiness and explicit early-access go/no-go. Only then enable paid subscriptions. M03/M04 may proceed independently; no full-syllabus claim.
+- [ ] M05-EA: Full M01 D04–D06 + M02 first pillar + M05 MVP accepted, scoped production/commercial/license/terms/payment readiness and explicit early-access go/no-go. Only then enable paid subscriptions. M03/M04 may proceed independently; no full-syllabus claim.
 
 ## M06 — Production and Commercial Launch
 
