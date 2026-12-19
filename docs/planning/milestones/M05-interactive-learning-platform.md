@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Milestone | M05 |
-| Specification revision | 1.2 |
+| Specification revision | 1.3 |
 | Status | Definition authorized — M05-D01 in progress; separate build and early-access go/no-go decisions pending |
 | Dependencies | Conditional M01 development acceptance for D01; D01 approved for build; full M01 + M02 + M05 MVP accepted and commercial/production go/no-go for paid early access (M05-EA) |
 | Owner | Zaratech product owner |
@@ -16,7 +16,7 @@ Provide the browser-based, subscription-capable learning portal for Senior, Staf
 
 The approved milestone is a product target, not authorization to implement. The product owner approved the [platform technology direction](../PLATFORM-DIRECTION-001.md) on 2026-12-19 (Kotlin/Spring Boot modular monolith, React/TypeScript/MUI and PostgreSQL; human audience only). Detailed compatibility, architecture, providers, authentication/data model and deployment decisions remain subject to D01 and explicit build approval. First use existing M01 evidence (calibration still pending) and prospective learner evidence for demand, delivery preferences, build-versus-buy, cost, privacy/security and support. Incorporate M02 feedback as it arrives; revisit the business case if evidence changes.
 
-[Platform implementation specification v0.2](../../specifications/platform/PLAT-IMPL-SPEC-2026-001.md) records owner acceptance of the MVP direction; [logical domain/data model v0.1](../../specifications/platform/PLAT-DATA-MODEL-2026-001.md) is ready for review. Product-level scope and the approved technology direction govern the draft; domain modelling, integration decisions, build authorization and providers remain open.
+[Platform implementation specification v0.3](../../specifications/platform/PLAT-IMPL-SPEC-2026-001.md) records owner acceptance of the MVP direction; [logical domain/data model v0.2](../../specifications/platform/PLAT-DATA-MODEL-2026-001.md) is ready for review. Product-level scope and the approved technology direction govern the draft; domain modelling, integration decisions, build authorization and providers remain open.
 
 ## 2. Candidate MVP capabilities
 
@@ -25,6 +25,7 @@ The approved milestone is a product target, not authorization to implement. The 
 | Account, onboarding and target role | Register/sign in/recover, choose Senior/Staff/Principal, set preparation preferences, change target; do not infer level from title. |
 | Subscription offer and self-service | Understand published scope, price/terms, subscribe via the approved provider, see access state and manage renewal/cancellation/billing support; secure server-side entitlement checks. |
 | Learning plan and curriculum navigation | Find modules, objectives, prerequisites, card versions/types and relevant references. Select scope and pace. |
+| Contextual learning notes | Browse/search eligible note revisions, read concise engineering context and examples, start related practice and consult relevant notes without losing card revision, queue position or reveal state. No implicit evidence/completion. |
 | Interactive flashcards and spaced repetition | Attempt before reveal, see concise and rich answers; bookmarks, due/review schedule and revision-aware re-learning. |
 | Private STAR story workspace | Draft authentic experience with prompts and evidence/reflection; control export/deletion and any expressly approved sharing. |
 | Practical exercise guidance | Explore tasks, reference setup, oracles and limits; keep candidate attempts/evidence private and distinguish reference from user results. |
@@ -38,8 +39,8 @@ The approved milestone is a product target, not authorization to implement. The 
 | ID | Deliverable | Acceptance evidence |
 |---|---|---|
 | M05-D01 | Platform go/no-go and implementation specification | Use available M01 evidence and clearly label outstanding calibration assumptions, representative learner/demand evidence, alternatives/cost, scope/operating targets and technology choices; reassess with actual D04/M02 feedback. Owner accepts business case, platform spec/UX, architecture, identity, billing/payment lifecycle and access policy, publishing contract, privacy/data handling, security, accessibility, support and deployment plans before development. Record ADRs; commercial terms and paid activation remain separately gated. |
-| M05-D02 | Canonical release consumption | Validated ingestion of eligible versioned releases, malformed content rejection, release scope/coverage visible, authorized publisher preview/publish/rollback with attribution and scope visibility while preserving attempt revision links; reject draft/stale/invalid releases. Implement EIM-CR-009–010; no competing editable answer bank. |
-| M05-D03 | Core interactive learning journeys | Implement and verify PRODUCT-SPEC-001 stage D (EIM-FR-013–018, EIM-CR-009–010 and applicable NFRs) plus delivered content behaviors. Representative learners complete onboarding, navigation, spaced review, a private story and practical/mock session, receive actionable evidence-linked next steps. |
+| M05-D02 | Canonical release consumption | Validated ingestion of eligible versioned releases, malformed content rejection, release scope/coverage visible, authorized publisher preview/publish/rollback with attribution and scope visibility while preserving attempt revision links; reject draft/stale/invalid releases. Implement EIM-CR-009–010 and EIM-CR-012; same-release note/card teaching link graph validated; no competing editable answer bank. |
+| M05-D03 | Core interactive learning journeys | Implement and verify PRODUCT-SPEC-001 stage D (EIM-FR-013–018, EIM-FR-024, EIM-CR-009–010/012 and applicable NFRs) plus delivered content behaviors. Representative learners complete onboarding, note reading, linked practice and contextual consultation/resume, spaced review, a private story and practical/mock session, receive actionable evidence-linked next steps. |
 | M05-D04 | Private state and application security | Approved account/data policy, least privilege and access isolation, optional sharing only when explicitly authorized, export/delete/revocation, secure transport/storage, documented retention/backup controls. Test separate learners' isolation using synthetic data; never commit real stories or scores. |
 | M05-D05 | Usability, accessibility and operational MVP QA | Responsive and keyboard-usable journeys, readable statuses, assistive technology checks, tested agreed performance/service and recovery targets, deployment/monitoring/error handling and dependency/service cost review. Numerical budgets chosen in implementation spec from evidence, not invented. |
 | M05-D06 | Acceptance with disclosed content scope | D01–D05 and D07 complete, manifest/revisions, QA and trial evidence, known omitted modules/feature limits, deployment and rollback plan, product owner decision. May use approved partial content and sandbox billing; does not authorize live charges or claim M03/M04 completion. |
@@ -65,7 +66,7 @@ Public source code/content is not a paywall. Existing GitHub visibility is uncha
 
 - [ ] M01 conditional development acceptance recorded; separate platform investment, scope, architecture, security/privacy, accessibility and operating targets approved (D01); material calibration findings assessed and addressed in affected platform work.
 - [ ] Selected approved content release is consumable with stable IDs/revisions, tested upgrade/rollback and release scope disclosed.
-- [ ] All required candidate MVP journeys pass representative acceptance checks, with private data isolated and correct study/evidence/coverage semantics.
+- [ ] All required candidate MVP journeys including note lookup, contextual consultation and resume pass representative acceptance checks, with private data isolated and correct study/evidence/coverage semantics.
 - [ ] Application security/privacy, accessibility, usability and agreed operational criteria validated; no release-blocking defects.
 - [ ] D07 subscription/account/access flows pass sandbox and security acceptance; production billing disabled until M05-EA.
 - [ ] Product owner accepts platform MVP, including costs, supported formats/devices and gaps. Record decision and version.

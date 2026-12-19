@@ -19,7 +19,7 @@ Product documents and milestone structure were approved on 2026-12-18. On 2026-1
 
 - [LEARNING-NOTES-SPEC-001 — Contextual study notes](docs/specifications/LEARNING-NOTES-SPEC-001.md): owner-approved direction; draft contract teaches backend relevance, applications, trade-offs and examples before flashcards. Review schema/validation, then retrofit 1.01/1.02; no approved notes yet.
 - [M02.1 — Module 1.02 source/objective draft](docs/planning/objectives/LO-1.02.md): 31 source clauses, 34 draft objectives; first six locks/conditions cards map 7/34 provisionally; formal approvals and remaining authoring pending.
-- [M05-D01 — Draft portal implementation specification](docs/specifications/platform/PLAT-IMPL-SPEC-2026-001.md): scope, candidate/operator journeys, provisional module boundaries, delivery slices and decisions. Owner accepted MVP direction; [draft domain/data model](docs/specifications/platform/PLAT-DATA-MODEL-2026-001.md) ready for review. No build approval.
+- [M05-D01 — Draft portal implementation specification](docs/specifications/platform/PLAT-IMPL-SPEC-2026-001.md): scope, candidate/operator journeys, provisional module boundaries, delivery slices and decisions. Owner accepted MVP direction; [draft domain/data model v0.2](docs/specifications/platform/PLAT-DATA-MODEL-2026-001.md) includes contextual notes as release-pinned content, ready for review. No build approval.
 
 ## Start here
 

@@ -7,7 +7,7 @@
 | Approval date | 2026-12-19 (notes-first/contextual learning direction; existing content reviews unaffected) |
 | Date | 2026-12-19 |
 | Owner | Zaratech |
-| Related | VISION-001 v1.2, PERSONAS-001 v1.0, PRODUCT-SPEC-001 v1.2, FLASHCARD-SPEC-001 v1.0, COMPETENCY-001 v1.0, COVERAGE-001 v1.0 |
+| Related | VISION-001 v1.3, PERSONAS-001 v1.0, PRODUCT-SPEC-001 v1.3, FLASHCARD-SPEC-001 v1.0, COMPETENCY-001 v1.0, COVERAGE-001 v1.1, LEARNING-NOTES-SPEC-001 v0.1 |
 | Baseline | SYLLABUS-001 v1.0 (frozen) |
 
 ## 1. Objective
