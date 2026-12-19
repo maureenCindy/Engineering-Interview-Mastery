@@ -89,6 +89,9 @@ class CoverageTests(unittest.TestCase):
         self.assertFalse(r["release_complete"])
     def test_approved_card_unknown_module_is_reported_not_crash(self):
         self.approve()
+        # Make the missing-inventory condition explicit in the disposable test fixture.
+        # Later curriculum batches legitimately add 1.02 to the canonical bank.
+        (self.root / "coverage/inventories/1.02.json").unlink(missing_ok=True)
         self.card.update(module_id="1.02",id="P01-M02-CONCEPT-999")
         r=self.result()
         self.assertFalse(r["valid"])

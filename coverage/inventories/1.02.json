@@ -1,0 +1,820 @@
+{
+  "schema_version": "1.0",
+  "baseline": "SYLLABUS-001 v1.0",
+  "module_id": "1.02",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pdf_page": 4,
+  "catalogue_heading": "### Module 1.02 — Locks, atomic primitives and concurrent collections",
+  "source_clauses": [
+    {
+      "id": "O1",
+      "kind": "outcome",
+      "text": "Select synchronization mechanisms and demonstrate their safety and liveness properties."
+    },
+    {
+      "id": "T1.1",
+      "kind": "topic",
+      "text": "Intrinsic monitors"
+    },
+    {
+      "id": "T1.2",
+      "kind": "topic",
+      "text": "ReentrantLock"
+    },
+    {
+      "id": "T1.3",
+      "kind": "topic",
+      "text": "fair versus unfair locking"
+    },
+    {
+      "id": "T1.4",
+      "kind": "topic",
+      "text": "Condition"
+    },
+    {
+      "id": "T1.5",
+      "kind": "topic",
+      "text": "ReadWriteLock"
+    },
+    {
+      "id": "T1.6",
+      "kind": "topic",
+      "text": "and StampedLock optimistic reads."
+    },
+    {
+      "id": "T2.1",
+      "kind": "topic",
+      "text": "CAS"
+    },
+    {
+      "id": "T2.2",
+      "kind": "topic",
+      "text": "AtomicBoolean/Integer/Long/Reference"
+    },
+    {
+      "id": "T2.3",
+      "kind": "topic",
+      "text": "LongAdder trade-offs"
+    },
+    {
+      "id": "T2.4",
+      "kind": "topic",
+      "text": "atomic field updaters"
+    },
+    {
+      "id": "T2.5",
+      "kind": "topic",
+      "text": "ABA problem"
+    },
+    {
+      "id": "T2.6",
+      "kind": "topic",
+      "text": "and stamped references."
+    },
+    {
+      "id": "T3.1",
+      "kind": "topic",
+      "text": "ConcurrentHashMap atomic compound operations"
+    },
+    {
+      "id": "T3.2",
+      "kind": "topic",
+      "text": "BlockingQueue"
+    },
+    {
+      "id": "T3.3",
+      "kind": "topic",
+      "text": "CopyOnWriteArrayList"
+    },
+    {
+      "id": "T3.4",
+      "kind": "topic",
+      "text": "concurrent sets"
+    },
+    {
+      "id": "T3.5",
+      "kind": "topic",
+      "text": "and immutable snapshots."
+    },
+    {
+      "id": "T4.1",
+      "kind": "topic",
+      "text": "Deadlock"
+    },
+    {
+      "id": "T4.2",
+      "kind": "topic",
+      "text": "livelock"
+    },
+    {
+      "id": "T4.3",
+      "kind": "topic",
+      "text": "starvation"
+    },
+    {
+      "id": "T4.4",
+      "kind": "topic",
+      "text": "lock ordering"
+    },
+    {
+      "id": "T4.5",
+      "kind": "topic",
+      "text": "lock granularity"
+    },
+    {
+      "id": "T4.6",
+      "kind": "topic",
+      "text": "contention"
+    },
+    {
+      "id": "T4.7",
+      "kind": "topic",
+      "text": "lock-free/wait-free/obstruction-free progress"
+    },
+    {
+      "id": "T4.8",
+      "kind": "topic",
+      "text": "linearizability."
+    },
+    {
+      "id": "P1",
+      "kind": "practical",
+      "text": "Implement a bounded concurrent service"
+    },
+    {
+      "id": "P2",
+      "kind": "practical",
+      "text": "and provoke a deadlock"
+    },
+    {
+      "id": "P3",
+      "kind": "practical",
+      "text": "diagnose a thread dump"
+    },
+    {
+      "id": "P4",
+      "kind": "practical",
+      "text": "repair lock ordering"
+    },
+    {
+      "id": "P5",
+      "kind": "practical",
+      "text": "and compare contention with a lock-free design."
+    }
+  ],
+  "objectives": [
+    {
+      "id": "LO-1.02-001",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "O1",
+        "T1.1",
+        "T1.2"
+      ],
+      "statement": "Select and justify intrinsic monitoring or explicit locking for a supplied shared-state invariant, including exclusion, visibility, required progress and exception-safe release.",
+      "required_dimensions": [
+        "design"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-002",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T1.1"
+      ],
+      "statement": "Explain intrinsic monitor ownership, reentrancy, exclusion and ordering, distinguishing instance/class monitor identity and the corresponding Kotlin/JVM synchronized construct.",
+      "required_dimensions": [
+        "understand"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-003",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T1.2"
+      ],
+      "statement": "Implement or repair a ReentrantLock critical section, with correct lock ownership, release and explicit acquisition/timeout or interruption handling where required.",
+      "required_dimensions": [
+        "implement"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-004",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T1.3"
+      ],
+      "statement": "Compare fair and unfair locking for a supplied workload, explaining performance and starvation trade-offs and limits of any fairness guarantee.",
+      "required_dimensions": [
+        "design"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-005",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T1.4"
+      ],
+      "statement": "Implement or inspect a Condition-based producer/consumer wait protocol with the appropriate predicate, loop, signaling and lock discipline.",
+      "required_dimensions": [
+        "implement"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-006",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T1.5"
+      ],
+      "statement": "Choose and justify a ReadWriteLock for a supplied read/write workload, explaining correctness boundaries, upgrade/downgrade constraints and when it is unsuitable.",
+      "required_dimensions": [
+        "design"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-007",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T1.6"
+      ],
+      "statement": "Inspect or repair a StampedLock optimistic read that validates a snapshot and uses a safe fallback, including stamp lifecycle and restrictions.",
+      "required_dimensions": [
+        "implement"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-008",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T2.1"
+      ],
+      "statement": "Explain compare-and-set and retry/recheck behavior for a competing update, including interference and the invariant to preserve.",
+      "required_dimensions": [
+        "understand"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-009",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T2.2"
+      ],
+      "statement": "Use AtomicBoolean to implement or inspect a single atomic state transition with explicit reset/ownership assumptions.",
+      "required_dimensions": [
+        "implement"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-010",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T2.2"
+      ],
+      "statement": "Use AtomicInteger to implement a correct bounded integer update with range and multi-step invariant checks as appropriate.",
+      "required_dimensions": [
+        "implement"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-011",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T2.2"
+      ],
+      "statement": "Use AtomicLong for a supplied concurrent long-valued counter or transition, including overflow constraints and required observations.",
+      "required_dimensions": [
+        "implement"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-012",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T2.2"
+      ],
+      "statement": "Use AtomicReference to implement or repair a reference/snapshot transition and explain how failed CAS requires recomputing from current state.",
+      "required_dimensions": [
+        "implement"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-013",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T2.3"
+      ],
+      "statement": "Compare LongAdder with an atomic counter for throughput versus required observation/linearization semantics; justify a choice against a supplied counter contract.",
+      "required_dimensions": [
+        "design"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-014",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T2.4"
+      ],
+      "statement": "Inspect or implement an atomic field updater use with required field/access conditions, typed updater selection and a safe shared update protocol.",
+      "required_dimensions": [
+        "implement"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-015",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T2.5"
+      ],
+      "statement": "Identify ABA in a supplied CAS interleaving and explain the correctness consequence rather than treating reference equality as proof of unchanged history.",
+      "required_dimensions": [
+        "diagnose"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-016",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T2.6"
+      ],
+      "statement": "Sketch a stamped-reference repair for the specified ABA scenario with an atomic reference-and-stamp update and explicit stamp lifecycle/limits.",
+      "required_dimensions": [
+        "implement"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-017",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T3.1"
+      ],
+      "statement": "Repair a compound ConcurrentHashMap operation using an appropriate atomic per-key operation where its contract suffices; distinguish cross-key invariants and callback constraints.",
+      "required_dimensions": [
+        "implement"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-018",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T3.2"
+      ],
+      "statement": "Select a BlockingQueue and capacity/backpressure contract for a bounded producer-consumer scenario, including interruption and shutdown considerations.",
+      "required_dimensions": [
+        "design"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-019",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T3.3"
+      ],
+      "statement": "Evaluate CopyOnWriteArrayList for a stated update/read workload, distinguishing iteration semantics, memory cost and mutation trade-offs.",
+      "required_dimensions": [
+        "design"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-020",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T3.4"
+      ],
+      "statement": "Choose an appropriate concurrent set for stated uniqueness, ordering, update and iteration requirements; distinguish individual atomic operations from compound workflows.",
+      "required_dimensions": [
+        "design"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-021",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T3.5"
+      ],
+      "statement": "Construct and safely publish an immutable collection snapshot, distinguishing a defensive copy from a read-only view of mutable data in Java and Kotlin/JVM.",
+      "required_dimensions": [
+        "implement"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-022",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "O1",
+        "T4.1"
+      ],
+      "statement": "Identify a deadlock cycle from supplied lock ownership and wait relationships, distinguishing deadlock from slow progress or unrelated blocked threads.",
+      "required_dimensions": [
+        "diagnose"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-023",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "O1",
+        "T4.2"
+      ],
+      "statement": "Diagnose livelock from repeated interactions without useful progress and identify an applicable mitigation and observable check.",
+      "required_dimensions": [
+        "diagnose"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-024",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "O1",
+        "T4.3"
+      ],
+      "statement": "Diagnose starvation from unequal progress evidence, distinguish it from contention/deadlock and explain a mitigation with limits.",
+      "required_dimensions": [
+        "diagnose"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-025",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T4.4"
+      ],
+      "statement": "Define a consistent acquisition order across multiple locks for a given operation and justify how the ordering addresses the stated cycle risk.",
+      "required_dimensions": [
+        "design"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-026",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T4.5"
+      ],
+      "statement": "Evaluate lock granularity for a concrete shared-state service, preserving atomic invariants while trading coordination overhead against concurrency.",
+      "required_dimensions": [
+        "design"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-027",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "T4.6"
+      ],
+      "statement": "Interpret supplied lock contention evidence and distinguish it from alternative bottlenecks using controlled measurements and workload context.",
+      "required_dimensions": [
+        "diagnose"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-028",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "O1",
+        "T4.7"
+      ],
+      "statement": "Distinguish lock-free, wait-free and obstruction-free progress guarantees and classify a specified algorithm under explicit assumptions.",
+      "required_dimensions": [
+        "understand"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-029",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "O1",
+        "T4.8"
+      ],
+      "statement": "Check a supplied concurrent operation history against a sequential specification and real-time order; justify a feasible linearization or counterexample.",
+      "required_dimensions": [
+        "verify"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "practical": false
+    },
+    {
+      "id": "LO-1.02-030",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "O1",
+        "P1"
+      ],
+      "statement": "Implement a runnable bounded concurrent service, state capacity/acceptance and shared-state invariants, and supply an oracle with bounded execution.",
+      "required_dimensions": [
+        "implement"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "practical": true
+    },
+    {
+      "id": "LO-1.02-031",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "P2"
+      ],
+      "statement": "Provoke an intentional deadlock in the selected service or equivalent isolated fixture with actual observed wait/ownership evidence and safe bounded teardown.",
+      "required_dimensions": [
+        "diagnose"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "practical": true
+    },
+    {
+      "id": "LO-1.02-032",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "P3"
+      ],
+      "statement": "Capture and analyze a real thread dump of the reproduced deadlock, identifying affected threads, locks and the wait-for cycle.",
+      "required_dimensions": [
+        "diagnose"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "practical": true
+    },
+    {
+      "id": "LO-1.02-033",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "O1",
+        "P4"
+      ],
+      "statement": "Repair lock ordering on the same defect path, execute a regression and explain the safety/progress argument and residual risks.",
+      "required_dimensions": [
+        "implement"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "practical": true
+    },
+    {
+      "id": "LO-1.02-034",
+      "revision": 1,
+      "status": "draft",
+      "review": null,
+      "source_clause_ids": [
+        "O1",
+        "P5"
+      ],
+      "statement": "Run a matched contention comparison against a defensible lock-free design or equivalent lock-free shared-state component, defining comparable semantics, workload, invariants, runtime, repetitions, observed throughput/latency/progress and errors/limitations; do not assume either approach wins.",
+      "required_dimensions": [
+        "verify"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "practical": true
+    }
+  ]
+}
