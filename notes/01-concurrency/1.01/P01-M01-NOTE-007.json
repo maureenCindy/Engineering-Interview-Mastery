@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "baseline": "SYLLABUS-001 v1.0",
+  "id": "P01-M01-NOTE-007",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.01",
+  "title": "VarHandle access modes and fences",
+  "reading_minutes": 5,
+  "relevance": {
+    "understand": "Know what library memory-ordering choices mean.",
+    "apply": "Select a documented access protocol only where necessary."
+  },
+  "technology_scope": [
+    "Java-21",
+    "Java-25"
+  ],
+  "sections": {
+    "backend_relevance": "Most backend applications should rely on concurrent collections, locks and atomics. VarHandle matters when evaluating specialized queues, memory-sensitive data structures or JVM library internals. Understanding it helps review custom protocols without reinventing them.",
+    "where_encountered": "Java 21/25 VarHandle provides typed access to fields and other supported variables using different ordering strengths, including read/write/fetch-and-update modes where supported. Libraries may use these explicitly; the declaring field's modifier alone does not dictate a VarHandle access mode.",
+    "concept_and_motivation": "Plain access has ordinary non-volatile ordering semantics (consult access type/atomicity guarantees). Opaque access coherently orders accesses to the same location but does not establish general publication of other fields. Release writes order preceding accesses before publication; matching acquire reads that observe the release order later accesses after it. Volatile accesses provide stronger ordering, including total ordering of volatile operations. Fence APIs constrain specified categories of operations on either side; e.g. a releaseFence constrains prior loads/stores relative to later stores, acquireFence constrains prior loads relative to later loads/stores, fullFence orders loads/stores across it. Standalone fences do not make increments atomic or automatically create a correct signaling protocol.",
+    "decision_guidance": "Prefer ordinary thread confinement, standard primitives or volatile access for clarity. Use acquire/release only with an explicit protocol and proof when weaker ordering is justified; opaque may suit a deliberately weak observation of one location, not dependent payload publication. Plain access is not safe for arbitrary concurrent mutable state. Use exact access-mode documentation and supported operations for the handle type.",
+    "backend_scenario": "Illustrative single-producer/single-consumer in-memory slot: writer fills a plain payload and signals ready; consumer must not use payload until it observes ready. If a team chooses an opaque ready flag, the needed ordering for other data is not established.",
+    "example_and_verification": "Worked decision: writer writes payload then sets ready with setRelease; reader uses getAcquire on the same handle and consumes only after it observes that release value. With a one-shot flag and correctly managed ownership, this can order payload visibility. A volatile flag or a standard queue is usually easier. Reusing the slot requires an additional acknowledgment/ownership protocol; add neither arbitrary fences nor optimistic read of payload before acquiring. Verify with a formal edge argument and a targeted litmus test on claimed supported runtimes; no performance or runtime result claimed here.",
+    "production_implications": "A protocol can pass stress testing yet have a weak-memory bug. Check exact modes, coordinates, mixed-mode access and release/acquire match; changing to fullFence everywhere isn't a substitute for a correct algorithm. Compare performance only after independently establishing correctness and testing target hardware/JDKs.",
+    "role_consideration": "Senior: recognize access-mode boundaries and choose standard primitives. Staff: review an explicit protocol, tests and compatibility for shared primitives. Principal: require specialist review for rare high-risk low-level code; select library and support policy based on measured need.",
+    "key_takeaways": "Opaque is not general safe publication. Release/acquire requires a correct communicated state. Fences order actions; they do not alone provide mutual exclusion, atomic composition or a complete protocol."
+  },
+  "objective_links": [
+    {
+      "objective_id": "LO-1.01-017",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "decision_guidance",
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-018",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "example_and_verification",
+        "production_implications"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "references": [
+    {
+      "title": "Java Language Specification",
+      "locator": "§17.4.4–17.4.5",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "title": "Java Language Specification",
+      "locator": "§17.4.4–17.4.5",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html"
+    },
+    {
+      "title": "VarHandle",
+      "locator": "Access mode ordering and fence methods",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/invoke/VarHandle.html"
+    },
+    {
+      "title": "VarHandle",
+      "locator": "Access mode ordering and fence methods",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/invoke/VarHandle.html"
+    }
+  ],
+  "examples": [
+    {
+      "id": "EX-01",
+      "kind": "worked_reasoning",
+      "description": "Illustrative scenario/trace and correctness argument in example_and_verification; not a runtime observation."
+    }
+  ]
+}

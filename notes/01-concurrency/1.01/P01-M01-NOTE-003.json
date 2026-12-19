@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "baseline": "SYLLABUS-001 v1.0",
+  "id": "P01-M01-NOTE-003",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.01",
+  "title": "Safe publication, final fields and immutable snapshots",
+  "reading_minutes": 5,
+  "relevance": {
+    "understand": "Distinguish initialized state from ongoing mutation.",
+    "apply": "Publish reliable configuration and protect construction."
+  },
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "sections": {
+    "backend_relevance": "Backend services often cache routing rules, feature flags, credentials metadata or configuration. A new instance must be completely initialized before other threads use it, and readers need a consistent snapshot.",
+    "where_encountered": "You encounter publication in singleton construction, caches, executor handoff and dynamically reloaded configuration. Prefer a framework's documented lifecycle/handoff guarantees rather than publishing objects via an ordinary unsynchronized shared field.",
+    "concept_and_motivation": "Safe publication establishes an appropriate visibility relationship from construction to readers. Java final-field semantics give special initialization guarantees for properly constructed objects that do not escape early, including relevant construction-time state reached through a final reference; they are not a blanket guarantee for non-final fields or later mutable updates. A final reference cannot be reassigned normally but need not reference immutable data. Kotlin val is read-only through that property, not necessarily a final backing field or a deeply immutable object.",
+    "decision_guidance": "Prefer a complete immutable snapshot and a volatile/atomic reference swap, same-lock publication or class initialization for static values. Defensively copy mutable input and ensure contained elements are immutable or safely copied; read-only Kotlin collection interfaces may still alias mutable storage. If ongoing updates must preserve related values, synchronize the entire update or swap a new immutable object. Don't register callbacks, publish this or start a thread that can observe this before construction finishes.",
+    "backend_scenario": "Illustrative feature-routing service: a constructor registers itself with an asynchronous listener before its routing table is assigned. The callback can observe incomplete state. Construct the routing snapshot first, then register or publish it at a documented boundary. Use one snapshot per request to keep the route and its version together.",
+    "example_and_verification": "Worked design: create an immutable Java configuration with final fields and no mutable aliases. Once validation finishes, assign the complete object to a volatile Config reference; a reader captures that reference once and reads its immutable fields. Kotlin/JVM equivalent: a simple val-backed data holder with copied immutable contents, published via an @kotlin.concurrent.Volatile var reference (or AtomicReference). Do not assume every val compiles to a final field; inspect JVM fields when relying on that special guarantee. In either case remove early listener registration; use a factory that completes construction before registering. Audit constructor and callback paths, then check concurrent reload and read invariants. Illustrative design, no compiled example.",
+    "production_implications": "Look for partially initialized dependencies, inconsistent config versions, stale mutable aliases and retry callbacks that execute during startup. Test both old and new snapshots under refresh. A consistent local snapshot does not coordinate rollout or versions across processes.",
+    "role_consideration": "Senior: design safe local publication. Staff: define configuration lifecycle and update invariants across components. Principal: favor understandable immutable-snapshot patterns and explicit distributed rollout contracts over unreviewed low-level synchronization.",
+    "key_takeaways": "Construct before exposing. Publish through a documented safe mechanism. Final/val is not deep immutability; snapshot consistency requires controlling aliases and later writes."
+  },
+  "objective_links": [
+    {
+      "objective_id": "LO-1.01-002",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "decision_guidance",
+        "backend_scenario",
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-012",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-013",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "decision_guidance",
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-014",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "backend_scenario",
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "references": [
+    {
+      "title": "Java Language Specification",
+      "locator": "§17.4.5, §17.5–17.5.1",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "title": "Java Language Specification",
+      "locator": "§17.4.5, §17.5–17.5.1",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html"
+    },
+    {
+      "title": "Java Language Specification",
+      "locator": "§12.4.2",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html#jls-12.4.2"
+    },
+    {
+      "title": "Java Language Specification",
+      "locator": "§12.4.2",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html#jls-12.4.2"
+    },
+    {
+      "title": "Kotlin standard library Volatile",
+      "locator": "JVM backing-field semantics",
+      "version": "Kotlin standard library API (JVM)",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.concurrent/-volatile/"
+    },
+    {
+      "title": "Kotlin classes",
+      "locator": "Construction and initialization order",
+      "version": "Kotlin language guide",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/docs/classes.html"
+    },
+    {
+      "title": "Kotlin collections overview",
+      "locator": "Read-only and mutable collection interfaces",
+      "version": "Kotlin language guide",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/docs/collections-overview.html"
+    }
+  ],
+  "examples": [
+    {
+      "id": "EX-01",
+      "kind": "worked_reasoning",
+      "description": "Illustrative scenario/trace and correctness argument in example_and_verification; not a runtime observation."
+    }
+  ]
+}

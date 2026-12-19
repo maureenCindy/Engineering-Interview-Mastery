@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0",
+  "baseline": "SYLLABUS-001 v1.0",
+  "id": "P01-M01-NOTE-008",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.01",
+  "title": "CPU cache coherence, cache-line contention and false sharing",
+  "reading_minutes": 5,
+  "relevance": {
+    "understand": "Separate hardware behavior from JMM correctness.",
+    "diagnose": "Use evidence to distinguish true sharing, false sharing and other bottlenecks."
+  },
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "CPU-model-dependent"
+  ],
+  "sections": {
+    "backend_relevance": "A high-throughput Java service may retain correct results while throughput stops scaling as CPU concurrency increases. Coherence and cache-line traffic are one possible cause; they are not proof of a bug without measurements.",
+    "where_encountered": "Per-worker metrics, queue head/tail counters, partition processors and pooled shared state may interact with hardware caches. Cache line size, layout, placement, JDK optimizations and available performance counters are platform-specific. Usually use established data structures rather than manage object layout manually.",
+    "concept_and_motivation": "Coherence protocols coordinate values and ownership for cached memory locations at cache-line granularity; they do not guarantee every multivariable read sees a sequentially consistent snapshot. True sharing occurs when workers contend for the same logical value. False sharing occurs when different logical variables occupy the same cache line and at least one frequent writer causes coherence traffic that affects other cores. Hardware barriers constrain ordering of specified memory operations according to the architecture; Java synchronization contracts may compile to different instruction sequences on different CPUs.",
+    "decision_guidance": "First remove unnecessary shared updates or shard/aggregate when semantics allow. For true sharing, reducing logical contention can help; for false sharing, separating hot data placement may help but increases footprint and depends on layout. Do not assume adjacent Java fields always occupy one cache line, manually padded objects always separate lines, or x86 ordering validates a racy Java program. Use JMM rules for correctness and actual hardware evidence for performance.",
+    "backend_scenario": "Illustrative Kafka consumer-side metrics: unrelated worker counters show worsening throughput on separate cores. Candidate causes include true sharing of a central counter, false sharing of adjacent per-worker counters, lock blocking, scheduling and GC. The fact that throughput stalls at higher thread counts doesn't distinguish them.",
+    "example_and_verification": "Worked diagnostic plan: baseline a representative workload, record throughput and latency by worker count and CPU topology, inspect lock contention/GC and use cache-to-cache/coherence events if supported (e.g. perf c2c or vendor profiler on an appropriate host). Compare the same logical workload with separated per-worker state vs adjacent state, controlling scheduling, warm-up and allocation. If only separate layout reduces contested-line events and improves repeatable throughput, that supports false sharing; still verify actual layout and rule out changes to semantics or other bottlenecks. If all workers truly update one value, layout alone cannot remove its logical contention. No benchmark result claimed.",
+    "production_implications": "CPU counters are model-dependent and may require permissions; absence of a counter is not absence of an issue. Lock profiles, JFR, allocation/GC and workload data complement hardware evidence. A faster benchmark does not prove JMM correctness. Neither hardware cache coherence nor a presumed barrier instruction is an alternative to documented Java happens-before rules.",
+    "role_consideration": "Senior: build a controlled comparison and defend the hypothesis. Staff: locate cross-component traffic and support a reusable measurement procedure. Principal: justify architecture-specific tuning costs, portability and regression guards across the fleet.",
+    "key_takeaways": "True sharing is about a shared variable; false sharing about a shared line. Coherence is not a complete memory model. Profile, isolate and retest before modifying layout."
+  },
+  "objective_links": [
+    {
+      "objective_id": "LO-1.01-004",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "CPU-model-dependent"
+      ],
+      "section_keys": [
+        "backend_scenario",
+        "example_and_verification",
+        "production_implications"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-019",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "CPU-model-dependent"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "production_implications"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-020",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "CPU-model-dependent"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-021",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "CPU-model-dependent"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "decision_guidance"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-022",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "CPU-model-dependent"
+      ],
+      "section_keys": [
+        "decision_guidance",
+        "example_and_verification",
+        "production_implications"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "references": [
+    {
+      "title": "Java Language Specification",
+      "locator": "§17.4–17.5",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "title": "Java Language Specification",
+      "locator": "§17.4–17.5",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html"
+    },
+    {
+      "title": "VarHandle",
+      "locator": "Access mode ordering and fence methods",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/invoke/VarHandle.html"
+    },
+    {
+      "title": "VarHandle",
+      "locator": "Access mode ordering and fence methods",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/invoke/VarHandle.html"
+    },
+    {
+      "title": "Linux kernel documentation",
+      "locator": "False sharing; detection and mitigation",
+      "version": "Kernel documentation, architecture-dependent guidance",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.kernel.org/kernel-hacking/false-sharing.html"
+    },
+    {
+      "title": "Linux kernel memory barriers",
+      "locator": "Cache coherency and CPU memory barriers (hardware context; not Java API)",
+      "version": "Kernel documentation, architecture-dependent guidance",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.kernel.org/core-api/wrappers/memory-barriers.html"
+    },
+    {
+      "title": "Intel 64 and IA-32 Software Developer's Manual",
+      "locator": "Vol 3A, §8.2 memory ordering; read may pass earlier write to different location",
+      "version": "Order 253668 (Intel 64/IA-32)",
+      "checked_date": "2026-12-19",
+      "url": "https://cdrdv2-public.intel.com/835754/253668-sdm-vol-3a.pdf#page=295"
+    },
+    {
+      "title": "OpenJDK JMH samples",
+      "locator": "JMHSample_22_FalseSharing",
+      "version": "Living OpenJDK JMH sample, checked date recorded",
+      "checked_date": "2026-12-19",
+      "url": "https://github.com/openjdk/jmh/blob/master/jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_22_FalseSharing.java"
+    }
+  ],
+  "examples": [
+    {
+      "id": "EX-01",
+      "kind": "worked_reasoning",
+      "description": "Illustrative scenario/trace and correctness argument in example_and_verification; not a runtime observation."
+    }
+  ]
+}

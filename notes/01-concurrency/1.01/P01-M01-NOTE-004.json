@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "baseline": "SYLLABUS-001 v1.0",
+  "id": "P01-M01-NOTE-004",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.01",
+  "title": "Atomic read-modify-write and compound invariants",
+  "reading_minutes": 4,
+  "relevance": {
+    "apply": "Choose an atomic update or a coherent synchronization boundary.",
+    "diagnose": "Spot check-then-act races even in atomic APIs."
+  },
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "sections": {
+    "backend_relevance": "An in-process concurrency gate, counter or state machine often must update a value only if a condition is true. Even individually safe reads and writes can break a business invariant.",
+    "where_encountered": "AtomicInteger, AtomicReference, concurrent collections and lock-based APIs can implement shared-state transitions. Many frameworks already coordinate ownership; inspect the API contract before introducing custom synchronization. Kotlin/JVM can directly use Java atomic types.",
+    "concept_and_motivation": "An atomic read-modify-write combines the read and update into a single operation with defined atomic semantics. Compare-and-set succeeds only when the expected value still matches. A check followed by a separate atomic update has an interleaving window. A CAS retry may recompute state repeatedly; user callbacks must not perform repeated external effects.",
+    "decision_guidance": "For an independent count use incrementAndGet. For a one-variable conditional transition use a documented atomic update or compare-and-set loop if a higher-level abstraction is unsuitable. For a local concurrency bound, a semaphore is typically simpler than a custom counter; for multi-variable state, consider a lock or immutable aggregate with atomic replacement. Avoid lock-free complexity without measured need and do not hold locks around remote operations.",
+    "backend_scenario": "Illustrative service guard: a maximum of 100 active tasks. At 99, two threads independently check count < 100, then call incrementAndGet. Both updates are individually atomic yet 101 tasks may be admitted. A real guard must also release permits exactly once on completion/cancellation.",
+    "example_and_verification": "Worked trace: both observe 99. A CAS(99,100) succeeds; B's CAS(99,100) fails, so it retries/rechecks and rejects at 100. A matching single-variable protocol can preserve the bound provided every path uses it. Kotlin/JVM can use the same AtomicInteger methods. A lock protecting check and increment, or an appropriate Semaphore.tryAcquire with finally release, is easier to review. Check that invalid/duplicate releases, exceptions and cancellation cannot violate the permit invariant. This is an illustrative reasoning example, not a runtime performance claim.",
+    "production_implications": "Measure rejected/admitted work, concurrency and latency under load; contention may cause retries or blocking. Use bounded admission and measure workload rather than assume CAS is faster. A process-local limit is per instance; use a distinct architecture for shared limits across services.",
+    "role_consideration": "Senior: specify a correct transition and failure cleanup. Staff: choose a reusable admission mechanism and stress under actual workload. Principal: decide where local guards suffice and where distributed quotas or durable enforcement are justified.",
+    "key_takeaways": "Atomic operations do not compose automatically. Choose a synchronization mechanism at the scope of the invariant. Keep retry logic pure and release ownership exactly once."
+  },
+  "objective_links": [
+    {
+      "objective_id": "LO-1.01-015",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "decision_guidance",
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "references": [
+    {
+      "title": "Java Language Specification",
+      "locator": "§17.1, §17.4.5",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "title": "Java Language Specification",
+      "locator": "§17.1, §17.4.5",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html"
+    },
+    {
+      "title": "AtomicInteger",
+      "locator": "get, incrementAndGet, compareAndSet",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html"
+    },
+    {
+      "title": "AtomicInteger",
+      "locator": "get, incrementAndGet, compareAndSet",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html"
+    },
+    {
+      "title": "Kotlin standard library synchronized",
+      "locator": "JVM lock parameter and block",
+      "version": "Kotlin standard library API (JVM)",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/synchronized.html"
+    }
+  ],
+  "examples": [
+    {
+      "id": "EX-01",
+      "kind": "worked_reasoning",
+      "description": "Illustrative scenario/trace and correctness argument in example_and_verification; not a runtime observation."
+    }
+  ]
+}

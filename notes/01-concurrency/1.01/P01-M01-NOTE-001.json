@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "baseline": "SYLLABUS-001 v1.0",
+  "id": "P01-M01-NOTE-001",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.01",
+  "title": "Shared state: visibility, atomicity and volatile",
+  "reading_minutes": 4,
+  "relevance": {
+    "understand": "Explain surprising results in concurrent request handlers.",
+    "apply": "Choose the appropriate primitive for a one-variable update or flag.",
+    "diagnose": "Recognize lost updates and visibility failures."
+  },
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "sections": {
+    "backend_relevance": "A singleton backend service may be called by multiple request-handling threads. Sharing an object is not a thread-safety guarantee. Learn this to tell apart outdated reads, lost updates and broken multi-field guarantees.",
+    "where_encountered": "You encounter shared state in process-local caches, configuration flags, in-memory rate limiters and framework components. Libraries may already provide safe concurrency; application-owned mutable fields still need a contract. In Kotlin/JVM, threads and Java interop obey the JVM memory model too.",
+    "concept_and_motivation": "Visibility asks which updates a reader is guaranteed to observe. Atomicity asks whether an operation is indivisible with respect to other threads. A data race arises when conflicting accesses to a variable (at least one writes) lack the required happens-before ordering. A logical race is broader: individually synchronized actions may still interleave incorrectly. An unsynchronized plain counter read/write is a data race; volatile increments can lose updates even though the individual volatile accesses have synchronization semantics.",
+    "decision_guidance": "Use a volatile flag for a simple independent state such as an advisory stop signal, with suitable cancellation/wakeup handling. A volatile write and subsequent read of that field provide ordering; volatile does not make count++ or check-then-act one atomic step. For a single counter choose AtomicInteger.incrementAndGet or an existing metrics API; for compound state use a lock or another coherent transition. Avoid custom counters for distributed limits.",
+    "backend_scenario": "Illustrative billing dashboard: two concurrent callbacks record completed events. Both read count=10 and each stores 11. The result is 11, not the required 12. Marking count volatile does not prevent the overlapping read/add/write.",
+    "example_and_verification": "Worked trace (not an executed snippet): Java volatile int count; count++ has read/add/write. Kotlin/JVM @kotlin.concurrent.Volatile var count = 0 has the same compound-operation issue with count++. A: read 10; B: read 10; A: write 11; B: write 11. A Java AtomicInteger (also usable directly in Kotlin/JVM) performs incrementAndGet as one atomic operation. After both successful increments, read 12 in the absence of other changes. Check the final count after joining workers; use the forced lost-update lab in NOTE-009 for observed evidence.",
+    "production_implications": "Unexpected counts may also reflect upstream duplicates, dropped events or aggregation; inspect actual requests and counter updates. An in-process atomic value cannot reconcile across replicas or restarts; prefer established metrics instrumentation or a durable coordinated ledger according to the requirement.",
+    "role_consideration": "Senior: identify field ownership and choose atomic/locked access. Staff: document thread-safety contracts for shared components across teams. Principal: separate metrics from durable business invariants in engineering guidance; validate before optimizing.",
+    "key_takeaways": "Visibility is not atomicity. Volatile is not a lock. Protect the complete invariant, not just the variable. Thread-safe in one JVM is not distributed consistency."
+  },
+  "objective_links": [
+    {
+      "objective_id": "LO-1.01-001",
+      "objective_revision": 2,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-006",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "backend_scenario"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-011",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "decision_guidance",
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "references": [
+    {
+      "title": "Java Language Specification",
+      "locator": "§17.4.3–17.4.5, §17.7",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "title": "Java Language Specification",
+      "locator": "§17.4.3–17.4.5, §17.7",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html"
+    },
+    {
+      "title": "AtomicInteger",
+      "locator": "get, incrementAndGet, compareAndSet",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html"
+    },
+    {
+      "title": "AtomicInteger",
+      "locator": "get, incrementAndGet, compareAndSet",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html"
+    },
+    {
+      "title": "Kotlin standard library Volatile",
+      "locator": "JVM backing-field semantics",
+      "version": "Kotlin standard library API (JVM)",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.concurrent/-volatile/"
+    }
+  ],
+  "examples": [
+    {
+      "id": "EX-01",
+      "kind": "worked_reasoning",
+      "description": "Illustrative scenario/trace and correctness argument in example_and_verification; not a runtime observation."
+    }
+  ]
+}

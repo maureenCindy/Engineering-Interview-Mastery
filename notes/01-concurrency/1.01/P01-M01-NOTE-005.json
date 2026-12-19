@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "baseline": "SYLLABUS-001 v1.0",
+  "id": "P01-M01-NOTE-005",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.01",
+  "title": "Lazy initialization and double-checked locking",
+  "reading_minutes": 3,
+  "relevance": {
+    "understand": "Recognize unsafe lazy publication.",
+    "apply": "Prefer simpler initialization patterns; review volatile DCL when unavoidable."
+  },
+  "technology_scope": [
+    "Java-21",
+    "Java-25"
+  ],
+  "sections": {
+    "backend_relevance": "Some services defer building a costly client, routing table or compiled rule set. Hand-rolled lazy initialization can create duplicate instances or publish an incompletely visible object.",
+    "where_encountered": "Dependency injection containers, singleton factories and initialization-on-demand holders often handle initialization already. Audit custom caches/factories and static lazy accessors rather than replacing documented framework mechanisms.",
+    "concept_and_motivation": "Double-checked locking (DCL) first tests the shared reference without a lock, then tests again under a shared monitor before initializing. A plain unsynchronized reference read lacks the publication edge. A Java volatile reference gives the required release/acquire-style publication; the inner lock/second check prevents two initialized instances. The constructed object must not escape early; later mutations need their own protocol.",
+    "decision_guidance": "Prefer eager construction or an initialization-on-demand holder for simple static values; evaluate a framework-managed singleton, or synchronize the whole getter if access frequency allows. Use volatile DCL only when lazy creation plus low-overhead successful reads is needed and the lifecycle is clear. Initialization failures, reset and disposal need additional design.",
+    "backend_scenario": "Illustrative service: concurrent callers lazily create an expensive serializer setup. A missing second check can create two instances; a missing volatile reference permits unsafe publication to the fast path.",
+    "example_and_verification": "Illustrative Java structure (not standalone): private volatile Client client; get(): local = client; if local is null, synchronize on a private stable lock; local = client; if local is null, local = constructFully(); client = local; return local. The volatile write publishes construction to later volatile readers of that field; monitor protects initialization. If construction throws, don't publish a partially built reference. Review each return path and test concurrent first use, failures and retries; never claim a passing test alone establishes safe publication.",
+    "production_implications": "Look for startup bursts, repeated expensive initialization, partially initialized dependencies and resources leaked by duplicate construction. Avoid blocking I/O under heavily contended locks where architecture permits; manage initialization asynchronously using a suitable documented primitive and failure policy if needed.",
+    "role_consideration": "Senior: repair DCL and justify publication. Staff: consolidate lazy-resource patterns into tested utilities. Broader Principal judgement belongs in shared lifecycle/architecture cases, not an invented claim that every lazy field requires portfolio governance.",
+    "key_takeaways": "First check: fast path. Second check: one construction. Volatile: safe visibility. Prefer simpler lifecycle mechanisms where possible."
+  },
+  "objective_links": [
+    {
+      "objective_id": "LO-1.01-016",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "decision_guidance",
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "references": [
+    {
+      "title": "Java Language Specification",
+      "locator": "§17.4–17.5",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "title": "Java Language Specification",
+      "locator": "§17.4–17.5",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html"
+    },
+    {
+      "title": "Java Language Specification",
+      "locator": "§12.4.2",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html#jls-12.4.2"
+    },
+    {
+      "title": "Java Language Specification",
+      "locator": "§12.4.2",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html#jls-12.4.2"
+    }
+  ],
+  "examples": [
+    {
+      "id": "EX-01",
+      "kind": "worked_reasoning",
+      "description": "Illustrative scenario/trace and correctness argument in example_and_verification; not a runtime observation."
+    }
+  ]
+}

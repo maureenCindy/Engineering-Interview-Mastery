@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "baseline": "SYLLABUS-001 v1.0",
+  "id": "P01-M01-NOTE-006",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.01",
+  "title": "Reordering, sequential consistency and CPU store buffering",
+  "reading_minutes": 5,
+  "relevance": {
+    "understand": "Distinguish Java-model outcomes from physical instructions.",
+    "diagnose": "Avoid drawing invalid conclusions from racy observations."
+  },
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "CPU-model-dependent"
+  ],
+  "sections": {
+    "backend_relevance": "A service can appear correct with one development workload yet fail under optimization or a different CPU. Learn the memory-model contract rather than relying on source order or familiar test results.",
+    "where_encountered": "JIT compilers optimize Java code and CPUs buffer/execute memory operations using architecture-specific rules. You usually do not implement these mechanisms; they become relevant when reviewing custom concurrent algorithms or explaining why a spin-loop or racy flag is unsafe.",
+    "concept_and_motivation": "Sequential consistency is the model of one global interleaving consistent with each thread's program order. Correctly synchronized Java programs get the corresponding guarantee (data-race freedom when considering sequentially consistent executions). In a racy execution, Java permits some observations not explainable by that simple interleaving; causality and other JMM constraints still apply. Compiler/JIT transformations must respect permitted observable behavior, but may eliminate/reuse loads or reorder independent operations. Java source order is not a record of the physical execution.",
+    "decision_guidance": "Establish synchronization through documented locks, atomics and handoffs. Don't use sleep, extra logging or processor-specific assumptions as a fix. In low-level investigations use model reasoning and correctly designed litmus tests, and inspect generated code only to understand one implementation/configuration.",
+    "backend_scenario": "Illustrative event handoff: two workers set their own ready field and immediately read the other's field. Both reads can return the initial value without proving that either worker's write was physically moved in its source sequence.",
+    "example_and_verification": "Worked store-buffering trace: initially x=y=0; A: x=1; r1=y; B: y=1; r2=x. With plain unsynchronized fields, both r1 and r2 may be zero. Under a single sequentially consistent interleaving that outcome is impossible: each read of zero must precede the other write, producing a cycle with per-thread order. On Intel 64/IA-32 normal write-back memory, stores pending in per-core buffers can help explain why a later load of a different location observes old peer state. That is a possible architectural explanation, not proof of the JIT's instructions or the actual hardware trace; other architectures have different ordering rules. Test model-permitted outcomes with dedicated litmus tooling rather than infer physical reorder from a single result.",
+    "production_implications": "A missing failure after log statements, debug runs or deployment to x86 is not evidence of correctness. Extra synchronization may perturb the result. Test supported runtimes and architectures; compare compiler or CPU diagnostics only with a stated hypothesis, and correct the language-level synchronization protocol.",
+    "role_consideration": "Senior: identify missing synchronization. Staff: distinguish JMM reasoning from environment-specific evidence when reviewing shared runtime code. Principal: require portability and reproducible concurrency verification for high-risk library choices rather than ban legitimate optimizations.",
+    "key_takeaways": "Model first, implementation second. Proper synchronization restores useful interleaving reasoning. An allowed outcome is not a measured execution trace."
+  },
+  "objective_links": [
+    {
+      "objective_id": "LO-1.01-003",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-007",
+      "objective_revision": 2,
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "production_implications"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-008",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-027",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "CPU-model-dependent"
+      ],
+      "section_keys": [
+        "example_and_verification",
+        "production_implications"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "references": [
+    {
+      "title": "Java Language Specification",
+      "locator": "§17.4, especially §17.4.3–17.4.5",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "title": "Java Language Specification",
+      "locator": "§17.4, especially §17.4.3–17.4.5",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html"
+    },
+    {
+      "title": "Intel 64 and IA-32 Software Developer's Manual",
+      "locator": "Vol 3A, §8.2 memory ordering; read may pass earlier write to different location",
+      "version": "Order 253668 (Intel 64/IA-32)",
+      "checked_date": "2026-12-19",
+      "url": "https://cdrdv2-public.intel.com/835754/253668-sdm-vol-3a.pdf#page=295"
+    },
+    {
+      "title": "Linux kernel memory barriers",
+      "locator": "Cache coherency and CPU memory barriers (hardware context; not Java API)",
+      "version": "Kernel documentation, architecture-dependent guidance",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.kernel.org/core-api/wrappers/memory-barriers.html"
+    }
+  ],
+  "examples": [
+    {
+      "id": "EX-01",
+      "kind": "worked_reasoning",
+      "description": "Illustrative scenario/trace and correctness argument in example_and_verification; not a runtime observation."
+    }
+  ]
+}

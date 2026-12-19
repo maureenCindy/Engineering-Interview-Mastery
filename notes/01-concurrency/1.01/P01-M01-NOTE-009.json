@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0",
+  "baseline": "SYLLABUS-001 v1.0",
+  "id": "P01-M01-NOTE-009",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.01",
+  "title": "Practical: prove and test a lost-update repair",
+  "reading_minutes": 5,
+  "relevance": {
+    "apply": "Build and repair a repeatable counter reproducer.",
+    "diagnose": "Force a counterexample and distinguish stress observations from proof.",
+    "understand": "Explain the ordering/invariant of the corrected implementation."
+  },
+  "technology_scope": [
+    "Java-21",
+    "Java-25"
+  ],
+  "sections": {
+    "backend_relevance": "Backend bugs caused by overlapping callback updates are often intermittent. This practical teaches independently demonstrating the defect, repairing the invariant and communicating evidence rather than reporting a passing unit test.",
+    "where_encountered": "Use this method for shared service counters and custom state transitions, not as a replacement for database concurrency controls or a real production load test. The frozen module permits a lost-update or unsafe-publication practical; this note uses lost update, retaining both conceptual topics elsewhere.",
+    "concept_and_motivation": "A reproducible counterexample disproves correctness for the stated invariant. A stress test samples schedules and may miss the defect; one passing run does not prove absence of races. Correctness requires an explicit synchronization argument as well as targeted tests, including failure handling.",
+    "decision_guidance": "Force a known failing schedule to establish the cause; repair the entire read-add-write with the same monitor or an appropriate atomic increment. Keep the forcing barrier outside the corrected critical section to avoid a barrier/lock deadlock. Then use a separate unforced concurrent stress workload; document its runtime, controls and limitations.",
+    "backend_scenario": "Illustrative event-counting backend: two successful calls from zero should result in two, but simultaneous read of zero followed by separate updates can produce one. The reference has a volatile field in both implementations to isolate the compound logical race; it is not a demo of unsafe plain-field publication or CPU reordering.",
+    "example_and_verification": "Practice first: write a harness with a barrier after each buggy read but before writes. Then inspect scenarios/practical/1.01/LostUpdate.java and its README. Commands from repo root: java scenarios/practical/1.01/LostUpdate.java 200; java scenarios/practical/1.01/LostUpdate.java stress 5. In corrected path: main initialization -> both thread starts; A acquires M -> reads 0 -> writes 1 -> releases M; release M synchronizes with B acquiring M -> reads 1 -> writes 2 -> releases M; both terminations -> successful joins -> final read 2. Reverse worker order also works. Same-monitor mutual exclusion prevents overlapping modifications. Stress matrix: 2/4/8 workers, 10,000/50,000 increments per worker, five repetitions per combination; a start barrier permits contention without forcing each overlap, order alternates and final count must equal workers × increments. Fail on worker error/timeout; report observed buggy and fixed counts. Recorded example runs: 200/200 forced buggy=1 and fixed=2; 29/30 stress buggy failures, zero fixed failures, errors or timeouts. JDK 21 only; JDK 25 execution pending.",
+    "production_implications": "Do not claim the stress run establishes liveness, all schedules, memory-model correctness by itself or production performance. One buggy stress round in this run matched the expected count. Repeat and pair with the HB/invariant argument, target-runtime checks, adverse schedule tests and meaningful independent review; logs or extra synchronization can mask behavior. Candidate must create/execute their own evidence, not recite author results.",
+    "role_consideration": "Senior: provide a bounded reproducer, repair and proof. Staff: help teams adopt reproducible concurrency regression tests. Principal: decide appropriate verification rigor for shared infrastructure and acknowledge residual risks; do not equate a green CI run with proof.",
+    "key_takeaways": "Controlled reproduction and unforced stress serve different purposes. Fix the invariant, diagram HB, check worker failures and report runtime/workload/repetitions. A passing trial is not exhaustive evidence."
+  },
+  "objective_links": [
+    {
+      "objective_id": "LO-1.01-005",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "section_keys": [
+        "backend_scenario",
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-023",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "section_keys": [
+        "decision_guidance",
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-024",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "section_keys": [
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-025",
+      "objective_revision": 2,
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "section_keys": [
+        "example_and_verification",
+        "production_implications"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-026",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "production_implications"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "references": [
+    {
+      "title": "Java Language Specification",
+      "locator": "§17.1, §17.4.5",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "title": "Java Language Specification",
+      "locator": "§17.1, §17.4.5",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html"
+    },
+    {
+      "title": "CyclicBarrier",
+      "locator": "await and memory consistency properties",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CyclicBarrier.html"
+    },
+    {
+      "title": "CyclicBarrier",
+      "locator": "await and memory consistency properties",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CyclicBarrier.html"
+    },
+    {
+      "title": "AtomicInteger",
+      "locator": "get, incrementAndGet, compareAndSet",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html"
+    },
+    {
+      "title": "AtomicInteger",
+      "locator": "get, incrementAndGet, compareAndSet",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html"
+    }
+  ],
+  "examples": [
+    {
+      "id": "EX-01",
+      "kind": "executable",
+      "description": "Existing lost-update reference practical; deterministic and stress modes. Run claims restricted to actual JDK 21 evidence; Java-25 target remains an explicit gap.",
+      "artifact": "scenarios/practical/1.01/LostUpdate.java",
+      "artifact_sha256": "c3763a40becd3587b00b5152ad31d83335197d0a066a2c2284378621c641091b",
+      "execution_scope": [
+        "Java-21",
+        "Java-25"
+      ],
+      "runs": [
+        {
+          "scope": "Java-21",
+          "runtime": "OpenJDK 21.0.13.1, amd64, OpenJDK 64-Bit Server VM, 9 available processors",
+          "command": "java scenarios/practical/1.01/LostUpdate.java 200 && java scenarios/practical/1.01/LostUpdate.java stress 5",
+          "date": "2026-12-19",
+          "result": "pass",
+          "observed": "Controlled: 200 rounds buggy=1 and fixed=2 in every round. Stress summary: buggy-invariant-failures=29/30 fixed-invariant-failures=0/30 errors=0 timeouts=0; process exit 0.",
+          "limitations": "Author reference execution only, not candidate calibration; JDK 25 unavailable; finite schedule sample, not proof or performance measurement."
+        }
+      ]
+    }
+  ]
+}

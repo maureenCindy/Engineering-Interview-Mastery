@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "baseline": "SYLLABUS-001 v1.0",
+  "id": "P01-M01-NOTE-002",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.01",
+  "title": "Happens-before and monitor boundaries",
+  "reading_minutes": 4,
+  "relevance": {
+    "understand": "Reason about whether data can safely cross threads.",
+    "apply": "Use existing handoff and monitor contracts."
+  },
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "sections": {
+    "backend_relevance": "When a request hands work to a background thread, that thread must reliably see the prepared payload. Happens-before (HB) provides the reasoning tool, not a timing guess.",
+    "where_encountered": "Executor submission, concurrent queues, task completion and locks provide documented synchronization. Kotlin/JVM synchronized(lock) uses that object's monitor. Don't assume two different locks, a delay or a coroutine suspension establishes the required edge.",
+    "concept_and_motivation": "Within-thread program order and qualifying synchronization edges compose transitively into HB. Relevant edges include unlock to a later lock on the same monitor, a volatile write to later read of that field (in synchronization order), thread start to started actions, and termination to successful join. HB constrains observable values; it is not a wall-clock schedule or a claim about which CPU instruction ran first.",
+    "decision_guidance": "Use library-supported handoff (e.g. executor submission) for task ownership transfer; use a shared stable monitor to guard related state if all access paths obey it. Avoid locking across network calls or using different objects for reading and writing. Volatile publication of a flag can order earlier payload preparation for an observing reader; repeated mutable updates may require a stronger protocol.",
+    "backend_scenario": "Illustrative token refresh service: the refresh worker updates a token and expiry together while holding a private lock. A request thread reads both under the same lock. If one reader instead uses a new lock object, it has no matching monitor handoff from the updater.",
+    "example_and_verification": "Worked HB diagram: writer acquires M -> sets token and expiry -> releases M; release M synchronizes with reader acquiring M -> reads both -> releases M. Thus the protected writes HB the later protected reads. If the reader executes first it can see the old valid pair; synchronization does not force it to see a future write. In Kotlin/JVM, synchronized(lock) { update pair } and synchronized(lock) { snapshot pair } use the same monitor when lock identity is shared. This is illustrative reasoning, not a compiled snippet. Check all access paths and use a concurrent test with an invariant for matching token/expiry.",
+    "production_implications": "For intermittent inconsistent snapshots, inspect lock identities, uncaptured mutable references and task handoff APIs. Thread dumps/JFR can help locate blocking but cannot prove all reads obey the protocol. Keep critical sections bounded and avoid conflating safety with low latency.",
+    "role_consideration": "Senior: draw the service-level HB graph. Staff: make handoff and ownership explicit in shared library contracts. Principal: set risk-based concurrency review and verification guidance rather than require locks everywhere.",
+    "key_takeaways": "Find the edge and its shared identity, then compose by transitivity. No edge from sleep, hope or unrelated locks. Safe handoff does not imply every future mutation is safe."
+  },
+  "objective_links": [
+    {
+      "objective_id": "LO-1.01-009",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.01-010",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "decision_guidance",
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "references": [
+    {
+      "title": "Java Language Specification",
+      "locator": "§17.1, §17.4.4–17.4.5",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "title": "Java Language Specification",
+      "locator": "§17.1, §17.4.4–17.4.5",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html"
+    },
+    {
+      "title": "java.util.concurrent",
+      "locator": "Memory consistency properties",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html"
+    },
+    {
+      "title": "java.util.concurrent",
+      "locator": "Memory consistency properties",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/package-summary.html"
+    },
+    {
+      "title": "Kotlin standard library synchronized",
+      "locator": "JVM lock parameter and block",
+      "version": "Kotlin standard library API (JVM)",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/synchronized.html"
+    },
+    {
+      "title": "Kotlin standard library Volatile",
+      "locator": "JVM backing-field semantics",
+      "version": "Kotlin standard library API (JVM)",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.concurrent/-volatile/"
+    }
+  ],
+  "examples": [
+    {
+      "id": "EX-01",
+      "kind": "worked_reasoning",
+      "description": "Illustrative scenario/trace and correctness argument in example_and_verification; not a runtime observation."
+    }
+  ]
+}
