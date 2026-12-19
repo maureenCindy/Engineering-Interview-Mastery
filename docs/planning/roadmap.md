@@ -31,7 +31,8 @@
 
 ## M02 — Minimum Viable Learning Product (draft development authorized)
 
-- [ ] Begin 1.02 source/objective inventory; proceed one module-sized draft/review batch at a time, incorporate pilot feedback.
+- [x] Module 1.02 [draft source/objective inventory](objectives/LO-1.02.md): 31 source clauses, 34 draft objectives; 0 mappings, review pending.
+- [ ] Review the Module 1.02 inventory, then author/verify focused cards and integrated practical; proceed one module-sized batch at a time and incorporate pilot feedback.
 - [ ] Decompose, author, verify and approve remaining seven concurrency modules (1.02–1.08); full M01 D04–D06 required before M02 acceptance.
 - [ ] Assemble all eight approved modules with practical, STAR, representative design/mock practice and role-based study guide.
 - [ ] Approve license/scope, validate selected learning format and manifest, trial with learners, resolve blocking findings and accept pack release. Re-estimate effort.
@@ -57,7 +58,8 @@
 ## M05 — Subscription Learning Platform MVP (definition authorized in parallel with M02)
 
 - [x] Record owner-approved [portal technology direction](PLATFORM-DIRECTION-001.md) (planning only; no D01/build acceptance).
-- [ ] Under conditional M01 development acceptance, M05-D01: define and approve platform definition, UX, investment/build go/no-go, implementation/architecture, identity/billing/entitlement, privacy/security, accessibility and operations specifications.
+- [x] M05-D01: prepare [draft MVP platform implementation specification](../specifications/platform/PLAT-IMPL-SPEC-2026-001.md) (definition kickoff; not a build approval).
+- [ ] Under conditional M01 development acceptance, M05-D01: review and approve platform definition, UX, investment/build go/no-go, implementation/architecture, identity/billing/entitlement, privacy/security, accessibility and operations specifications.
 - [ ] Build and validate canonical content publishing/ingestion and candidate learning journeys, private data safeguards and MVP operational checks.
 - [ ] M05-D07: accounts, subscription checkout/lifecycle, entitlement enforcement and billing/self-service/security checks in sandbox.
 - [ ] M05-D06: accept MVP with exact content scope and known limitations (may use approved partial content; no paid access).

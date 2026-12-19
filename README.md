@@ -15,6 +15,11 @@ A Zaratech curriculum and competency-based preparation bank for Senior, Staff an
 
 Product documents and milestone structure were approved on 2026-12-18. On 2026-12-19 the product owner agreed to the revised subscription portal direction (product requirements and milestone plan v1.1). M00 is complete; **M01 — Validated Content Pilot** is conditionally accepted for MVP development, with D04–D06 open. Under milestone plan v1.2, module-sized M02 draft content and M05-D01 platform definition may proceed in parallel; platform build requires its own approval. Full M01 D04–D06 acceptance remains mandatory before M02 acceptance/release, and paid early access additionally requires M05 MVP plus the explicit M05-EA commercial/production gate. No price, provider or launch date is approved; M06 still requires the complete programme.
 
+## Active MVP work
+
+- [M02.1 — Module 1.02 source/objective draft](docs/planning/objectives/LO-1.02.md): 31 source clauses, 34 draft objectives; review and authoring pending.
+- [M05-D01 — Draft portal implementation specification](docs/specifications/platform/PLAT-IMPL-SPEC-2026-001.md): scope, candidate/operator journeys, provisional module boundaries, delivery slices and decisions. No build approval.
+
 ## Start here
 
 - [Complete syllabus, v1.0 (PDF)](curriculum/Advanced_Backend_Engineering_Complete_Syllabus.pdf) — 43 pages, eight pillars, 68 modules and 432 suggested learning hours.
