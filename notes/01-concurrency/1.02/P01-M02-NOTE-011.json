@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "baseline": "SYLLABUS-001 v1.0",
+  "id": "P01-M02-NOTE-011",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "title": "ABA and AtomicStampedReference: when identity is not history",
+  "reading_minutes": 4,
+  "relevance": {
+    "diagnose": "Identify an intervening transition hidden by the same reference.",
+    "apply": "Design a versioned comparison with lifecycle limits."
+  },
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "sections": {
+    "backend_relevance": "Sometimes a backend state machine must ensure the state has not changed since observation, not just that a current reference equals the old one. A reference CAS can miss an intervening round trip to the same object (ABA).",
+    "where_encountered": "You encounter ABA reasoning in pooled objects, reused nodes, compact lock-free structures and conditional ownership transitions. Java garbage collection reduces some native memory-reuse hazards but doesn't prevent the same live object being reinserted or reused. Most application code should use existing data structures rather than implement custom lock-free algorithms.",
+    "concept_and_motivation": "A reader observes reference A. Other operations move state A -> B -> A. CAS expecting A may succeed even though the observed history no longer holds. This is wrong only when the algorithm relies on absence of intervening changes; a value-based contract may not care. AtomicStampedReference atomically couples reference identity with an integer stamp; compare-and-set includes expected and new reference and stamp.",
+    "decision_guidance": "Prefer a fresh immutable state object per transition or an established concurrent structure with a correct protocol. If reuse is required and history matters, use a jointly compared version under defined lifecycle rules. Every relevant transition must advance the stamp, and int can wrap; bound token life or choose a stronger protocol if an outstanding operation could span reuse. Do not treat stamps as permanent identifiers or distributed fencing tokens.",
+    "backend_scenario": "Illustrative local pool: a lease holder reads node A and its ownership generation; another task removes A, processes it, then returns the same A to the pool with a different generation. The stale holder's identity-only CAS can remove A under a wrong prior-generation assumption.",
+    "example_and_verification": "Worked trace: observe pair (A,7) using get(stampHolder) to read a consistent pair (Kotlin/JVM can use IntArray(1) for the stamp holder). Concurrent actors change (A,7)->(B,8)->(A,9). A stale compareAndSet(A,C,7,8) now fails because stamp differs even though A is the same object; reread the pair and revalidate ownership, then select the next stamp if the contract allows. Use a single paired CAS, not separate reference and stamp checks. Force the interleaving in a test and exercise reset/wrap bounds. This is a reasoning example, not an executed test.",
+    "production_implications": "StampedReference detects the stated ABA only if all relevant transitions update the stamp and reuse cannot wrap into an outstanding version. It doesn't solve reclamation, lost ownership or remote duplicate effects automatically. Simpler synchronization can be safer than a custom pool.",
+    "role_consideration": "Senior: identify the failed invariant and repair local transition. Staff: assess pool and ownership lifecycle across callers. Principal: require evidence and explicit version-reuse policy for specialized concurrent structures; don't impose stamped references indiscriminately.",
+    "key_takeaways": "Same reference is not proof of unchanged history. Couple stamp and reference atomically. Define advancement, lifetime and wrap limits; prefer existing correct abstractions."
+  },
+  "objective_links": [
+    {
+      "objective_id": "LO-1.02-015",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "backend_scenario",
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.02-016",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "decision_guidance",
+        "example_and_verification",
+        "production_implications"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "references": [
+    {
+      "title": "AtomicStampedReference API",
+      "locator": "get(int[]), compareAndSet",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicStampedReference.html"
+    },
+    {
+      "title": "AtomicStampedReference API",
+      "locator": "get(int[]), compareAndSet",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicStampedReference.html"
+    },
+    {
+      "title": "AtomicReference API",
+      "locator": "compareAndSet, get, updateAndGet",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicReference.html"
+    },
+    {
+      "title": "AtomicReference API",
+      "locator": "compareAndSet, get, updateAndGet",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicReference.html"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "locator": "Java API interoperability and exception handling",
+      "version": "Kotlin/JVM",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/docs/java-interop.html"
+    }
+  ],
+  "examples": [
+    {
+      "id": "EX-01",
+      "kind": "worked_reasoning",
+      "description": "Illustrative backend scenario and reasoned trace/proposed checks; not an executable program or runtime observation."
+    }
+  ]
+}

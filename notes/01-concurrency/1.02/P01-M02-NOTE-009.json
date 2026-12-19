@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "baseline": "SYLLABUS-001 v1.0",
+  "id": "P01-M02-NOTE-009",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "title": "LongAdder: statistical totals versus exact admission",
+  "reading_minutes": 4,
+  "relevance": {
+    "understand": "Distinguish distributed accumulation and exact observations.",
+    "apply": "Choose the appropriate counter for a concrete contract."
+  },
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "sections": {
+    "backend_relevance": "High-rate request instrumentation may create contention on one shared counter. LongAdder is useful when aggregate observation is statistical, not when the number controls admission or ordering.",
+    "where_encountered": "Metrics libraries or frequency maps may use adders indirectly. Java and Kotlin/JVM can invoke LongAdder.increment(), add() and sum(). Most backend engineers should use an existing metrics API unless a specific in-memory contract requires a counter implementation.",
+    "concept_and_motivation": "LongAdder can distribute increments across internal accumulation variables and later combine values. Under concurrent updates, sum is not an atomic snapshot; updates during traversal may not be reflected as one instantaneous total. In the absence of updates it returns the accurate sum within long arithmetic range. AtomicLong provides atomic operations and a single-value point read, but one hot updated location can contend.",
+    "decision_guidance": "Consider LongAdder for high-contention statistical counting when scrape semantics allow concurrent approximation; benchmark with the actual read/update ratio. Use AtomicLong for exact single-value operation results or CAS-based range checks; use a Semaphore/lock for permit admission when appropriate. Don't use sum followed by increment as a strict limit. Avoid reset/sumThenReset concurrently unless an explicitly reviewed relaxed epoch contract tolerates races.",
+    "backend_scenario": "Illustrative telemetry: tally completed HTTP requests for a periodic graph, and separately restrict active requests to 200. The metric can tolerate a scrape that misses an overlapping increment; the bound cannot tolerate two callers simultaneously passing a check.",
+    "example_and_verification": "Worked decision: record completion via metrics library or LongAdder.increment; after all known workers complete and join, sum equals count (assuming no reset/overflow). During live scrape, label the observation as a statistical total, not a synchronized snapshot with other fields. For admission, choose a semaphore and release on completion, or a separate atomic conditional counter. In Java and Kotlin/JVM, verify equal workloads at several worker counts: final summed result, update throughput and scrape latency without extrapolating results to all machines.",
+    "production_implications": "LongAdder may allocate more space and summing costs grow relative to a single atomic read. Measure under low as well as high contention; don't claim guaranteed improvement. Review cumulative overflow, scrape/reset semantics, replica aggregation and durable accounting separately.",
+    "role_consideration": "Senior: choose by observability versus correctness contract. Staff: standardize metrics semantics and benchmark instrumentation overhead. Principal: prevent reporting infrastructure counters from being used as authoritative business ledgers.",
+    "key_takeaways": "LongAdder trades exact concurrent snapshot for scalable accumulation. Accurate after quiescence is not a strict live limit. Counter choice follows the observation contract, not a speed slogan."
+  },
+  "objective_links": [
+    {
+      "objective_id": "LO-1.02-013",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "decision_guidance",
+        "example_and_verification",
+        "production_implications"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "references": [
+    {
+      "title": "LongAdder API",
+      "locator": "Class description, sum, reset and sumThenReset",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html"
+    },
+    {
+      "title": "LongAdder API",
+      "locator": "Class description, sum, reset and sumThenReset",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html"
+    },
+    {
+      "title": "AtomicLong API",
+      "locator": "compareAndSet, get and atomic arithmetic",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicLong.html"
+    },
+    {
+      "title": "AtomicLong API",
+      "locator": "compareAndSet, get and atomic arithmetic",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicLong.html"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "locator": "Java API interoperability and exception handling",
+      "version": "Kotlin/JVM",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/docs/java-interop.html"
+    }
+  ],
+  "examples": [
+    {
+      "id": "EX-01",
+      "kind": "worked_reasoning",
+      "description": "Illustrative backend scenario and reasoned trace/proposed checks; not an executable program or runtime observation."
+    }
+  ]
+}

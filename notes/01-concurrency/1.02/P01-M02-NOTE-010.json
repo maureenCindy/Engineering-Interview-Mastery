@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "baseline": "SYLLABUS-001 v1.0",
+  "id": "P01-M02-NOTE-010",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "title": "Atomic field updaters: embedded fields in many objects",
+  "reading_minutes": 4,
+  "relevance": {
+    "understand": "Recognize low-level field updater constraints.",
+    "apply": "Review legal field and shared access discipline."
+  },
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "sections": {
+    "backend_relevance": "A service with many in-memory state objects may avoid allocating a separate AtomicInteger for every small field by using one updater for a field shared across instances. This is specialized library-level optimization, not a default application pattern.",
+    "where_encountered": "AtomicIntegerFieldUpdater and related typed updaters update selected volatile instance fields. Java library internals or performance-critical state holders may use them. For Kotlin/JVM, an explicit Java holder with a legal field and updater avoids assuming a Kotlin property exposes a suitable JVM field.",
+    "concept_and_motivation": "AtomicIntegerFieldUpdater.newUpdater(Holder.class, fieldName) needs a non-static volatile int instance field and appropriate access from the calling class. AtomicLongFieldUpdater targets volatile long; AtomicReferenceFieldUpdater targets a compatible volatile reference field with the specified type. Creation can fail on invalid name, type, modifier or access. Updaters have a weaker scope of guaranteed atomicity than standalone atomic types: correct use depends on compatible updates using the updater protocol, not arbitrary writes outside it.",
+    "decision_guidance": "Use a standalone AtomicInteger for clarity unless measured object count/allocation motivates an updater. Consider VarHandle only with a justified low-level access contract. Define one stable shared updater, hide fields from direct writes and use a single protocol. Do not attempt to update static, final, boxed Integer or ordinary nonvolatile int fields with AtomicIntegerFieldUpdater. Kotlin @Volatile alone does not ensure the generated field's accessibility/type; inspect the actual JVM field or use the Java holder interface.",
+    "backend_scenario": "Illustrative many-session cache: each Session has volatile int references; an updater shared across sessions increments one object's field. Another method uses references++ directly and loses increments despite the updater being used elsewhere.",
+    "example_and_verification": "Worked Java sketch: class Session { private volatile int refs; private static final AtomicIntegerFieldUpdater<Session> REFS = AtomicIntegerFieldUpdater.newUpdater(Session.class, \"refs\"); int retain() { return REFS.incrementAndGet(this); } }. Keep all updates through the same protocol and method; Kotlin callers use retain() on the Java holder (or a deliberately verified compatible JVM field arrangement). This fragment is illustrative and not standalone. Test two holders, concurrent increments on one, independence of the other, invalid field creation and audit for bypassing writes.",
+    "production_implications": "Changing field modifiers/types, compiler-generated backing fields or access boundaries can break initialization at runtime. Validate at startup/test time, inspect layout and benchmark allocation/throughput before trading maintainability for memory savings. Reference counting also needs separate overflow and ownership invariants.",
+    "role_consideration": "Senior: know constraints and spot mixed updates. Staff: justify specialized memory layout with measured data and tests. Principal: limit low-level mechanisms to reviewed library boundaries and documented support/compatibility.",
+    "key_takeaways": "Updater requires the correct volatile instance field and access. One updater can act on many objects, but all updates must obey one protocol. Prefer ordinary atomics without a measured reason."
+  },
+  "objective_links": [
+    {
+      "objective_id": "LO-1.02-014",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "decision_guidance",
+        "example_and_verification",
+        "production_implications"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "references": [
+    {
+      "title": "AtomicIntegerFieldUpdater API",
+      "locator": "Class description, newUpdater, compareAndSet, incrementAndGet",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicIntegerFieldUpdater.html"
+    },
+    {
+      "title": "AtomicIntegerFieldUpdater API",
+      "locator": "Class description, newUpdater, compareAndSet, incrementAndGet",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicIntegerFieldUpdater.html"
+    },
+    {
+      "title": "AtomicInteger API",
+      "locator": "compareAndSet, get, incrementAndGet",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html"
+    },
+    {
+      "title": "AtomicInteger API",
+      "locator": "compareAndSet, get, incrementAndGet",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "locator": "Java API interoperability and exception handling",
+      "version": "Kotlin/JVM",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/docs/java-interop.html"
+    }
+  ],
+  "examples": [
+    {
+      "id": "EX-01",
+      "kind": "worked_reasoning",
+      "description": "Illustrative backend scenario and reasoned trace/proposed checks; not an executable program or runtime observation."
+    }
+  ]
+}

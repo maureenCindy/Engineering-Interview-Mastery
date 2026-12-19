@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "baseline": "SYLLABUS-001 v1.0",
+  "id": "P01-M02-NOTE-007",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "title": "AtomicInteger and AtomicLong: bounded counters and overflow",
+  "reading_minutes": 4,
+  "relevance": {
+    "apply": "Implement a single-value invariant via atomic update.",
+    "diagnose": "Find check-then-act races and overflow."
+  },
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "sections": {
+    "backend_relevance": "Atomic counters are useful for process-local in-flight counts, sequence numbers and state transitions. Their methods are individually atomic, but a sequence of safe methods can still exceed a business bound.",
+    "where_encountered": "Java AtomicInteger/AtomicLong support operations on one int/long. Kotlin/JVM uses the same classes (Int/Long arguments). A monitoring system may expose counters already; resource admission usually benefits from semaphores or bounded queues rather than custom counters.",
+    "concept_and_motivation": "get then addAndGet is two steps, so a separate range test can race. A successful CAS at the observed value can commit a bounded candidate. An AtomicLong offers a wider range, not infinite capacity; incrementAndGet can wrap according to integral arithmetic. A read gives a point observation of that value, not an atomic snapshot of other state.",
+    "decision_guidance": "Use the appropriate atomic type for a single numeric value where exactly ordered updates matter. Reject invalid amounts before adding; guard overflow with comparisons under stated nonnegative bounds or checked arithmetic. Avoid arithmetic checks on a stale value followed by unconditional mutation. Prefer AtomicLong for long range counters, LongAdder for suitable statistical totals (NOTE-009), Semaphore for permit lifecycle, and a lock/atomic immutable aggregate for related fields.",
+    "backend_scenario": "Illustrative bounded local reservation: remaining is 3, two requests want 2. Both read 3; separate unconditional subtraction produces -1. For process-local sequence IDs near Long.MAX_VALUE, silent wrap would reuse invalid negative IDs.",
+    "example_and_verification": "Worked loop (pseudocode for both languages): if n <= 0 reject; repeatedly read r = remaining.get(); if n > r reject; if remaining.compareAndSet(r, r - n) return accepted; otherwise reread. With nonnegative r and positive n <= r, subtraction cannot underflow. For a local increasing nonnegative AtomicLong sequence, read s, reject when s == Long.MAX_VALUE; CAS(s,s+1) or retry. Return s+1 only after success, not a separate get that may reflect later increments. Test two contenders, exact boundary, invalid n and exhaustion. Avoid assuming retries eventually succeed for each thread.",
+    "production_implications": "Failure metrics distinguish invalid requests, exhausted capacity and contention. The sequence is only unique within that initialized, never-reset local counter; it is neither persistent nor globally unique. Coordinate permit returns and cancellation; an isolated atomic decrement does not by itself prevent duplicate release.",
+    "role_consideration": "Senior: prove range and operation result. Staff: establish shared admission/ID contracts and load-test retries. Principal: distinguish process-local capacity and identifiers from distributed and durable requirements.",
+    "key_takeaways": "A bounded invariant needs one atomic conditional transition. AtomicLong can overflow. Return the committed update result, not a later observation. Prefer a higher-level resource primitive where possible."
+  },
+  "objective_links": [
+    {
+      "objective_id": "LO-1.02-010",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "example_and_verification",
+        "decision_guidance"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.02-011",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "decision_guidance",
+        "example_and_verification",
+        "production_implications"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "references": [
+    {
+      "title": "AtomicInteger API",
+      "locator": "compareAndSet, get, incrementAndGet",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html"
+    },
+    {
+      "title": "AtomicInteger API",
+      "locator": "compareAndSet, get, incrementAndGet",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html"
+    },
+    {
+      "title": "AtomicLong API",
+      "locator": "compareAndSet, get and atomic arithmetic",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicLong.html"
+    },
+    {
+      "title": "AtomicLong API",
+      "locator": "compareAndSet, get and atomic arithmetic",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicLong.html"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "locator": "Java API interoperability and exception handling",
+      "version": "Kotlin/JVM",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/docs/java-interop.html"
+    }
+  ],
+  "examples": [
+    {
+      "id": "EX-01",
+      "kind": "worked_reasoning",
+      "description": "Illustrative backend scenario and reasoned trace/proposed checks; not an executable program or runtime observation."
+    }
+  ]
+}

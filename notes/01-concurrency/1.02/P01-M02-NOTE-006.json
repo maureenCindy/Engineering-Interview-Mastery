@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "baseline": "SYLLABUS-001 v1.0",
+  "id": "P01-M02-NOTE-006",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "title": "CAS and AtomicBoolean: conditional ownership",
+  "reading_minutes": 4,
+  "relevance": {
+    "understand": "Know what CAS establishes and what it cannot establish.",
+    "apply": "Choose the simplest conditional state transition."
+  },
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "sections": {
+    "backend_relevance": "Two requests can race to start one refresh or acquire a local execution slot. CAS makes a simple conditional state transition atomic rather than separately checking and then acting.",
+    "where_encountered": "You already encounter atomic APIs in Java concurrent collections, async libraries and process-local guards. Kotlin/JVM can import java.util.concurrent.atomic.AtomicBoolean and other Java atomic classes directly. You often use a documented higher-level abstraction instead of a custom retry loop.",
+    "concept_and_motivation": "Compare-and-set changes a value only when it matches the expected value at the atomic operation. A competing writer may cause failure; if the contract calls for retry, read current state again and recompute the candidate. Some operations should reject rather than retry. Retrying can repeat calculations; don't perform non-idempotent external side effects inside a retry function. CAS of one value doesn't preserve unrelated variables or by itself establish lock-free/wait-free progress of a whole service.",
+    "decision_guidance": "Use AtomicBoolean for one explicit local ownership transition; prefer a managed scheduler or appropriate semaphore/lock for richer policies. A one-shot flag should not be reset casually. For a reusable synchronous guard, only the successful owner may reset after completing its work, including failure cleanup. For asynchronous work release on actual completion and handle ownership across generations; a plain flag may be insufficient. Distributed single execution needs another coordination and idempotency contract.",
+    "backend_scenario": "Illustrative refresh service: two triggers call a function that first reads running then writes true. Both read false and both refresh. A competing compareAndSet(false,true) lets exactly one acquire the local flag while held.",
+    "example_and_verification": "Worked Java/Kotlin-JVM pattern (pseudocode): if (!running.compareAndSet(false, true)) return BUSY; try { refreshSynchronously(); } finally { running.set(false); }. The loser performs no reset and no refresh. If refresh merely schedules an asynchronous task, this finally releases too soon; use a completion-aware ownership protocol instead. After reset, a later call may legitimately succeed, so this does not provide exactly-once execution. Test two contenders with first held until second attempts; exercise throwing work and reentry/reset assumptions.",
+    "production_implications": "Track overlap, busy responses and time held. Under contention, repeated CAS failures can consume CPU; avoid spinning forever or treating retries as an end-to-end latency guarantee. A locally correct guard is per process and disappears on restart, so it cannot enforce uniqueness across replicas.",
+    "role_consideration": "Senior: implement ownership exactly and explain failure. Staff: choose or standardize a refresh/admission primitive, preserving cancellation and completion. Principal: define when local coordination is sufficient versus service-wide consistency requiring durable mechanisms.",
+    "key_takeaways": "CAS is a conditional atomic update, not a transaction. Re-read/recompute only if retry is needed. Flag reset belongs to the winning owner and lifecycle; no global exactly-once guarantee."
+  },
+  "objective_links": [
+    {
+      "objective_id": "LO-1.02-008",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "example_and_verification",
+        "production_implications"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.02-009",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "decision_guidance",
+        "backend_scenario",
+        "example_and_verification"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "references": [
+    {
+      "title": "AtomicBoolean API",
+      "locator": "compareAndSet and set",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicBoolean.html"
+    },
+    {
+      "title": "AtomicBoolean API",
+      "locator": "compareAndSet and set",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicBoolean.html"
+    },
+    {
+      "title": "AtomicInteger API",
+      "locator": "compareAndSet, get, incrementAndGet",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html"
+    },
+    {
+      "title": "AtomicInteger API",
+      "locator": "compareAndSet, get, incrementAndGet",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "locator": "Java API interoperability and exception handling",
+      "version": "Kotlin/JVM",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/docs/java-interop.html"
+    }
+  ],
+  "examples": [
+    {
+      "id": "EX-01",
+      "kind": "worked_reasoning",
+      "description": "Illustrative backend scenario and reasoned trace/proposed checks; not an executable program or runtime observation."
+    }
+  ]
+}

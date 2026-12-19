@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "baseline": "SYLLABUS-001 v1.0",
+  "id": "P01-M02-NOTE-008",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "title": "AtomicReference: replacing an immutable snapshot",
+  "reading_minutes": 4,
+  "relevance": {
+    "apply": "Publish coherent multi-field state with a reference transition.",
+    "understand": "Reason about CAS comparison and recomputation."
+  },
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "sections": {
+    "backend_relevance": "Configuration updates, routing state and local flags often need to change multiple logically related fields together. A single reference swap can publish a complete immutable state without locks around each independent read.",
+    "where_encountered": "You see AtomicReference in shared caches, state machines and library implementations; Kotlin/JVM directly uses the typed Java class. Ordinary volatile reference assignment is adequate when concurrent writers are intentionally last-writer-wins.",
+    "concept_and_motivation": "CAS compares references by identity, not equals. A candidate immutable replacement can be derived from the current snapshot; if a competitor changed the reference, fail and compute from a fresh observation. The reference update is atomic but does not make the referred object's mutable internals safe or coordinate external effects. A correct pure update function may execute more than once under interference.",
+    "decision_guidance": "Use immutable snapshots with no mutable aliases for a read-heavy aggregate, CAS when concurrent writers must preserve each other's changes, and a mutex for complex or non-repeatable state updates. Do not allocate large snapshots or loop indefinitely without workload evidence. If state changes cause a database write or notification, use a proper transaction/idempotency design; never put those effects in the retry transformation.",
+    "backend_scenario": "Illustrative routing configuration: worker A adds region A, worker B adds region B, both derive from snapshot S. Unconditional set may discard one addition. CAS of the exact observed reference preserves both additions if the loser rereads and rebuilds.",
+    "example_and_verification": "Worked trace: both observe S0. A builds S1 from S0 and CAS(S0,S1) succeeds. B's CAS(S0,S2) fails. B reads S1, builds S3 containing both modifications and CAS(S1,S3). Reader captures ref.get() once, so it sees a whole snapshot. Java and Kotlin/JVM can use compareAndSet(old,updated) with a fresh immutable replacement; don't compare a value-equal copy as expected reference or reuse S2 after failure. Test forced stale update, immutable aliasing, concurrent readers and final union of edits.",
+    "production_implications": "Measure allocation, copy costs, retry rates and latency; high contention with large snapshots may make a lock simpler. A successfully published snapshot is internal to the JVM, not a coordinated configuration rollout across instances. If an old reference can return and history matters, consider ABA/version lifecycle (NOTE-011).",
+    "role_consideration": "Senior: implement the immutable transition. Staff: define configuration merge and ownership policies between components. Principal: evaluate consistency requirements and staged distributed rollout rather than mistake AtomicReference for an external authority.",
+    "key_takeaways": "Compare the observed reference by identity. Recompute on interference. One pointer swap can publish a coherent immutable aggregate; it cannot make mutable internals or external effects atomic."
+  },
+  "objective_links": [
+    {
+      "objective_id": "LO-1.02-012",
+      "objective_revision": 1,
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "section_keys": [
+        "concept_and_motivation",
+        "decision_guidance",
+        "example_and_verification",
+        "production_implications"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "references": [
+    {
+      "title": "AtomicReference API",
+      "locator": "compareAndSet, get, updateAndGet",
+      "version": "Java SE 21",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicReference.html"
+    },
+    {
+      "title": "AtomicReference API",
+      "locator": "compareAndSet, get, updateAndGet",
+      "version": "Java SE 25",
+      "checked_date": "2026-12-19",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicReference.html"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "locator": "Java API interoperability and exception handling",
+      "version": "Kotlin/JVM",
+      "checked_date": "2026-12-19",
+      "url": "https://kotlinlang.org/docs/java-interop.html"
+    }
+  ],
+  "examples": [
+    {
+      "id": "EX-01",
+      "kind": "worked_reasoning",
+      "description": "Illustrative backend scenario and reasoned trace/proposed checks; not an executable program or runtime observation."
+    }
+  ]
+}
