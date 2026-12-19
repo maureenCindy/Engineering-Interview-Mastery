@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Status | Draft / D01 definition started — no build approval |
-| Revision | 0.1 |
+| Status | MVP direction accepted by owner; D01 detailed modelling in progress — no build approval |
+| Revision | 0.2 |
 | Date | 2026-12-19 |
 | Owner | Zaratech |
 | Milestone | M05-D01 |
@@ -63,7 +63,8 @@ The implementation sequence is provisional, not a schedule or an authorization t
 ## 5. Decisions and next review
 
 - [ ] Confirm MVP business case and scope with prospective learner evidence, including willingness to pay and operator/support capacity. Existing pilot data describes author rehearsal, not actual learning results.
-- [ ] Define domain model/ownership/lifecycles and release ingestion contract; use separate data model review and stable IDs/revisions. Preserve user access/export/delete rights when subscriptions lapse.
+- [x] Prepare [draft logical data model](PLAT-DATA-MODEL-2026-001.md), including ownership, release/versioning, subscription/access and private learning records.
+- [ ] Review and accept the logical model and clarify lifecycle/ingestion decisions; preserve user access/export/delete rights when subscriptions lapse.
 - [ ] Define REST/API and external integration contracts, billing/entitlement state transitions, retries/idempotency/reconciliation and authentication/provider strategy.
 - [ ] Verify technology versions, accessibility and deployment options; agree costs, service/recovery targets and test approach, record explicit ADRs for material decisions.
 - [ ] Design candidate and minimum operator UX; review learning/review scheduling, mock self-assessment and content revision policy.
@@ -71,4 +72,4 @@ The implementation sequence is provisional, not a schedule or an authorization t
 - [ ] Reconcile M01 trial findings and M02 content scope changes; develop tasks with acceptance tests. Record exact owner decision and D01 build go/no-go before scaffolding.
 - [ ] M05-EA separately: full M01 + M02 + M05 accepted, verified production/commercial/payment/legal readiness and explicit activation; no marketing as complete curriculum until M06.
 
-The product owner approved the technology and conditional development direction, not this draft's unreviewed domain boundaries, slices, selected providers, policies or numerical targets. Next D01 review should settle the minimum MVP scope and domain model, followed by the integration and architecture decisions. No application code has been created.
+On 2026-12-19 the product owner responded "All good. Approved let’s proceed" to the draft Module 1.02 inventory and platform spec v0.1, accepting the MVP planning direction and authorizing detailed domain/data modelling. The [domain and logical data model v0.1](PLAT-DATA-MODEL-2026-001.md) is now ready for review. Detailed boundaries, physical schema, provider choices, lifecycle policies, numerical targets and D01 build go/no-go remain open. Next review the logical data model, then API/integration design and ADRs. No application code has been created.

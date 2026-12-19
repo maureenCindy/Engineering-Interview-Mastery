@@ -60,6 +60,7 @@
 
 - [x] Record owner-approved [portal technology direction](PLATFORM-DIRECTION-001.md) (planning only; no D01/build acceptance).
 - [x] M05-D01: prepare [draft MVP platform implementation specification](../specifications/platform/PLAT-IMPL-SPEC-2026-001.md) (definition kickoff; not a build approval).
+- [x] Owner approved MVP planning direction; prepared [draft domain and logical data model](../specifications/platform/PLAT-DATA-MODEL-2026-001.md) for review.
 - [ ] Under conditional M01 development acceptance, M05-D01: review and approve platform definition, UX, investment/build go/no-go, implementation/architecture, identity/billing/entitlement, privacy/security, accessibility and operations specifications.
 - [ ] Build and validate canonical content publishing/ingestion and candidate learning journeys, private data safeguards and MVP operational checks.
 - [ ] M05-D07: accounts, subscription checkout/lifecycle, entitlement enforcement and billing/self-service/security checks in sandbox.

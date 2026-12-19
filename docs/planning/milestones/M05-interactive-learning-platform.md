@@ -16,7 +16,7 @@ Provide the browser-based, subscription-capable learning portal for Senior, Staf
 
 The approved milestone is a product target, not authorization to implement. The product owner approved the [platform technology direction](../PLATFORM-DIRECTION-001.md) on 2026-12-19 (Kotlin/Spring Boot modular monolith, React/TypeScript/MUI and PostgreSQL; human audience only). Detailed compatibility, architecture, providers, authentication/data model and deployment decisions remain subject to D01 and explicit build approval. First use existing M01 evidence (calibration still pending) and prospective learner evidence for demand, delivery preferences, build-versus-buy, cost, privacy/security and support. Incorporate M02 feedback as it arrives; revisit the business case if evidence changes.
 
-[Draft platform implementation specification v0.1](../../specifications/platform/PLAT-IMPL-SPEC-2026-001.md) starts D01 definition. Product-level scope and the approved technology direction govern the draft; domain modelling, integration decisions, build authorization and providers remain open.
+[Platform implementation specification v0.2](../../specifications/platform/PLAT-IMPL-SPEC-2026-001.md) records owner acceptance of the MVP direction; [logical domain/data model v0.1](../../specifications/platform/PLAT-DATA-MODEL-2026-001.md) is ready for review. Product-level scope and the approved technology direction govern the draft; domain modelling, integration decisions, build authorization and providers remain open.
 
 ## 2. Candidate MVP capabilities
 
