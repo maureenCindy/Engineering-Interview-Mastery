@@ -35,7 +35,9 @@ Pillar 1 (modules 1.01–1.08) of frozen SYLLABUS-001 v1.0. Reuse the M01 framew
 Until M01-D04–D06 are resolved, use module-sized, reviewable draft batches (not mass generation); flag source/version/evidence limits and review dependencies. Material pilot findings pause affected work and require an impact check before reusing an affected template. Draft content can be used in private development but not a release. Full first-pillar coverage and all existing release gates remain required. Avoid adding infrastructure or content outside the MVP merely to optimize for hypothetical future scale.
 
 - [ ] M02.1: Module 1.02 — [draft inventory r1](../objectives/LO-1.02.md) prepared (31 source clauses, 34 draft objectives); first six lock/condition cards map 7/34 provisionally. Owner accepted draft direction for continued authoring; formal technical/editorial/mapping approvals, remaining batches and reference practical pending.
-- [ ] M02-D02 note contract pilot: review contextual learning-note spec, implement/review schema and coverage/link validation; author representative 1.01/1.02 notes, connect existing cards and review with representative learners. Continue notes-first for remaining objectives.
+- [x] M02-D02 owner approved spec to proceed; module-local note contract and separate teaching/linkage validation implemented for review.
+- [x] M02-D02 Module 1.01 [reviewer preview](../../../notes/01-concurrency/1.01/README.md): nine draft notes, 27/27 provisional teaching objective coverage and 12/12 contextual draft card linkage. No actual note or card approvals; JDK 25 practical execution outstanding.
+- [ ] Review 1.01 notes, schema and semantic relevance; execute representative learner calibration; prepare 1.02 notes and link existing cards. Continue notes-first for remaining objectives.
 - [ ] M02.2: Module 1.03 — same gates.
 - [ ] M02.3: Module 1.04 — same gates.
 - [ ] M02.4: Module 1.05 — same gates.
