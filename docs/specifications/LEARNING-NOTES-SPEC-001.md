@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Product direction accepted; v0.1 content contract for technical/editorial review |
+| Status | Owner approved v0.1 direction/contract for implementation; actual content and schema review remain required |
 | Date | 2026-12-19 |
 | Owner | Zaratech |
 | Baseline | SYLLABUS-001 v1.0 |
@@ -74,4 +74,4 @@ Sequence: inventory → note plan and draft → review teaching relevance → as
 
 MVP: browse/search notes within a module, read concise and accessible material, start related flashcards/practice and consult the relevant note without losing the active card, answer state or queue position. Offer an unaided attempt first; note consultation is study, not evidence of independent recall. No automatic review completion on reading. Provide the same navigation via stable references in the selected offline pack, with exact scope/limitations. No personal note editor, AI coach, video system, separate notes service or full editorial CMS is required.
 
-Product owner accepted this contextual notes direction on 2026-12-19. This is not a technical/editorial review of actual notes, a completed schema/validator, a content-release decision, or approval to build the portal.
+Product owner accepted the contextual notes direction and subsequently approved the v0.1 specification to proceed on 2026-12-19. The module-local machine-readable schema and structural validator are implemented for review (see [schema contract](../../schemas/README.md)); note approvals, actual learner calibration, release-manifest contract, content-release and portal build decisions remain outstanding.

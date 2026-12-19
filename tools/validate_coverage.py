@@ -10,6 +10,11 @@ import sys
 
 from jsonschema import Draft202012Validator, FormatChecker
 
+if __package__:
+    from .note_coverage import audit_notes
+else:
+    from note_coverage import audit_notes
+
 ROOT = Path(__file__).resolve().parents[1]
 DIMENSIONS = {"understand", "design", "implement", "diagnose", "verify"}
 LEVELS = {"Senior", "Staff", "Principal"}
@@ -44,7 +49,7 @@ def audit(root=ROOT):
     catalogue = (root / "curriculum/syllabus-modules.md").read_text()
     schemas = {name: Draft202012Validator(read(root / f"schemas/{name}.schema.json"),
                                           format_checker=FormatChecker())
-               for name in ("inventory", "card")}
+               for name in ("inventory", "card", "note")}
 
     def fail(message):
         errors.append(message)
@@ -207,11 +212,13 @@ def audit(root=ROOT):
                 pairs[oid] |= coverage_pairs
                 roles[c["module_id"]] |= set(mp["levels"])
 
+    teaching = audit_notes(root, records, inventory, objectives, cards, latest,
+                           approved, check_review, fail, errors)
     report = []
     for m in modules:
         inv = inventory.get(m)
         if inv is None:
-            report.append({"module_id":m,"inventory_status":"missing","complete":False,"approved_percent":None})
+            report.append({"module_id":m,"inventory_status":"missing","complete":False,"assessment_complete":False,"teaching_complete":False,"contextual_linkage_complete":False,"approved_percent":None})
             continue
         active = [o for o in inv["objectives"] if o["status"] != "retired"]
         gap = {}
@@ -236,13 +243,25 @@ def audit(root=ROOT):
                        "approved_percent":100*num/len(active) if denom_ready and not errors else None,
                        "approved_gaps":gap,"missing_dimensions":sorted(DIMENSIONS-dimensions),
                        "provisional_dimensions":sorted(provisional_dimensions),"approved_roles":sorted(roles[m]),
-                       "provisional_roles":sorted(proposed_roles[m]),"complete":bool(complete and not errors)})
+                       "provisional_roles":sorted(proposed_roles[m]),"assessment_complete":bool(complete and not errors),
+                       **teaching[m],
+                       "complete":bool(complete and not errors and teaching[m]["teaching_complete"]
+                                       and teaching[m]["contextual_linkage_complete"])})
     all_ready = not errors and all(r.get("approved_denominator") for r in report)
     denominator = sum(r["approved_denominator"] for r in report) if all_ready else None
     covered = sum(r.get("approved_covered",0) for r in report) if not errors else None
+    taught = sum(r.get("approved_taught", 0) for r in report) if not errors else None
+    eligible = sum(r.get("eligible_card_denominator", 0) for r in report) if not errors else None
+    linked = sum(r.get("approved_linked_cards", 0) for r in report) if not errors else None
     return {"baseline":f"{manifest['baseline']} v{manifest['version']}", "valid":not errors, "errors":errors,
             "modules_total":len(modules),"inventories_present":len(inventory),
-            "complete_modules":sum(r["complete"] for r in report),"current_cards":sum(c["status"]!="retired" and rev==latest[cid] for (cid,rev),c in cards.items()),
+            "complete_modules":sum(r["complete"] for r in report),
+            "assessment_complete_modules":sum(r["assessment_complete"] for r in report),
+            "current_notes":sum(r.get("current_notes",0) for r in report) if not errors else None,
+            "approved_taught":taught, "approved_teaching_denominator":denominator,
+            "approved_teaching_percent":100*taught/denominator if denominator else None,
+            "eligible_card_denominator":eligible, "approved_linked_cards":linked,
+            "approved_linkage_percent":100*linked/eligible if eligible else None,"current_cards":sum(c["status"]!="retired" and rev==latest[cid] for (cid,rev),c in cards.items()),
             "lifecycle_counts":{"inventories":dict(collections.Counter(i["status"] for i in inventory.values())),
                                 "objectives":dict(collections.Counter(o["status"] for o in objectives.values())),
                                 "cards":dict(collections.Counter(c["status"] for c in cards.values())),
@@ -266,11 +285,16 @@ def main():
         print(json.dumps(report,indent=2))
     else:
         print(f"{report['baseline']}: {report['inventories_present']}/{report['modules_total']} inventories; {report['complete_modules']} complete modules; {report['current_cards']} current cards")
-        print("Approved coverage:", report["approved_percent"] if report["approved_percent"] is not None else ("Not yet computable" if report["valid"] else "Invalid records — coverage not reportable"))
+        print("Approved assessment coverage:", report["approved_percent"] if report["approved_percent"] is not None else ("Not yet computable" if report["valid"] else "Invalid records — coverage not reportable"))
+        print("Approved teaching coverage:", report["approved_teaching_percent"] if report["approved_teaching_percent"] is not None else ("Not yet computable" if report["valid"] else "Invalid records — coverage not reportable"))
+        print("Approved contextual linkage:", report["approved_linkage_percent"] if report["approved_linkage_percent"] is not None else "Not reportable (no eligible cards or invalid records)")
         for m in report["modules"]:
             if m["inventory_status"] != "missing":
                 if report["valid"]:
                     print(f"Module {m['module_id']}: {m['provisionally_mapped']}/{m['objectives']} provisionally mapped; {m['approved_covered']} approved covered; inventory={m['inventory_status']}")
+                    print(f"  Notes: {m['current_notes']} current; {m['provisionally_taught']}/{m['objectives']} provisionally taught; {m['approved_taught']} approved taught; {m['provisional_linked_cards']}/{m['provisional_card_denominator']} draft cards fully linked; {m['approved_linked_cards']}/{m['eligible_card_denominator']} eligible cards fully linked")
+                    if m["provisional_teaching_gaps"]:
+                        print("  Provisional teaching gaps:", ", ".join(m["provisional_teaching_gaps"]))
                 else:
                     print(f"Module {m['module_id']}: coverage counts suppressed; inventory={m['inventory_status']}")
                 if m["provisional_gaps"]:

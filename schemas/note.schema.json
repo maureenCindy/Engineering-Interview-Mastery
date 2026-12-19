@@ -1,0 +1,476 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contextual learning note v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "baseline",
+    "id",
+    "revision",
+    "status",
+    "review",
+    "pillar_id",
+    "module_id",
+    "title",
+    "reading_minutes",
+    "relevance",
+    "technology_scope",
+    "sections",
+    "objective_links",
+    "references",
+    "examples"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "baseline": {
+      "const": "SYLLABUS-001 v1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^P0[1-8]-M[0-9]{2}-NOTE-[0-9]{3}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "$ref": "#/$defs/status"
+    },
+    "review": {
+      "$ref": "#/$defs/review"
+    },
+    "pillar_id": {
+      "type": "string",
+      "pattern": "^0[1-8]$"
+    },
+    "module_id": {
+      "$ref": "#/$defs/module"
+    },
+    "title": {
+      "$ref": "#/$defs/text"
+    },
+    "reading_minutes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "relevance": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "understand": {
+          "$ref": "#/$defs/text"
+        },
+        "apply": {
+          "$ref": "#/$defs/text"
+        },
+        "diagnose": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "technology_scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "sections": {
+      "$ref": "#/$defs/sections"
+    },
+    "objective_links": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/teaching_link"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "locator",
+          "version",
+          "checked_date",
+          "url"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "checked_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          }
+        }
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "examples": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/example"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "review": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "technical",
+            "editorial"
+          ],
+          "properties": {
+            "technical": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "decision",
+                "reviewer",
+                "date",
+                "rationale"
+              ],
+              "properties": {
+                "decision": {
+                  "enum": [
+                    "pass",
+                    "changes_requested",
+                    "pending"
+                  ]
+                },
+                "reviewer": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "rationale": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            },
+            "editorial": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "decision",
+                "reviewer",
+                "date",
+                "rationale"
+              ],
+              "properties": {
+                "decision": {
+                  "enum": [
+                    "pass",
+                    "changes_requested",
+                    "pending"
+                  ]
+                },
+                "reviewer": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "rationale": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "reviewed",
+        "approved",
+        "retired"
+      ]
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9./_+-]*$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "objective_id": {
+      "type": "string",
+      "pattern": "^LO-[1-8]\\.[0-9]{2}-[0-9]{3}$"
+    },
+    "module": {
+      "type": "string",
+      "pattern": "^[1-8]\\.[0-9]{2}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "sections": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "backend_relevance",
+        "where_encountered",
+        "concept_and_motivation",
+        "decision_guidance",
+        "backend_scenario",
+        "example_and_verification",
+        "production_implications",
+        "role_consideration",
+        "key_takeaways"
+      ],
+      "properties": {
+        "backend_relevance": {
+          "$ref": "#/$defs/text"
+        },
+        "where_encountered": {
+          "$ref": "#/$defs/text"
+        },
+        "concept_and_motivation": {
+          "$ref": "#/$defs/text"
+        },
+        "decision_guidance": {
+          "$ref": "#/$defs/text"
+        },
+        "backend_scenario": {
+          "$ref": "#/$defs/text"
+        },
+        "example_and_verification": {
+          "$ref": "#/$defs/text"
+        },
+        "production_implications": {
+          "$ref": "#/$defs/text"
+        },
+        "role_consideration": {
+          "$ref": "#/$defs/text"
+        },
+        "key_takeaways": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "teaching_link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "objective_id",
+        "objective_revision",
+        "section_keys",
+        "scope",
+        "status",
+        "review"
+      ],
+      "properties": {
+        "objective_id": {
+          "$ref": "#/$defs/objective_id"
+        },
+        "objective_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "section_keys": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "backend_relevance",
+              "where_encountered",
+              "concept_and_motivation",
+              "decision_guidance",
+              "backend_scenario",
+              "example_and_verification",
+              "production_implications",
+              "role_consideration",
+              "key_takeaways"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "review": {
+          "$ref": "#/$defs/review"
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "runtime",
+        "command",
+        "date",
+        "result",
+        "observed",
+        "limitations"
+      ],
+      "properties": {
+        "scope": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9./_+-]*$"
+        },
+        "runtime": {
+          "$ref": "#/$defs/text"
+        },
+        "command": {
+          "$ref": "#/$defs/text"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "result": {
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "observed": {
+          "$ref": "#/$defs/text"
+        },
+        "limitations": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^EX-[0-9]{2,3}$"
+        },
+        "kind": {
+          "enum": [
+            "worked_reasoning",
+            "illustrative_fragment",
+            "executable"
+          ]
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "artifact": {
+          "$ref": "#/$defs/text"
+        },
+        "artifact_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "execution_scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/run"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "executable"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "artifact",
+              "artifact_sha256",
+              "execution_scope",
+              "runs"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "artifact"
+                  ]
+                },
+                {
+                  "required": [
+                    "artifact_sha256"
+                  ]
+                },
+                {
+                  "required": [
+                    "execution_scope"
+                  ]
+                },
+                {
+                  "required": [
+                    "runs"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}
