@@ -29,7 +29,9 @@
 - [x] 2026-12-19: [Conditional M01 development acceptance](milestones/M01-validated-content-pilot.md#conditional-development-acceptance--2026-12-19); M02 module-sized draft authoring and M05-D01 definition authorized, D04–D06 still open.
 - [ ] M01-D06: Complete pilot review pack and obtain explicit full owner acceptance before M02 acceptance/release.
 
-## M02 — Minimum Viable Learning Product (draft development authorized)
+## M02 — Minimum Viable Learning Product (authoring paused; incomplete)
+
+- [x] 2026-12-19: [Owner reviewed current content and prioritized platform development](decisions/DEC-2026-12-19-platform-first.md). Preserve the two-module snapshot for development testing; pause new content batches until the portal is validated. Calibration and release gates remain open.
 
 - [x] Module 1.02 [draft source/objective inventory](objectives/LO-1.02.md): 31 source clauses, 34 draft objectives; initially zero mappings, review pending.
 - [x] Owner approved draft direction; first lock/condition card batch: six rich draft cards and 7/34 provisional mappings (formal reviews still open).
@@ -62,7 +64,9 @@
 - [ ] Calibrate Senior, Staff and Principal mock interview loops and evidence-linked gaps.
 - [ ] Verify independent supplemental coverage and export QA for print/PDF, Anki and interoperable JSON; accept complete content release (requires M03).
 
-## M05 — Subscription Learning Platform MVP (definition authorized in parallel with M02)
+## M05 — Subscription Learning Platform MVP (current priority; D01 build gate open)
+
+- [x] Record two-module platform-test scope and [prioritized delivery sequence](decisions/DEC-2026-12-19-platform-first.md); no commercial release or production draft publish.
 
 - [x] Record owner-approved [portal technology direction](PLATFORM-DIRECTION-001.md) (planning only; no D01/build acceptance).
 - [x] M05-D01: prepare [draft MVP platform implementation specification](../specifications/platform/PLAT-IMPL-SPEC-2026-001.md) (definition kickoff; not a build approval).

@@ -4,13 +4,15 @@
 |---|---|
 | Milestone | M02 |
 | Specification revision | 1.3 |
-| Status | In progress — conditional development authorized; release blocked until full M01 acceptance |
+| Status | Authoring paused at two-module checkpoint; release blocked until full M01 acceptance |
 | Dependencies | M01 conditional development acceptance for draft work; full D04–D06 acceptance before M02 acceptance/release |
 | Owner | Zaratech product owner |
 | Target date | Not committed |
 | Governing plan | MILESTONE-PLAN-001, PRODUCT-SPEC-001 stage B |
 
 ## 1. Outcome
+
+**2026-12-19 priority update:** [owner platform-first decision](../decisions/DEC-2026-12-19-platform-first.md) pauses new M02 batches at the current 1.01/partial 1.02 snapshot while prioritizing M05 development and testing. Completion criteria and mandatory reviews are unchanged. Resume remaining objectives/modules after portal validation, incorporating feedback.
 
 First usable, content-first release: a learner can independently prepare for concurrency and asynchronous-programming interviews through an eight-module learning pack. This is the first major content release, not the complete syllabus and not a requirement to build a web application. After conditional M01 development acceptance, M05-D01 can proceed independently alongside M02; the approved first-pillar content release is one of two acceptance dependencies for M05-EA paid early access. Coordinate the versioned release contract with M05 without imposing platform dependencies on offline pack acceptance.
 

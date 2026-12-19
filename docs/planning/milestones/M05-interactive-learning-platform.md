@@ -4,13 +4,15 @@
 |---|---|
 | Milestone | M05 |
 | Specification revision | 1.3 |
-| Status | Definition authorized — M05-D01 in progress; separate build and early-access go/no-go decisions pending |
+| Status | Current priority — M05-D01 in progress; separate build and early-access go/no-go decisions pending |
 | Dependencies | Conditional M01 development acceptance for D01; D01 approved for build; full M01 + M02 + M05 MVP accepted and commercial/production go/no-go for paid early access (M05-EA) |
 | Owner | Zaratech product owner |
 | Target date | Not committed |
 | Governing plan | MILESTONE-PLAN-001, PRODUCT-SPEC-001 stage D |
 
 ## 1. Outcome
+
+**2026-12-19 priority update:** [owner platform-first decision](../decisions/DEC-2026-12-19-platform-first.md) pauses further M02 authoring and prioritizes M05 through MVP validation with the two-module development-test snapshot. D01 definition/build and eligible-release acceptance requirements are unchanged; actual draft fixtures are confined to isolated non-production development testing.
 
 Provide the browser-based, subscription-capable learning portal for Senior, Staff and Principal candidates. It consumes canonical approved releases and stores private practice evidence separately. The owner agreed on 2026-12-19 to begin M05 definition under conditional M01 development acceptance, parallel to M02, with implementation subject to D01. The goal is a usable, well-designed, flexible and scalable MVP, not perfection or premature infrastructure. An MVP may be demonstrated against approved partial content; a paid early-access release requires accepted M02 and M05, production readiness and a separate scoped go/no-go. Full launch still depends on the complete programme.
 

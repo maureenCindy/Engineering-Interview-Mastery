@@ -17,6 +17,8 @@ Organize delivery into usable, independently verifiable product outcomes, not do
 
 The product owner approved the original structure on 2026-12-18 and agreed to the revised parallel subscription-platform direction on 2026-12-19. The owner subsequently accepted M01 conditionally for MVP development on 2026-12-19; D04–D06 remain open until evidence and approvals are recorded. Stable milestone IDs and content quality/release gates remain intact; only the development entry gate changes. Approval is for planning and scope direction; it does not mark technical reviews, future deliverables, market validation, licensing, architecture, hosting, pricing or launch complete.
 
+**Sequencing update (2026-12-19):** [owner platform-first decision](decisions/DEC-2026-12-19-platform-first.md). Freeze further M02 authoring while M05 is prioritized through validation; use the existing 1.01 and partial 1.02 snapshot for isolated development testing. This does not change milestone deliverables, the D01 build approval requirement, or full content or paid-release gates.
+
 ## 2. Milestone register
 
 | ID | Milestone | Status at adoption | Outcome / exit gate |
