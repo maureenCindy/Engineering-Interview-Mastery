@@ -7,3 +7,13 @@ __pycache__/
 candidate-responses/
 review-history/
 exports/generated/
+
+# Application-local build outputs and generated development data
+**/.gradle/
+**/.kotlin/
+**/build/
+**/node_modules/
+**/dist/
+**/playwright-report/
+**/test-results/
+apps/api/generated/

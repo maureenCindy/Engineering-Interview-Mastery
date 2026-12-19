@@ -1,0 +1,27 @@
+context:
+  initializer:
+    classes: com.zaratech.eim.platform.DevelopmentBoundary
+server:
+  address: 127.0.0.1
+  port: 8080
+  servlet:
+    session:
+      timeout: 15m
+      cookie:
+        http-only: true
+        same-site: strict
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-exception: false
+spring:
+  application:
+    name: engineering-interview-mastery
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
