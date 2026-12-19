@@ -169,7 +169,7 @@ Measure learner task success, ability to explain reasoning on fresh variants, us
 | Decision | Required before |
 |---|---|
 | Product-owner approval of the four product documents recorded 2026-12-18; calibration trial design remains open | A completion |
-| Which reviewed modules are bundled in first early access; supported formats and distribution/license | B release |
+| First-pillar bundle manifest, supported portable formats and distribution/license (first paid portal scope is Pillar 1) | B release |
 | Expanded scope and schemas for supplements and integrated mappings; release manifest/export format | C claim or cross-module mapping credit |
 | Platform build-versus-buy, UI, supported runtimes, stack and architecture, authentication/data policy, operating targets | D implementation |
 | Subscription plans/pricing/currency, provider, brand/domain, billing/tax/refund/cancellation and applicable obligations, licensing, support | Paid early access activation |

@@ -6,6 +6,7 @@
 
 - [x] Record and approve VISION-001, PERSONAS-001, PRODUCT-SPEC-001 and CONTENT-STRATEGY-001 v1.0.
 - [x] Record product-owner approval dated 2026-12-18; approve the milestone structure.
+- [x] 2026-12-19: owner agreed to parallel content and subscription web portal after M01; revised product requirements and milestone plan v1.1. Existing M01 gates unchanged.
 
 ## M01 — Validated Content Pilot (active)
 
@@ -51,15 +52,17 @@
 - [ ] Calibrate Senior, Staff and Principal mock interview loops and evidence-linked gaps.
 - [ ] Verify independent supplemental coverage and export QA for print/PDF, Anki and interoperable JSON; accept complete content release (requires M03).
 
-## M05 — Interactive Learning Platform MVP (conditional; may overlap M03/M04 after M02)
+## M05 — Subscription Learning Platform MVP (parallel with M02 after M01 acceptance)
 
-- [ ] Approve platform investment/go-no-go and separate implementation/architecture, privacy/security, accessibility and operations specifications.
-- [ ] Build and validate canonical content ingestion and candidate learning journeys, private data safeguards and MVP operational checks.
-- [ ] Accept MVP with exact content scope and known limitations.
+- [ ] M01 acceptance, then M05-D01: approve platform definition, UX, investment/build go/no-go, implementation/architecture, identity/billing/entitlement, privacy/security, accessibility and operations specifications.
+- [ ] Build and validate canonical content publishing/ingestion and candidate learning journeys, private data safeguards and MVP operational checks.
+- [ ] M05-D07: accounts, subscription checkout/lifecycle, entitlement enforcement and billing/self-service/security checks in sandbox.
+- [ ] M05-D06: accept MVP with exact content scope and known limitations (may use approved partial content; no paid access).
+- [ ] M05-EA: M02 first pillar + M05 MVP accepted, scoped production/commercial/license/terms/payment readiness and explicit early-access go/no-go. Only then enable paid subscriptions. M03/M04 may proceed independently; no full-syllabus claim.
 
 ## M06 — Production and Commercial Launch
 
-- [ ] Complete M03/M04/M05 acceptance gates and full product end-to-end QA.
+- [ ] Complete M03/M04/M05 acceptance gates and full product end-to-end QA; review early-access evidence or recorded deferral.
 - [ ] Approve licensing, commercial decision, production deployment/security/privacy/accessibility, operations and maintenance/support.
 - [ ] Record launch go/no-go and release decision.
 

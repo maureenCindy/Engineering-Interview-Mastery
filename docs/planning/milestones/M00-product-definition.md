@@ -32,6 +32,6 @@ An agreed product definition for Engineering Interview Mastery: target experienc
 
 ## 4. Acceptance and boundaries
 
-The owner's approval of the four documents dated 2026-12-18 is the milestone acceptance decision. The associated Git revisions serve as the durable approval record. The persona and market assumptions remain hypotheses; this is not market validation, pilot technical/editorial approval, a platform build authorization, a licensing decision or a commercial launch decision.
+The owner's approval of the four documents dated 2026-12-18 is the milestone acceptance decision. The associated Git revisions serve as the durable approval record (the links above now navigate to maintained documents, not necessarily the historical v1.0 bytes). The 2026-12-19 owner-agreed subscription-platform direction is recorded in later revision 1.1 of the vision, product requirements, content strategy and milestone plan; M00 remains accepted. The persona and market assumptions remain hypotheses; this is not market validation, pilot technical/editorial approval, a platform build authorization, a licensing decision or a commercial launch decision.
 
 **Next:** [M01](M01-validated-content-pilot.md) remains in progress until its independent evidence and acceptance conditions are satisfied.

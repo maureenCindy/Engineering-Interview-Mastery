@@ -3,24 +3,25 @@
 | Field | Value |
 |---|---|
 | Milestone | M05 |
-| Specification revision | 1.0 |
-| Status | Planned — separate platform go/no-go required |
-| Dependencies | M02 accepted and separate product/architecture/privacy/operating-cost decision |
+| Specification revision | 1.1 |
+| Status | Planned — M01 acceptance required; separate build and early-access go/no-go decisions pending |
+| Dependencies | M01 accepted for D01; D01 approved for build; M02 + M05 MVP accepted and commercial/production go/no-go for paid early access (M05-EA) |
 | Owner | Zaratech product owner |
 | Target date | Not committed |
 | Governing plan | MILESTONE-PLAN-001, PRODUCT-SPEC-001 stage D |
 
 ## 1. Outcome
 
-Provide a usable digital, role-calibrated learning experience that consumes canonical approved content releases and stores private practice evidence separately. M05 may run in parallel with M03/M04 only after M02 feedback and explicit authorization of a platform build. A scoped MVP can use reviewed partial content; it must disclose the included scope. Full launch still depends on the complete programme.
+Provide the browser-based, subscription-capable learning portal for Senior, Staff and Principal candidates. It consumes canonical approved releases and stores private practice evidence separately. The owner agreed on 2026-12-19 to begin M05 definition after M01 acceptance, parallel to M02, with implementation subject to D01. An MVP may be demonstrated against approved partial content; a paid early-access release requires accepted M02 and M05, production readiness and a separate scoped go/no-go. Full launch still depends on the complete programme.
 
-The approved milestone is a product target, not authorization to implement a particular stack, provider, authentication/data model or deployment. First validate demand, delivery preferences, build-versus-buy, cost, privacy/security and support.
+The approved milestone is a product target, not authorization to implement a particular stack, payment provider, authentication/data model or deployment. First use M01 and prospective learner evidence for demand, delivery preferences, build-versus-buy, cost, privacy/security and support. Incorporate M02 feedback as it arrives; revisit the business case if evidence changes.
 
 ## 2. Candidate MVP capabilities
 
 | Capability | Required user-facing outcome |
 |---|---|
-| Candidate onboarding and target role | Choose Senior/Staff/Principal, preparation preferences, change target; do not infer level from title. |
+| Account, onboarding and target role | Register/sign in/recover, choose Senior/Staff/Principal, set preparation preferences, change target; do not infer level from title. |
+| Subscription offer and self-service | Understand published scope, price/terms, subscribe via the approved provider, see access state and manage renewal/cancellation/billing support; secure server-side entitlement checks. |
 | Learning plan and curriculum navigation | Find modules, objectives, prerequisites, card versions/types and relevant references. Select scope and pace. |
 | Interactive flashcards and spaced repetition | Attempt before reveal, see concise and rich answers; bookmarks, due/review schedule and revision-aware re-learning. |
 | Private STAR story workspace | Draft authentic experience with prompts and evidence/reflection; control export/deletion and any expressly approved sharing. |
@@ -28,28 +29,47 @@ The approved milestone is a product target, not authorization to implement a par
 | Mock interview practice | Representative time-boxed loops, session feedback and next steps; honest evidence and uncertainty. |
 | Progress and competency evidence reporting | Distinct personal study progress, observed evidence by dimension/role scope and content coverage with exact status/denominators. No invented or averaged job-level score. |
 | Private learner records and content ingestion | Approved release manifest, identity/revision persistence; authorization, private-by-default evidence, deletion/export, rollback and retired revision behavior. |
+| Governed publishing (operator) | Preview/validate/publish/rollback an approved canonical release with attribution and audit; never bypass review or create a second answer bank. |
 
 ## 3. Deliverables and gates
 
 | ID | Deliverable | Acceptance evidence |
 |---|---|---|
-| M05-D01 | Platform go/no-go and implementation specification | Evaluate M02 learner feedback, alternatives/cost, scope/operating targets and technology choices. Product owner explicitly accepts business case and architecture, privacy/data handling, identity, accessibility, support and deployment plans before development. Record ADRs. |
-| M05-D02 | Canonical release consumption | Validated ingestion of eligible versioned releases, malformed content rejection, release scope/coverage visible, update/rollback while preserving attempt revision links. No competing editable answer bank. |
-| M05-D03 | Core interactive learning journeys | Implement and verify PRODUCT-SPEC-001 stage D (EIM-FR-013–018, EIM-CR-009 and applicable NFRs) plus delivered content behaviors. Representative learners complete onboarding, navigation, spaced review, a private story and practical/mock session, receive actionable evidence-linked next steps. |
+| M05-D01 | Platform go/no-go and implementation specification | Use M01 calibration, representative learner/demand evidence, alternatives/cost, scope/operating targets and technology choices; reassess with M02 feedback. Owner accepts business case, platform spec/UX, architecture, identity, billing/payment lifecycle and access policy, publishing contract, privacy/data handling, security, accessibility, support and deployment plans before development. Record ADRs; commercial terms and paid activation remain separately gated. |
+| M05-D02 | Canonical release consumption | Validated ingestion of eligible versioned releases, malformed content rejection, release scope/coverage visible, authorized publisher preview/publish/rollback with attribution and scope visibility while preserving attempt revision links; reject draft/stale/invalid releases. Implement EIM-CR-009–010; no competing editable answer bank. |
+| M05-D03 | Core interactive learning journeys | Implement and verify PRODUCT-SPEC-001 stage D (EIM-FR-013–018, EIM-CR-009–010 and applicable NFRs) plus delivered content behaviors. Representative learners complete onboarding, navigation, spaced review, a private story and practical/mock session, receive actionable evidence-linked next steps. |
 | M05-D04 | Private state and application security | Approved account/data policy, least privilege and access isolation, optional sharing only when explicitly authorized, export/delete/revocation, secure transport/storage, documented retention/backup controls. Test separate learners' isolation using synthetic data; never commit real stories or scores. |
 | M05-D05 | Usability, accessibility and operational MVP QA | Responsive and keyboard-usable journeys, readable statuses, assistive technology checks, tested agreed performance/service and recovery targets, deployment/monitoring/error handling and dependency/service cost review. Numerical budgets chosen in implementation spec from evidence, not invented. |
-| M05-D06 | Acceptance with disclosed content scope | Manifest/revisions, QA and trial evidence, known omitted modules/feature limits, deployment and rollback plan, product owner decision. A platform MVP with partial reviewed content does not claim M03/M04 completion. |
+| M05-D06 | Acceptance with disclosed content scope | D01–D05 and D07 complete, manifest/revisions, QA and trial evidence, known omitted modules/feature limits, deployment and rollback plan, product owner decision. May use approved partial content and sandbox billing; does not authorize live charges or claim M03/M04 completion. |
+| M05-D07 | Subscription and entitlement implementation | Implement EIM-FR-019–022. Approved provider integration, account/billing self-service, verified payment events/reconciliation/idempotency, subscription state/renewal/failure/cancellation/expiry, server-side access enforcement and learner data rights after lapse. Test sandbox success, failure, repeated/out-of-order events, unauthorized direct API access and recovery using synthetic data. No raw payment-card data or live payments before M05-EA. |
+
+D06 is the MVP acceptance gate and follows D07; existing deliverable IDs are preserved.
+
+### M05-EA — Scoped paid early-access release checkpoint
+
+This is a separate launch decision, not a requirement for M05 MVP acceptance or an indication that M03/M04 or M06 is complete.
+
+- [ ] M02 accepted: all eight Pillar 1 modules complete and reviewed, first-pillar manifest/release, scoped practical/STAR/design/mock exercises and learner feedback.
+- [ ] M05 MVP accepted; production deployment consumes the accepted M02 release, with end-to-end learner, publisher and subscription journey checks.
+- [ ] Publish truthful offer and scope: only Concurrency & Multithreading initially (Java/Kotlin/JVM focus, missing pillars and supplemental tracks explicit); no guaranteed job or 100% full-syllabus claim.
+- [ ] Approve plan/pricing/currency, renewal/cancellation/refund/support policy, payment provider, licensing/distribution and authority to sell; verify relevant commercial, privacy, payment, consumer and tax obligations for selected markets before activation. No specific legal or provider decision assumed.
+- [ ] Confirm production security/accessibility/privacy, checkout and billing reconciliation, entitlement enforcement, monitoring, recovery, support, incident and rollback readiness. Record authorized provider production checks and controlled release plan before allowing real customer charges.
+- [ ] Record release/manifest revision, consent-aware feedback plan, activation/conversion/retention/churn/support and learner usefulness measures (no invented targets/results), owner/date and explicit go/no-go. If no-go, keep billing disabled; M03/M04 continue.
+- [ ] Publish further reviewed content only with scoped release QA, truthful subscription offer updates and appropriate communication; full launch still M06.
+
+Public source code/content is not a paywall. Existing GitHub visibility is unchanged; distinguish paid hosted study features and maintained service from freely visible material. Decide license/IP and distribution strategy before launch; no implied exclusivity.
 
 ## 4. Definition of done
 
-- [ ] M02 accepted; separate platform investment, scope, architecture, security/privacy, accessibility and operating targets approved.
+- [ ] M01 accepted; separate platform investment, scope, architecture, security/privacy, accessibility and operating targets approved (D01).
 - [ ] Selected approved content release is consumable with stable IDs/revisions, tested upgrade/rollback and release scope disclosed.
 - [ ] All required candidate MVP journeys pass representative acceptance checks, with private data isolated and correct study/evidence/coverage semantics.
 - [ ] Application security/privacy, accessibility, usability and agreed operational criteria validated; no release-blocking defects.
+- [ ] D07 subscription/account/access flows pass sandbox and security acceptance; production billing disabled until M05-EA.
 - [ ] Product owner accepts platform MVP, including costs, supported formats/devices and gaps. Record decision and version.
 
 ## 5. Deferred or excluded
 
-AI interview coach, speech capture, social features, employer dashboards, enterprise assessment integration, payments/subscription mechanisms and automated hiring recommendations are not assumed in M05. Optional coaching or explicit sharing requires its own approved policy; organization access and AI evaluation require separate specifications. M05 does not authorize an external commercial release.
+AI interview coach, speech capture, advanced competency analytics, adaptive recommendations, social features, employer dashboards, enterprise assessment integration and automated hiring recommendations are not assumed in M05. Basic progress, evidence-linked gaps and study guidance remain MVP scope. Subscription capability is included; specific prices, providers and activation are open until approved. Optional coaching or explicit sharing requires its own approved policy; organization access and AI evaluation require separate specifications. M05 MVP acceptance alone does not authorize an external commercial release; M05-EA requires the separate gate above.
 
 Acceptance pending. See [M02](M02-minimum-viable-learning-product.md), [Product requirements](../../specifications/PRODUCT-SPEC-001.md), [Product vision](../../product/VISION-001.md).

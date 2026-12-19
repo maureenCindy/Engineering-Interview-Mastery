@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Milestone | M02 |
-| Specification revision | 1.0 |
+| Specification revision | 1.1 |
 | Status | Planned — blocked by M01 |
 | Dependencies | M01 accepted |
 | Owner | Zaratech product owner |
@@ -12,7 +12,7 @@
 
 ## 1. Outcome
 
-First usable, content-first release: a learner can independently prepare for concurrency and asynchronous-programming interviews through an eight-module learning pack. This is the first major product release, not the complete syllabus and not a requirement to build a web application.
+First usable, content-first release: a learner can independently prepare for concurrency and asynchronous-programming interviews through an eight-module learning pack. This is the first major content release, not the complete syllabus and not a requirement to build a web application. After M01 acceptance, M05 can proceed independently alongside M02; the approved first-pillar content release is one of two acceptance dependencies for M05-EA paid early access. Coordinate the versioned release contract with M05 without imposing platform dependencies on offline pack acceptance.
 
 ## 2. Scope
 
@@ -49,12 +49,12 @@ Pillar 1 (modules 1.01–1.08) of frozen SYLLABUS-001 v1.0. Reuse accepted M01 a
 - [ ] Study guide, STAR practice, design case and representative mock loops are usable without a platform.
 - [ ] Manifest, selected export/learning format and packaging reproducibility validated; explicit partial-scope disclosure and no unresolved blocking technical/privacy/IP findings.
 - [ ] Licensing/distribution decision explicitly approved before distribution; product owner records a scoped release decision.
-- [ ] Learner feedback and calibrated effort/quality findings recorded; revised delivery estimates and go/no-go recommendation for interactive platform exploration.
+- [ ] Learner feedback and calibrated effort/quality findings recorded; revised content delivery estimates and findings communicated to the parallel M05 business/UX review and paid early-access decision.
 
 Full-baseline strict release validation will still fail; never claim complete syllabus coverage. The remaining 60 modules belong to M03.
 
 ## 6. Out of scope and sign-off
 
-No obligation to build accounts, payment, an AI coach or custom platform. No commitment to pricing or a date. Acceptance pending: record release revision, approved pack scope/coverage evidence, QA, learner feedback, license decision, chosen delivery format, accepted limits and product owner decision.
+No M02 obligation to build accounts, payments, an AI coach or custom platform; subscriptions and portal features belong to M05. M02 acceptance alone never authorizes paid portal access. No commitment to pricing or a date. Acceptance pending: record release revision, approved pack scope/coverage evidence, QA, learner feedback, license decision, chosen delivery format, accepted limits and product owner decision.
 
 References: [Product requirements](../../specifications/PRODUCT-SPEC-001.md), [Content strategy](../CONTENT-STRATEGY-001.md), [Coverage rules](../COVERAGE-001.md), [previous milestone](M01-validated-content-pilot.md).
