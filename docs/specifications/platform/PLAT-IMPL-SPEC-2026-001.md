@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | MVP direction accepted; consolidated D01 build specification prepared for review — no build approval |
+| Status | Definition history; consolidated D01 build specification approved for non-commercial development |
 | Revision | 0.3 |
 | Date | 2026-12-19 |
 | Owner | Zaratech |
@@ -10,7 +10,7 @@
 | Governing requirements | [PRODUCT-SPEC-001 v1.3](../PRODUCT-SPEC-001.md), [M05](../../planning/milestones/M05-interactive-learning-platform.md), [PLATFORM-DIRECTION-001](../../planning/PLATFORM-DIRECTION-001.md) |
 | Entry decision | [Conditional M01 development acceptance](../../planning/milestones/M01-validated-content-pilot.md#conditional-development-acceptance--2026-12-19) |
 
-**Next review:** [PLAT-BUILD-2026-001](PLAT-BUILD-2026-001.md) consolidates the build decisions and tasks after the platform-first checkpoint (including confirmed South African merchant direction and Paystack sandbox recommendation). It is proposed for explicit non-commercial development go/no-go. The prior sections below document the definition history; the build package refines their implementation choices on approval.
+**Next review:** [PLAT-BUILD-2026-001](PLAT-BUILD-2026-001.md) consolidates the build decisions and tasks after the platform-first checkpoint (including confirmed South African merchant direction and Paystack sandbox recommendation). It was accepted for isolated non-commercial development on 2026-12-19. The prior sections below document the definition history; the build package refines their implementation choices on approval.
 
 ## 1. Product slice and scope
 

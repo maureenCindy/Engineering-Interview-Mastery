@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed, for M05-D01 approval |
+| Status | Accepted for isolated non-commercial development (M05-D01, 2026-12-19); compatibility proof pending |
 | Date | 2026-12-19 |
 | Owning spec | [PLAT-BUILD-2026-001](../specifications/platform/PLAT-BUILD-2026-001.md) |
 | Context | [Approved technology direction](../planning/PLATFORM-DIRECTION-001.md), platform-first development decision |

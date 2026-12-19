@@ -2,15 +2,15 @@
 
 | Field | Value |
 |---|---|
-| Revision | 1.0 candidate |
-| Status | Ready for owner review and explicit **non-commercial development go/no-go**; no implementation acceptance |
+| Revision | 1.0 |
+| Status | Owner-approved for isolated non-commercial development; no implementation acceptance |
 | Date | 2026-12-19 |
 | Owner | Zaratech |
 | Milestone | M05-D01; governs implementation of D02–D07 |
 | Inputs | [Product requirements](../PRODUCT-SPEC-001.md), [platform direction](../../planning/PLATFORM-DIRECTION-001.md), [implementation specification](PLAT-IMPL-SPEC-2026-001.md), [logical model](PLAT-DATA-MODEL-2026-001.md), [platform-first checkpoint](../../planning/decisions/DEC-2026-12-19-platform-first.md) |
 | Decision record | [ADR-001 — MVP architecture](../../adr/ADR-001-mvp-platform-architecture.md) |
 
-This is the consolidated implementation decision and task package. It refines the earlier logical proposals (not the syllabus or product requirements). The proposed decisions apply when the owner explicitly accepts them. Do not start P01 until the development go/no-go is recorded. No production deployment, payment activation, technical/content review or full M05 acceptance is implied.
+This is the consolidated implementation decision and task package. It refines the earlier logical proposals (not the syllabus or product requirements). The owner approved the build package on 2026-12-19; P01 may proceed within the recorded non-commercial scope. No production deployment, payment activation, technical/content review or full M05 acceptance is implied.
 
 ## 1. Outcome, investment rationale and scope
 
@@ -71,7 +71,7 @@ Navigation:
 | Account & Billing | OIDC account manage/logout/recovery, actual subscription state/paid-through and access explanation, hosted management/verified checkout, own data export/delete and support. Retain account/data-rights operations even after lapse. |
 | Publishing | Show release ID/source commit/digest/approval/scope/gaps before action, current pointer/version, reason, conflict/revoke/rollback states and audit. Preview imports excluded from learner browse; no editing of answer text or approval metadata. |
 
-Keyboard and screen reader: visible focus, skip navigation, labelled controls, logical headings, dialog focus return, live status/error messages, reduced motion, no mandatory timed response, semantic tables and textual equivalents for essential diagrams. Use [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/) as target, not claim conformance from tool alone. Mobile 360 px/desktop 1280 px and 200% zoom are initial test viewports; include 320 CSS px reflow and basic iOS Safari/Android Chrome checks on supported devices before acceptance. UI design is functional and responsive, not final brand design.
+Keyboard and screen reader: visible focus, skip navigation, labelled controls, logical headings, dialog focus return, live status/error messages, reduced motion, no mandatory timed response, semantic tables and textual equivalents for essential diagrams. Use [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/) as target, not claim conformance from tool alone. Owner explicitly confirmed mobile and desktop friendliness as a core requirement. Mobile 360 px/desktop 1280 px and 200% zoom are initial test viewports; include 320 CSS px reflow and basic iOS Safari/Android Chrome checks on supported devices before acceptance. UI design is functional and responsive, not final brand design.
 
 ## 4. API and persistence contract
 
@@ -193,14 +193,14 @@ Each task below is a focused reviewable commit or PR. Tests included alongside t
 
 P01.1 establishes actual evidence; run repo validators and existing content tests each change affecting the content importer. Add JUnit/Postgres Testcontainers integration, unit tests for scheduler/access, Vitest/React Testing Library for interaction and Playwright for end-to-end. Avoid claim of runtime proof until tests actually run. No skipping D06's approved partial content requirement using fixture results.
 
-## 10. D01 decision requested
+## 10. D01 development decision (2026-12-19)
 
-Approve **this limited non-commercial development investment** (P01–P05 task plan, subject to actual tooling proof and small commits), the logical model refinements and ADR-001. It authorizes isolated local/CI test work, not production login, release publication, spending, live payments, or real user data. Resolve test provider access before D07 and agree hosting/retention/cost and measured budgets before shared testing/MVP acceptance as applicable. M05-D01 status remains not accepted until affirmative owner decision; note that current workspace lacks required runtime/build/container tools, and a real full-stack build is therefore not yet proven. Actual M01 calibration and eligible release approval remain required before M05 acceptance. If owner does not approve, revise only requested decisions; no scaffold. After approval start P01.1 immediately and keep scope focused.
+Owner approved **this limited non-commercial development investment** (P01–P05 task plan, subject to actual tooling proof and small commits), the logical model refinements and ADR-001. It authorizes isolated local/CI test work, not production login, release publication, spending, live payments, or real user data. Resolve test provider access before D07 and agree hosting/retention/cost and measured budgets before shared testing/MVP acceptance as applicable. The owner responded “Approved” to the explicit M05-D01 development approval request against remote commit `5f8ab286d48102125e7441a6557f3387d1bb1e78`. Current workspace toolchain proof remains outstanding. Actual M01 calibration and eligible release approval remain required before M05 acceptance. Begin P01.1 and keep scope focused; follow the acceptance gates without claiming unexecuted evidence.
 
 | Approval field | Decision |
 |---|---|
-| Owner | Pending explicit approval of this revision |
-| Build go/no-go | Pending |
+| Owner | Approved 2026-12-19 (exact reviewed remote commit above) |
+| Build go/no-go | GO for isolated non-commercial development only |
 | Merchant jurisdiction and sandbox direction | Confirmed South Africa; owner agreed Paystack recommendation; no live approval or credentials |
-| Non-commercial operating plan | Proposed, no spend or real-data processing |
+| Non-commercial operating plan | Accepted, no spend or real-data processing |
 | Full D06 / EA acceptance | Not authorized |

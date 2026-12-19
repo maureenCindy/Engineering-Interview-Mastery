@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Revision | 1.1 |
-| Status | Product owner approved technology direction; detailed implementation and build authorization pending M05-D01 |
+| Status | Approved technology direction; non-commercial build authorized in consolidated D01 specification |
 | Decision date | 2026-12-19 |
 | Owner | Zaratech |
 | Milestone | M05-D01 |

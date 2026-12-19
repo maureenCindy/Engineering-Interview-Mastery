@@ -64,7 +64,7 @@
 - [ ] Calibrate Senior, Staff and Principal mock interview loops and evidence-linked gaps.
 - [ ] Verify independent supplemental coverage and export QA for print/PDF, Anki and interoperable JSON; accept complete content release (requires M03).
 
-## M05 — Subscription Learning Platform MVP (current priority; D01 build gate open)
+## M05 — Subscription Learning Platform MVP (current priority; development authorized)
 
 - [x] Record two-module platform-test scope and [prioritized delivery sequence](decisions/DEC-2026-12-19-platform-first.md); no commercial release or production draft publish.
 
@@ -73,7 +73,8 @@
 - [x] Owner approved MVP planning direction; prepared [draft domain and logical data model](../specifications/platform/PLAT-DATA-MODEL-2026-001.md) for review.
 - [x] Include notes reader/search, contextual note/practice navigation, release-pinned teaching links and assisted-study semantics in MVP design.
 - [x] M05-D01: prepared [consolidated build specification](../specifications/platform/PLAT-BUILD-2026-001.md) and [ADR-001](../adr/ADR-001-mvp-platform-architecture.md); owner confirmed South Africa merchant jurisdiction and Paystack test-mode direction. Actual stack build/toolchain, provider sandbox account and content release remain unverified.
-- [ ] Under conditional M01 development acceptance, M05-D01: review and approve platform definition, UX, investment/build go/no-go, implementation/architecture, identity/billing/entitlement, privacy/security, accessibility and operations specifications.
+- [x] Owner approved the M05-D01 build package for isolated non-commercial development on 2026-12-19; mobile and desktop friendliness explicitly required. No full MVP or commercial acceptance.
+- [ ] P01.1: actual frontend/backend compile, tests and locked toolchain proof; record environment limitations.
 - [ ] Build and validate canonical content publishing/ingestion and candidate learning journeys, private data safeguards and MVP operational checks.
 - [ ] M05-D07: accounts, subscription checkout/lifecycle, entitlement enforcement and billing/self-service/security checks in sandbox.
 - [ ] M05-D06: accept MVP with exact content scope and known limitations (may use approved partial content; no paid access).

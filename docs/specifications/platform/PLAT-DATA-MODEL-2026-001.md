@@ -2,14 +2,14 @@
 
 | Field | Value |
 |---|---|
-| Status | Draft for owner review — no migration, implementation or D01 build approval |
+| Status | Logical model accepted as refined by consolidated build specification; physical migrations not yet implemented |
 | Revision | 0.2 |
 | Date | 2026-12-19 |
 | Owning spec | [PLAT-IMPL-SPEC-2026-001](PLAT-IMPL-SPEC-2026-001.md) |
 | Milestone | M05-D01; supports M05-D02–D07 |
 | Governing contracts | [PRODUCT-SPEC-001 v1.3](../PRODUCT-SPEC-001.md), [COMPETENCY-001](../../framework/COMPETENCY-001.md), [COVERAGE-001](../../planning/COVERAGE-001.md) |
 
-See the [consolidated build specification](PLAT-BUILD-2026-001.md) for proposed exact session/item state, ownership, payment facts and scheduler/ingestion refinements. Approve both together; the logical model remains under review, no migrations approved.
+See the [consolidated build specification](PLAT-BUILD-2026-001.md) for proposed exact session/item state, ownership, payment facts and scheduler/ingestion refinements. The owner approved the refined model for non-commercial development; migration implementation and verification remain outstanding.
 
 ## 1. Design decisions proposed for review
 
