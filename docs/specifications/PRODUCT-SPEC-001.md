@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Status | Approved by product owner |
-| Version | 1.2 |
-| Approval date | 2026-12-19 (delivery direction; prior v1.0 approved 2026-12-18) |
+| Version | 1.3 |
+| Approval date | 2026-12-19 (contextual learning notes direction; prior v1.0 approved 2026-12-18) |
 | Date | 2026-12-19 |
 | Owner | Zaratech |
 | Product | Engineering Interview Mastery |
@@ -14,7 +14,7 @@
 
 Establish the candidate-facing learning and interview preparation product, the content authoring and release capabilities required to support it, and clear stages of delivery. This specification describes what the experience must achieve, not a UI design or implementation architecture.
 
-The initial programme targets experienced backend, platform and distributed-systems individual contributors preparing for Senior, Staff and Principal roles. It provides technical recall, practical implementation, diagnosis and verification, system design, authentic behavioral story practice, and role-calibrated mock interviews. See [VISION-001](../product/VISION-001.md) and [PERSONAS-001](../product/PERSONAS-001.md).
+The initial programme targets experienced backend, platform and distributed-systems individual contributors preparing for Senior, Staff and Principal roles. It provides concise contextual learning notes before technical recall, practical implementation, diagnosis and verification, system design, authentic behavioral story practice, and role-calibrated mock interviews. See [VISION-001](../product/VISION-001.md) and [PERSONAS-001](../product/PERSONAS-001.md).
 
 ## 2. Historical baseline at initial specification (2026-12-18)
 
@@ -38,9 +38,9 @@ Requirements use delivery tags A (calibrate pilot), B (early-access content pack
 | Stage | In scope | Exit criteria |
 |---|---|---|
 | A — Pilot | Module 1.01 inventory and assessments, canonical schemas, source evidence, structural and semantic review, representative trial/calibration, gaps report | Approved coverage plan, pilot denominator/artifacts/mappings and product-owner pilot decision; findings resolved or documented. Conditional development acceptance permits sequential module-sized draft work only; no bulk generation or M02 acceptance/release until full A approval (D04–D06). |
-| B — Scoped early access | Reviewed module packs, representative labs and STAR/system design practice, usable study guide and selected portable delivery format(s) | Only approved content released; exact scope, version and limitations shown. Usability feedback recorded. Licensing/distribution decision completed before distribution. |
-| C — Complete curriculum | All baseline modules, separately inventoried supplemental interview tracks, practical evidence, role-calibrated mock loops, release/export validation | Strict baseline release check passes; reviewed 100% approved objective coverage, plus independent supplemental-track gates, role/dimension and practical gates, export QA. No known blocking findings. |
-| D — Subscription web portal | Personalized learning plan, searchable content, study/review, private evidence/story workspace, exercises and mock interviews, gap reports and progress, account lifecycle, subscription/payment and governed publishing | Separate architecture, privacy/security, accessibility, operating-cost and product-readiness review; demonstrate candidate, publisher and billing journeys and controls. Paid early access requires accepted M02 + M05 MVP and an explicit scoped commercial release decision. |
+| B — Scoped early access | Reviewed module packs with contextual learning notes, representative labs and STAR/system design practice, usable study guide and selected portable delivery format(s) | Only approved content released; exact scope, version and limitations shown. Usability feedback recorded. Licensing/distribution decision completed before distribution. |
+| C — Complete curriculum | All baseline modules with approved learning notes and assessments, separately inventoried supplemental interview tracks, practical evidence, role-calibrated mock loops, release/export validation | Strict baseline release check passes; reviewed 100% approved teaching and assessment objective coverage and contextual card linkage, plus independent supplemental-track gates, role/dimension and practical gates, export QA. No known blocking findings. |
+| D — Subscription web portal | Personalized learning plan, searchable content including contextual notes with bidirectional practice navigation, study/review, private evidence/story workspace, exercises and mock interviews, gap reports and progress, account lifecycle, subscription/payment and governed publishing | Separate architecture, privacy/security, accessibility, operating-cost and product-readiness review; demonstrate candidate, publisher and billing journeys and controls. Paid early access requires accepted M02 + M05 MVP and an explicit scoped commercial release decision. |
 
 ### Out of scope for A/B/C
 
@@ -94,6 +94,8 @@ Each requirement supplies an observable acceptance condition. Delivery format ma
 | EIM-FR-020 | D | Support subscription checkout, verified payment/subscription lifecycle, renewal, failure and cancellation using an approved payment provider. | Test successful and failed checkout, delayed/duplicate/out-of-order events, renewal, cancellation, expiry and reconciliation. Never grant access solely from client-side checkout success; no raw payment-card data handled by the application. Behavior for refunds, grace periods and taxes/receipts is specified before launch. |
 | EIM-FR-021 | D | Enforce subscription entitlements server-side for gated portal features; clearly show access status. | Test active, pending, failed, cancelled and expired states, direct API access and cross-account isolation; approved access-through-period policy enforced. Lapsed access does not silently delete personal learning records or remove account/billing, export and deletion controls. |
 | EIM-FR-022 | D | Provide account/billing self-service and support routes. | Learner can see subscription state, renewal/cancellation and billing history or appropriate provider link, reach support and exercise privacy controls; unavoidable manual escalation and refund process are disclosed. |
+| EIM-FR-023 | B | Provide concise contextual learning notes for every in-scope objective under [LEARNING-NOTES-SPEC-001](LEARNING-NOTES-SPEC-001.md); explain backend relevance, indirect/direct use, boundaries, decisions and realistic examples. Support corresponding note/practice navigation in the selected learning format. | Each released objective is taught across its required scope and independently assessed; reader can locate relevant notes, attempt fresh related questions and explain when to apply or avoid the concept; note and example review evidence recorded. |
+| EIM-FR-024 | D | Provide a responsive, accessible notes reader/search, note-to-practice navigation and contextual consultation from the active flashcard. | Read a note, start linked practice, consult a related eligible note, return to the same card revision/answer and queue position; no unintended reveal, completion or review event. Notes obey entitlement and release eligibility; revoked/unavailable content handled explicitly. |
 
 ## 6. Content and governance functional requirements
 
@@ -109,6 +111,8 @@ Each requirement supplies an observable acceptance condition. Delivery format ma
 | EIM-CR-008 | B | Track release-readiness checks, meaningful technical evidence, reviewed learning coverage and export integrity; preserve original authorship/licensing decisions. | Release checklist includes evidence and decisions, safeguards against confidential or unauthorized material, and known limitations. No silent promotion of prototype content. |
 | EIM-CR-009 | D | Deliver canonical approved content to platform consumption with stable IDs, revision, version, and status; do not maintain a competing answer source. | Ingest validation rejects malformed release, supports publication/rollback and keeps previous private attempts attributable to exact revision; retired content handled explicitly. |
 | EIM-CR-010 | D | Provide governed content management and publishing workflow for authorized operators, using approved canonical release manifests as the only publishing source. | Preview, validate, publish and roll back known releases; reject draft/revoked/stale content, preserve version and audit attribution, and display updated scope. A publisher cannot bypass technical/editorial/mapping approvals or edit a parallel answer bank. |
+| EIM-CR-011 | B | Store versioned contextual learning notes, objective-revision/scope teaching links and actual review/example evidence. Track teaching coverage and assessment coverage independently, plus contextual card linkage, under COVERAGE-001. | Note/schema/link validation and human semantic review: missing/partial scope, invalid/draft/stale/retired links cannot grant credit; complete eligible scoped release has 100% teaching and assessment coverage and contextual card linkage; note reading does not count as assessment evidence. |
+| EIM-CR-012 | D | Include approved exact note revisions and contextual relationships in the same canonical release; no competing editable note repository. | Preview/publish/rollback eligible notes and cards together; reject dangling, stale, draft/revoked or mismatched manifest relationships; enforce same-release, server-side entitled access for navigation/direct lookup. |
 
 ## 7. Data and reporting semantics
 
@@ -116,7 +120,7 @@ These are conceptual records; the actual schema must be designed in a separate i
 
 | Record | Ownership and meaning |
 |---|---|
-| Source baseline/module, objective, card/exercise, indicator, mapping, release manifest | Shared governed content. Stable identities and exact revisions; objective coverage calculated per approved baseline. |
+| Source baseline/module, objective, learning note, teaching link, card/exercise, indicator, assessment mapping, release manifest | Shared governed content. Stable identities and exact revisions; objective coverage calculated per approved baseline. |
 | Personal plan, review state, practice attempt, story, evidence, feedback | Private learner records, outside the shared repository. Link content ID/revision and evidence mode, not merely latest answer text. |
 | Mock session, criterion observation | Applicable dimensions, prompt revision, source of evidence, observed rating or Not observed, gaps and uncertainty; no additive role score. |
 | Candidate-supplied technical artifacts and STAR narratives | Candidate-owned, potentially sensitive. Minimize collection, prevent unsolicited confidential data, require consent for defined sharing. |
@@ -153,12 +157,13 @@ The word **coverage** refers to approved source/objective traceability (see COVE
 | J7 — private platform learner | Given separate authenticated learners, when one writes or deletes a STAR entry or practical record, another cannot access it; export/delete behavior and permissions are independently tested. |
 | J8 — subscription and access | Given an accepted offer, when a learner completes verified checkout, the correct access is granted once; renewal failure, duplicate/out-of-order events, cancellation and expiry follow approved state/entitlement rules; other accounts and draft content stay inaccessible. |
 | J9 — publisher | Given an approved release manifest, when an authorized publisher previews/publishes or rolls it back, learners see the exact scope and revisions; prior attempts remain traceable and an ineligible release is rejected. |
+| J10 — contextual note consultation | Given an eligible released note and linked flashcard, when the learner reads, starts practice, consults notes and returns, the exact question revision, position and reveal state persist; no automatic review or evidence credit. A fresh unaided variant checks understanding separately. |
 
 ## 10. Release gates and outcome measurement
 
 - A: product owner reviews scope, competencies, coverage plan and pilot review pack; actual technical/editorial approval, semantic mapping review and a practical/learner calibration are recorded. Existing structural QA is necessary but not sufficient.
-- B: full M01 D04–D06 accepted; explicit approved scope and license/distribution decision; content/format QA, practical task verification, user-facing limitations, initial feedback and viable production process.
-- C: all baseline release gates plus separate supplemental-track scope and review; complete role/dimension/practical gates, mock-loop calibration, exports and release manifest. Use strict coverage validation plus human semantic approval. No unresolved release-blocking findings.
+- B: approved learning notes, full teaching and assessment coverage for all eight modules, contextual note/card linkage and tested example evidence; full M01 D04–D06 accepted; explicit approved scope and license/distribution decision; content/format QA, practical task verification, user-facing limitations, initial feedback and viable production process.
+- C: 100% approved baseline teaching coverage and contextual card linkage, all assessment baseline release gates plus separate supplemental-track scope and review; complete role/dimension/practical gates, mock-loop calibration, exports and release manifest. Use strict coverage validation plus human semantic approval. No unresolved release-blocking findings.
 - D: approved requirements for account, subscription/payment, content publishing, privacy, security, accessibility, support and operations; learner, billing and publisher journeys, release ingestion and rollback tested. Validate that platform does not introduce divergent content or misleading readiness claims.
 - Paid early access: full M01 D04–D06 accepted, M02 first-pillar content accepted and M05 MVP accepted; exact scope, licensing/distribution, pricing/terms, applicable obligations, billing controls, production/security/privacy/support readiness and product-owner go/no-go separately recorded. No real payment before that gate. Full product remains M06.
 
@@ -180,10 +185,13 @@ Measure learner task success, ability to explain reasoning on fresh variants, us
 
 On 2026-12-19 the product owner agreed to keep M01 content-only and target parallel platform work after M01, including subscriptions, with paid early access conditional on the first pillar and MVP plus commercial release readiness. This revision translates that direction into testable product-level requirements; technical design, detailed commercial policies and go/no-go still need separate review. The M00 approval of v1.0 remains historical. No change to the frozen syllabus, target personas or approved content contracts. Revision 1.2 records the subsequent conditional development decision: keep actual M01 D04–D06 review and all content/paid-release gates; allow only small M02 draft batches and M05-D01 definition now. Keep MVP scope focused and avoid unnecessary infrastructure. No functional requirement has been silently removed.
 
+Revision 1.3 records the product owner's contextual-notes direction: teach engineering in context, introduce EIM-FR-023–024 and EIM-CR-011–012, adapt stage B/D experiences and complete-curriculum coverage. This is not approval of technical schemas, authored notes, example execution, platform build or actual reviewer decisions. M01 D04–D06 and all commercial gates remain open.
+
 ## 13. References
 
 - [Product vision](../product/VISION-001.md)
 - [Target personas](../product/PERSONAS-001.md)
+- [LEARNING-NOTES-SPEC-001](LEARNING-NOTES-SPEC-001.md)
 - [FLASHCARD-SPEC-001](FLASHCARD-SPEC-001.md)
 - [COMPETENCY-001](../framework/COMPETENCY-001.md)
 - [COVERAGE-001](../planning/COVERAGE-001.md)

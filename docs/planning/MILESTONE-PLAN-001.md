@@ -3,11 +3,11 @@
 | Field | Value |
 |---|---|
 | Status | Approved by product owner |
-| Version | 1.2 |
+| Version | 1.3 |
 | Approval date | 2026-12-19 (conditional development decision); v1.1 subscription direction approved 2026-12-19; v1.0 approved 2026-12-18 |
 | Owner | Zaratech |
 | Product | Engineering Interview Mastery |
-| Related | VISION-001 v1.2, PERSONAS-001 v1.0, PRODUCT-SPEC-001 v1.2, CONTENT-STRATEGY-001 v1.2 |
+| Related | VISION-001 v1.3, PERSONAS-001 v1.0, PRODUCT-SPEC-001 v1.3, CONTENT-STRATEGY-001 v1.3 |
 | Source baseline | SYLLABUS-001 v1.0 (frozen) |
 | Delivery dates | Uncommitted — calibrate after M01 and M02 |
 
@@ -23,10 +23,10 @@ The product owner approved the original structure on 2026-12-18 and agreed to th
 |---|---|---|---|
 | [M00](milestones/M00-product-definition.md) | Product Definition | Complete | Four product documents approved by owner and recorded at v1.0. |
 | [M01](milestones/M01-validated-content-pilot.md) | Validated Content Pilot | Conditionally accepted for development; full acceptance pending | Independently reviewed and accepted Module 1.01: approved source/denominator, assessments/mappings, practical evidence and role calibration, 100% approved pilot coverage. |
-| [M02](milestones/M02-minimum-viable-learning-product.md) | Minimum Viable Learning Product | In progress (draft development authorized) | All eight Pillar 1 modules complete, practical/STAR/design/mock practice, study guide and validated scoped learning format, learner feedback and release decision. |
-| [M03](milestones/M03-complete-technical-curriculum.md) | Complete Technical Curriculum | Planned | Seven independently reviewed pillar increments for remaining 60 baseline modules; all 68 complete, 100% approved baseline objective coverage, strict and semantic release gates. |
+| [M02](milestones/M02-minimum-viable-learning-product.md) | Minimum Viable Learning Product | In progress (draft development authorized) | All eight Pillar 1 modules complete, contextual notes and assessments, practical/STAR/design/mock practice, study guide and validated scoped learning format, learner feedback and release decision. |
+| [M03](milestones/M03-complete-technical-curriculum.md) | Complete Technical Curriculum | Planned | Seven independently reviewed pillar increments for remaining 60 baseline modules; all 68 complete, 100% approved baseline teaching and assessment coverage and contextual linkage, strict and semantic release gates. |
 | [M04](milestones/M04-interview-preparation-programme.md) | Complete Interview Preparation Programme | Planned | Agreed supplemental tracks, integrated design/diagnostic/AI-review cases, role-specific mock interviews and validated portable exports; complete content release including M03. |
-| [M05](milestones/M05-interactive-learning-platform.md) | Interactive Learning Platform MVP | Definition authorized; build decision required | Subscription-capable web portal and governed publishing; learning, private records, billing/entitlements and operational MVP checks verified. May overlap M02 after conditional development acceptance. |
+| [M05](milestones/M05-interactive-learning-platform.md) | Interactive Learning Platform MVP | Definition authorized; build decision required | Subscription-capable web portal and governed publishing; contextual notes reader and linked practice, learning, private records, billing/entitlements and operational MVP checks verified. May overlap M02 after conditional development acceptance. |
 | [M06](milestones/M06-production-launch.md) | Production and Commercial Launch | Planned; go/no-go | Complete content + validated platform, licensing, business decision, operational/security/accessibility readiness and approved release. |
 
 The table records the adoption snapshot. The individual milestone specifications are authoritative for their current status, evidence and acceptance checklists; the [roadmap](roadmap.md) is the working checklist and navigation view. Update linked records when a milestone decision changes, rather than inventing completion from a dashboard percentage.
@@ -56,7 +56,7 @@ M05-EA does not gate M03/M04 or M06.
 ```
 
 - M01 has [conditional development acceptance](milestones/M01-validated-content-pilot.md#conditional-development-acceptance--2026-12-19). Authorize small, sequential M02 draft batches and M05-D01 definition, while completing D04–D06. No bulk generation, fake approvals, or release of draft content; material calibration findings require impact review and correction of dependent artifacts. Full M01 acceptance is mandatory before M02 acceptance/release.
-- M02 is the first major usable content release. It requires review of all eight Pillar 1 modules, a one-pillar learning experience, appropriate licensed format and learner feedback. It does not require a hosted app; M05 is its parallel platform workstream. M02 content work and M03 progression need not wait for a platform investment or paid launch.
+- M02 is the first major usable content release. The owner approved contextual notes-first learning on 2026-12-19: all eight modules require notes, including retrofitting 1.01/1.02; M03/M04 extend the relevant scope. M05 includes contextual note reading and navigation without adding a separate milestone. Review note schema/validation, example evidence and actual learner calibration before claiming completion; existing M01 D04–D06 and all build/release gates remain unchanged. It requires review of all eight Pillar 1 modules, a one-pillar learning experience, appropriate licensed format and learner feedback. It does not require a hosted app; M05 is its parallel platform workstream. M02 content work and M03 progression need not wait for a platform investment or paid launch.
 - M03 covers all remaining 60 baseline modules in sub-milestones M03.1–M03.7. M04 work may overlap after M02 and after approval of the relevant supplemental scope and mapping contracts; M04 cannot complete until M03 is accepted.
 - M05 definition (D01) may start **after conditional M01 development acceptance**, concurrently with M02. Implementation requires a separately approved business case, architecture, cost, UX, identity/payment, privacy/security, accessibility and operating plan. Development may use synthetic fixtures or approved partial content, but publishing/acceptance requires eligible approved content and synthetic billing tests; real payment activation and external paid access remain gated. M05 need not await M02 completion to build or accept the MVP.
 - M05-EA is the separate paid early-access go/no-go checkpoint (not a new numbered milestone): full M01 D04–D06, M02 and M05 MVP accepted, exact first-pillar scope/manifest, production and payment/entitlement readiness, pricing/terms and licensing/distribution approved, applicable obligations checked, support and actual release decision recorded. A no-go leaves paid access disabled and does not stop content work. M03/M04 may continue regardless of the early-access decision; M05-EA is not their dependency.

@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Status | Approved by product owner |
-| Version | 1.2 |
-| Approval date | 2026-12-19 (delivery direction; prior v1.0 approved 2026-12-18) |
+| Version | 1.3 |
+| Approval date | 2026-12-19 (contextual learning notes and delivery direction; prior v1.0 approved 2026-12-18) |
 | Date | 2026-12-19 |
 | Owner | Zaratech |
 | Product | Engineering Interview Mastery (working name) |
@@ -42,6 +42,7 @@ Do not equate years of experience, job title or certification with demonstrated 
 | Component | Value | Finished-state evidence |
 |---|---|---|
 | Comprehensive curriculum | A reliable scope and learning map | Frozen baseline, approved objective inventory, prerequisite guidance and explicit supplemental scope. |
+| Contextual learning notes | Learn engineering in context before testing recall | Concise approved notes explain backend relevance, indirect/direct use, decisions, trade-offs, production implications and examples; link to relevant practice. |
 | Technical flashcards | Active recall and concise explanation | Original rich cards with model reasoning, counterexamples, follow-ups, alternative solutions and version-aware source references. |
 | Authentic STAR practice | Ability to communicate genuine experience | Private prompts, evidence and reflection, role-calibrated probes, and guidance for gaps in experience. |
 | Practical engineering exercises | Application and independent verification | Reproducible tasks, expected invariants, failure cases, candidate-owned evidence, reference solutions and limitations. |
@@ -52,7 +53,7 @@ The baseline remains the 68 modules of SYLLABUS-001 v1.0 (eight pillars). Coding
 
 ## 5. Product principles
 
-1. **Evidence over memorization.** Require reasons, limits, counterexamples and appropriate independent verification, not recognition alone.
+1. **Teach engineering in context, not technology in isolation.** Understand where a concept matters, when to apply or avoid it and how to reason about application behaviour before testing recall. **Evidence over memorization.** Require reasons, limits, counterexamples and appropriate independent verification, not recognition alone.
 2. **One body of foundational knowledge, progressively broader scope.** Senior focuses on services/teams; Staff on systems/multiple teams; Principal on strategic and durable portfolio-level mechanisms. These are our anchors, not universal employer titles.
 3. **Authentic experience only.** STAR (Situation, Task, Action, Result) plus our evidence/reflection prompts is used for real experience. Technical and hypothetical prompts use appropriate reasoning frameworks. No fictional candidate outcomes.
 4. **Traceability before scale.** The frozen syllabus, versioned objectives and explicit reviewed mappings govern content completeness. AI may assist authoring, but human review and independent evidence govern correctness.

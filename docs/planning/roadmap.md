@@ -33,9 +33,11 @@
 
 - [x] Module 1.02 [draft source/objective inventory](objectives/LO-1.02.md): 31 source clauses, 34 draft objectives; 0 mappings, review pending.
 - [x] Owner approved draft direction; first lock/condition card batch: six rich draft cards and 7/34 provisional mappings (formal reviews still open).
-- [ ] Review the Module 1.02 inventory and cards, then author/verify remaining focused cards and integrated practical; proceed one module-sized batch at a time and incorporate pilot feedback.
+- [x] Owner accepted contextual learning notes (why/where/when/when not, scenarios, trade-offs, practical examples and production diagnosis); drafted [LEARNING-NOTES-SPEC-001](../specifications/LEARNING-NOTES-SPEC-001.md) and added teaching/linkage gates.
+- [ ] Review the note contract, implement/test separate teaching coverage and note-link validation, pilot 1.01/1.02 note batches and retrofit contextual links for existing cards.
+- [ ] Review the Module 1.02 inventory and cards, then author/verify remaining focused notes-first batches and integrated practical; proceed one module-sized batch at a time and incorporate pilot feedback.
 - [ ] Decompose, author, verify and approve remaining seven concurrency modules (1.02–1.08); full M01 D04–D06 required before M02 acceptance.
-- [ ] Assemble all eight approved modules with practical, STAR, representative design/mock practice and role-based study guide.
+- [ ] Assemble all eight approved modules with 100% teaching and assessment coverage, contextual links, practical, STAR, representative design/mock practice and role-based study guide.
 - [ ] Approve license/scope, validate selected learning format and manifest, trial with learners, resolve blocking findings and accept pack release. Re-estimate effort.
 
 ## M03 — Complete Technical Curriculum
@@ -47,7 +49,7 @@
 - [ ] M03.5: Modules 6.01–6.08, correctness and verification.
 - [ ] M03.6: Modules 7.01–7.08, software architecture and evolution.
 - [ ] M03.7: Modules 8.01–8.08, production engineering and reliability.
-- [ ] Approve each module/pillar; verify 100% approved baseline objective coverage, 68 complete modules and full baseline gates; accept baseline release.
+- [ ] Approve each module/pillar; verify 100% approved baseline teaching and assessment coverage and contextual card linkage, 68 complete modules and full baseline gates; accept baseline release.
 
 ## M04 — Complete Interview Preparation Programme
 
@@ -61,6 +63,7 @@
 - [x] Record owner-approved [portal technology direction](PLATFORM-DIRECTION-001.md) (planning only; no D01/build acceptance).
 - [x] M05-D01: prepare [draft MVP platform implementation specification](../specifications/platform/PLAT-IMPL-SPEC-2026-001.md) (definition kickoff; not a build approval).
 - [x] Owner approved MVP planning direction; prepared [draft domain and logical data model](../specifications/platform/PLAT-DATA-MODEL-2026-001.md) for review.
+- [x] Include notes reader/search, contextual note/practice navigation, release-pinned teaching links and assisted-study semantics in MVP design.
 - [ ] Under conditional M01 development acceptance, M05-D01: review and approve platform definition, UX, investment/build go/no-go, implementation/architecture, identity/billing/entitlement, privacy/security, accessibility and operations specifications.
 - [ ] Build and validate canonical content publishing/ingestion and candidate learning journeys, private data safeguards and MVP operational checks.
 - [ ] M05-D07: accounts, subscription checkout/lifecycle, entitlement enforcement and billing/self-service/security checks in sandbox.
