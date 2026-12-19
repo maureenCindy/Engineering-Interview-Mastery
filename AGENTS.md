@@ -1,6 +1,6 @@
 # Repository contributor guidance
 
-Read README.md, docs/specifications/FLASHCARD-SPEC-001.md, docs/framework/COMPETENCY-001.md and docs/planning/COVERAGE-001.md before editing the card bank.
+Read README.md, docs/specifications/FLASHCARD-SPEC-001.md, docs/framework/COMPETENCY-001.md and docs/planning/COVERAGE-001.md before editing the card bank. Read docs/specifications/LEARNING-NOTES-SPEC-001.md before authoring notes or related cards. Use notes-first contextual authoring and separate teaching/assessment coverage; preserve M01 review decisions and retrofit 1.01/1.02 under M02.
 
 Before starting milestone work, read docs/planning/MILESTONE-PLAN-001.md and the relevant individual milestone specification; observe dependencies and approval gates. Link work to milestone/deliverable IDs, record actual acceptance evidence, and follow the explicit [M01 conditional development acceptance](docs/planning/milestones/M01-validated-content-pilot.md#conditional-development-acceptance--2026-12-19): M02 module-sized draft work and M05-D01 definition may begin, but D04–D06 remain required for full pilot/content release acceptance. No promotion of cards/mappings without actual governed decisions; apply feedback to dependent work. M05 build still requires its own D01 go/no-go.
 

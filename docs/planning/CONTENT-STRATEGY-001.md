@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Status | Approved by product owner |
-| Version | 1.2 |
-| Approval date | 2026-12-19 (delivery direction; prior v1.0 approved 2026-12-18) |
+| Version | 1.3 |
+| Approval date | 2026-12-19 (notes-first/contextual learning direction; existing content reviews unaffected) |
 | Date | 2026-12-19 |
 | Owner | Zaratech |
 | Related | VISION-001 v1.2, PERSONAS-001 v1.0, PRODUCT-SPEC-001 v1.2, FLASHCARD-SPEC-001 v1.0, COMPETENCY-001 v1.0, COVERAGE-001 v1.0 |
@@ -22,6 +22,7 @@ The approved Flashcard and Competency specifications and the approved Coverage p
 |---|---|---|
 | Syllabus | `curriculum/`: frozen PDF, manifest, editable catalogue | True source of scope, version and intended practical evidence. |
 | Objectives | `coverage/inventories/` and pilot explanatory ledger | Source clauses and atomic, assessable objectives, versions, scope and required dimensions. |
+| Contextual learning notes | `notes/<pillar>/<module>/` per [LEARNING-NOTES-SPEC-001](../specifications/LEARNING-NOTES-SPEC-001.md) | Read concise contextual explanation, scenario, choices, production boundaries and examples; map taught objective revisions/scope separately. |
 | Rich cards | `cards/01-...` through `cards/08-...`; one versioned JSON record per card/exercise | Mechanism recall, compare, implement, diagnose, design and verify, with role-specific probes, evidence and mappings. |
 | Behavioral/leadership | `cards/10-behavioral-leadership/` and non-counting practice companions | Authentic STAR prompts and hypothetical leadership scenarios; separately scoped objectives for credit. |
 | Coding/LLD | `cards/09-coding-algorithms/` and agreed supplemental structures | Algorithms, data structures, implementation/low-level design practice; own denominator. |
@@ -59,6 +60,7 @@ Work in small, cohesive Git commits and reviewed increments.
 |---|---|---|---|
 | 1. Freeze and scope | Baseline manifest/PDF/catalogue | Confirm digest, module ID, prerequisites and exact source locator. Record relevant target technology/version scope. | No baseline drift or omitted practical clause. |
 | 2. Decompose | Module outcomes, topics and practical evidence | Inventory exact source clauses; independently assessable objective statements with stable IDs; required dimensions and scope pairs. | Review every clause and alternative practical path. Complete denominator only when actual review approves it. |
+| 2a. Plan and draft notes | Current inventory and scope | Teach objectives first in backend context; use cases, alternatives, realistic examples, diagnostic evidence and role relevance. Retrofit 1.01/1.02. | Technical/editorial teaching review and exact objective/scope links; no assessment credit. |
 | 3. Plan assessments | Reviewed objectives | Create mapping plan: best evidence mode and type, indicator-level intents, role scope, source references, tests. Deduplicate across existing content. | All objectives planned, all five dimensions represented or valid approved integrated assignment; role representation and practical requirement handled. |
 | 4. Author | Mapping plan | Draft original rich cards, diagrams/snippets/lab fixtures, model reasoning, concise recall, explicit expected indicators/alternatives, follow-ups, red flags, verification and known limits. | Schema-valid; every stated objective actually assessed by indicators. |
 | 5. Verify technically | Draft and primary sources | Check JLS/API/specification or vendor documentation by version, evaluate reasoning, run reference code/fault cases where applicable. Record environment, output, boundary and unresolved uncertainty. | Actual review decision. A passing test, AI output or popularity alone cannot prove a claim. |
@@ -106,7 +108,7 @@ No candidate submissions, stories, credentials, confidential data or private rev
 |---|---|---|
 | 0 — Product alignment | Four product planning documents and repository links | Owner approved the four documents 2026-12-18; market hypotheses remain unvalidated; no feature development implied. |
 | 1 — Pilot calibration | Module 1.01 approved source/objective inventory, technical/editorial review, practical lab and role probes calibrated | Resolve pilot review findings; approve coverage rules and denominator, assessments/mappings and pilot calibration. No bulk generation prior to full acceptance; the 2026-12-19 conditional development decision permits only sequential, reviewable draft batches. |
-| 2 — Pillar 1 | Remaining seven concurrency/asynchronous modules in focused increments (1.02–1.08) | Conditional M01 development acceptance permits one module-sized draft batch at a time; full M01 D04–D06 before M02 acceptance/release. Revisit affected work after calibration; revise schema/validator only through separately reviewed changes. |
+| 2 — Pillar 1 | Contextual notes for all eight modules including 1.01/1.02 retrofit; remaining seven concurrency/asynchronous modules in focused increments (1.02–1.08) | Conditional M01 development acceptance permits one module-sized draft batch at a time; full M01 D04–D06 before M02 acceptance/release. Revisit affected work after calibration; revise schema/validator only through separately reviewed changes. |
 | 3 — Pillars 2–8 | Remaining 60 baseline modules | Per-module approved inventories, assessment plans and packages; validated pillar gate. Early access may release reviewed partial material with explicit gaps. |
 | 4 — Supplemental scope and integrated cases | Coding/LLD, leadership/STAR, architecture, AI-code review, incident and design cases, mock loops | Approve separate scope and cross-module registry/mapping contracts first; use case design and role calibration; can author drafts during baseline work but no unsupported credit. |
 | 5 — Complete content release | Coverage report, reviewed baseline bank, supplemental-track reports, practical and role gates, reproducible exports | Strict baseline gate, independent supplemental review, export QA, licensing/distribution approval and release decision. |
@@ -122,6 +124,7 @@ After calibration, estimate work in author/reviewer hours, evidence tasks and nu
 
 - [ ] Frozen source integrity confirmed; every outcome/topic/practical clause accounted for.
 - [ ] Objective inventory complete, versioned and technically/editorially approved; scope and dimensions explicit.
+- [ ] Approved learning notes teach all objectives across applicable scope; each eligible assessment has relevant contextual links, example evidence and note quality gates pass.
 - [ ] Active assessments and mappings approved at current compatible revisions; criteria substantiate every required dimension × scope pair.
 - [ ] All five dimensions and applicable levels represented, or reviewer-approved integrated assignment supplies the missing dimension as specified; required practical evidence included.
 - [ ] Reference claims checked against relevant sources; reference practical execution or explicit limitation documented.
@@ -131,7 +134,7 @@ After calibration, estimate work in author/reviewer hours, evidence tasks and nu
 
 ### 8.2 Approved complete baseline release
 
-All 68 baseline module inventories must be complete/current/approved. Aggregate approved objective coverage is 100% under COVERAGE-001, all module-level gates pass, and no unresolved material gap or inconsistent mapping remains. `--require-complete` is a necessary structural gate, not sufficient for approval. Supplemental tracks, role-specific mock packs, integrated scenario practices and export QA require their own approved scope, evidence and release gates. Disclose their status separately. No 100% employer-specific interview claim, or inference about an individual learner's readiness, follows from baseline coverage.
+All 68 baseline module inventories must be complete/current/approved. Aggregate approved teaching and assessment objective coverage are each 100% under COVERAGE-001; contextual card linkage is 100%, all module-level gates pass, and no unresolved material gap or inconsistent mapping remains. `--require-complete` is a necessary structural gate, not sufficient for approval. Supplemental tracks, role-specific mock packs, integrated scenario practices and export QA require their own approved scope, evidence and release gates. Disclose their status separately. No 100% employer-specific interview claim, or inference about an individual learner's readiness, follows from baseline coverage.
 
 ### 8.3 Partial/early-access release
 
@@ -157,7 +160,7 @@ python3 tools/validate_coverage.py --require-complete
 
 The strict check intentionally fails today. The pilot validator implements module-local baseline structural checks; it does not automatically verify the actual PDF page extraction, establish semantic correctness, validate all supplemental/cross-module contracts or certify a candidate. Future improvements should add targeted tests, deterministic export/manifest generation and CI checks as explicit tasks, not imply they exist.
 
-For each module or logical topic use small commits: objective inventory, assessment plan if needed, card batch, reference practical and its test evidence, mapping/approval decisions, and gap/release documentation. Schema/validator changes include their regression tests. Run applicable checks before submitting. Keep branches independently reviewable and avoid large all-pillar changes. Do not rewrite published history to regroup work. Follow [AGENTS.md](../../AGENTS.md).
+For each module or logical topic use small commits: objective inventory, learning-note batch, assessment plan if needed, card batch, reference practical and its test evidence, mapping/approval decisions, and gap/release documentation. Schema/validator changes include their regression tests. Run applicable checks before submitting. Keep branches independently reviewable and avoid large all-pillar changes. Do not rewrite published history to regroup work. Follow [AGENTS.md](../../AGENTS.md).
 
 ## 10. Content maintenance
 

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Milestone | M02 |
-| Specification revision | 1.2 |
+| Specification revision | 1.3 |
 | Status | In progress — conditional development authorized; release blocked until full M01 acceptance |
 | Dependencies | M01 conditional development acceptance for draft work; full D04–D06 acceptance before M02 acceptance/release |
 | Owner | Zaratech product owner |
@@ -23,7 +23,7 @@ Pillar 1 (modules 1.01–1.08) of frozen SYLLABUS-001 v1.0. Reuse the M01 framew
 | ID | Deliverable | Acceptance evidence |
 |---|---|---|
 | M02-D01 | All eight Pillar 1 module inventories and assessments | Each complete source ledger, approved objective denominator/current mappings, dimension × scope/role gates and practical evidence pass. Eight module completions recorded; exact scope and reviewed coverage disclosed separately from unresolved syllabus-wide coverage. |
-| M02-D02 | Study guide and learning flow | Prerequisites, learning order, target-level pathways, concise recall and rich answer guides, gap-reflection worksheet; meet PRODUCT-SPEC-001 stage B functionality in the selected format. |
+| M02-D02 | Contextual learning notes, study guide and learning flow | All eight modules including 1.01/1.02 retrofit meet [LEARNING-NOTES-SPEC-001](../../specifications/LEARNING-NOTES-SPEC-001.md); 100% approved teaching coverage and contextual assessment linkage, reviewed examples, prerequisites, role pathways, concise recall and rich answers, gap-reflection worksheet; usable bidirectional note/practice navigation in selected offline format. |
 | M02-D03 | Practical learning | Reference setup, test/oracle, failure cases, fix/verification, independent evidence and documented environment limits for every mandatory module practical. Learner attempts separately from reference solutions. |
 | M02-D04 | STAR and system design practice | Senior, Staff and Principal authentic-experience prompts plus at least one representative concurrency-centered integrated design case. Explicit constraints, defensible alternatives, failure modes and verification. No invented experience or unsupported mapping credit. |
 | M02-D05 | Representative mock practice | At least one scoped concurrency interview practice loop per target level (may share core technical prompts with calibrated follow-ups), applicable dimensions and evidence criteria, actionable gap report/worksheet. Not a comprehensive job interview. |
@@ -35,6 +35,7 @@ Pillar 1 (modules 1.01–1.08) of frozen SYLLABUS-001 v1.0. Reuse the M01 framew
 Until M01-D04–D06 are resolved, use module-sized, reviewable draft batches (not mass generation); flag source/version/evidence limits and review dependencies. Material pilot findings pause affected work and require an impact check before reusing an affected template. Draft content can be used in private development but not a release. Full first-pillar coverage and all existing release gates remain required. Avoid adding infrastructure or content outside the MVP merely to optimize for hypothetical future scale.
 
 - [ ] M02.1: Module 1.02 — [draft inventory r1](../objectives/LO-1.02.md) prepared (31 source clauses, 34 draft objectives); first six lock/condition cards map 7/34 provisionally. Owner accepted draft direction for continued authoring; formal technical/editorial/mapping approvals, remaining batches and reference practical pending.
+- [ ] M02-D02 note contract pilot: review contextual learning-note spec, implement/review schema and coverage/link validation; author representative 1.01/1.02 notes, connect existing cards and review with representative learners. Continue notes-first for remaining objectives.
 - [ ] M02.2: Module 1.03 — same gates.
 - [ ] M02.3: Module 1.04 — same gates.
 - [ ] M02.4: Module 1.05 — same gates.
@@ -48,6 +49,7 @@ Until M01-D04–D06 are resolved, use module-sized, reviewable draft batches (no
 
 - [ ] Full M01 accepted (D04–D06, not conditional development acceptance); eight complete reviewed modules; all Pillar 1 approved atomic objectives covered under COVERAGE-001.
 - [ ] Required practical and applicable competency/role evidence represented, with original references and actual review decisions.
+- [ ] All eight modules have reviewed contextual notes, 100% approved teaching coverage and 100% contextual card linkage; verify reference examples and demonstrate note → practice → note → resume in selected format. Learner calibration checks fresh application, not mere reading.
 - [ ] Study guide, STAR practice, design case and representative mock loops are usable without a platform.
 - [ ] Manifest, selected export/learning format and packaging reproducibility validated; explicit partial-scope disclosure and no unresolved blocking technical/privacy/IP findings.
 - [ ] Licensing/distribution decision explicitly approved before distribution; product owner records a scoped release decision.

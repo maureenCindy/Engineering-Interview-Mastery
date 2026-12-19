@@ -2,13 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Status | Approved — product owner confirmed technical and editorial review |
+| Status | v1.0 assessment rules approved; v1.1 notes direction accepted, technical contract/review pending |
 | Owner approval date | 2026-12-18 |
-| Version | 1.0 (approved v0.4 rules; no substantive rule changes) |
+| Version | 1.1 — note coverage addendum; v1.0 assessment rules preserved |
 | Date | 2026-12-18 |
 | Owner | Zaratech |
 | Baseline | SYLLABUS-001 v1.0 |
-| Related | FLASHCARD-SPEC-001 v1.0, COMPETENCY-001 v1.0 |
+| Related | FLASHCARD-SPEC-001 v1.0, COMPETENCY-001 v1.0, [LEARNING-NOTES-SPEC-001](../specifications/LEARNING-NOTES-SPEC-001.md) |
 
 ## 1. Scope and integrity
 
@@ -89,6 +89,18 @@ Report at least:
 | Role and supplemental scope | Representation by role and supplemental track; separate totals and any remaining gaps. |
 
 A baseline-wide 100% claim is permitted only when all 68 module inventories are complete and approved, every current in-scope objective is Covered, module-level gates pass, and no unresolved critical gaps or inconsistent mappings remain. A release readiness decision additionally checks the separate interview tracks and export QA; do not imply 100% supplemental coverage unless those inventories and mappings independently qualify.
+
+### Learning-note coverage addendum (v1.1; requirements)
+
+Use the **same** approved baseline objective denominator for teaching and assessment; never substitute one for the other. A taught objective has one or more current, approved notes whose reviewed teaching links collectively explain the objective across all required scope keys, including applicable practical guidance. A teaching link names the objective revision, note revision (enclosing record), relevant section(s), scope and actual technical/editorial decision. It supplies no indicator-level assessment or practical execution credit.
+
+- **Approved teaching coverage** = 100 × taught objectives / complete approved in-scope objective inventory.
+- **Approved assessment coverage** retains the existing Covered definition and dimension × scope requirements.
+- **Contextual card linkage** = 100 × current eligible assessed cards with relevant eligible notes teaching every mapped objective/scope / all current eligible assessed cards in the release. Derive candidate links from exact objective revisions and overlapping scope; verify semantic relevance, usable note sections and same-release membership. A card with only partial note coverage does not qualify.
+- **Note review and example evidence**: all released note revisions and teaching links require technical/editorial review; each executable reference example has actual documented runtime evidence for claimed supported environments. An untested example is a gap, not a pass. Explicitly marked pseudocode/illustrative fragments are not execution results.
+- Report provisional authored note links/gaps separately. Suppress derived coverage metrics on invalid records; use Not yet computable for incomplete/unapproved denominator or absent eligible cards. Report unknown/draft and missing inventories truthfully; do not create objective exclusions for teaching convenience.
+
+For M02 onward a complete learning module/pack requires both approved teaching and assessment coverage, contextual card linkage, note QA and all existing practical/role/format/approval gates. Old M01 assessment review decisions and denominator remain intact; retrofit notes for 1.01 under M02, without bypassing its pending D04–D06. M03 and supplemental scope extend the same learning requirement without changing the frozen baseline. The existing assessment-only validator does not yet enforce note gates: add a separately reviewed schema/validator and tests for missing, partial scope, stale, draft/retired, mismatched, dangling/duplicate links, review/evidence and release membership; until then no complete learning-product release claim. Human semantic review and actual evidence are indispensable.
 
 ## 5. Review workflow
 

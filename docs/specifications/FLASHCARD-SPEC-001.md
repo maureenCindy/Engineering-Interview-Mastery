@@ -89,6 +89,10 @@ A technical reviewer verifies correctness and applicability, and an editorial re
 
 Module 1.01 — Java Memory Model and Safe Publication. First decompose every topic into atomic objectives; then author, review and refine all appropriate card types. Obtain approval of the spec, rubric, mapping rules and pilot before generating the remaining modules.
 
+### Contextual learning notes (2026-12-19 product direction)
+
+[LEARNING-NOTES-SPEC-001](LEARNING-NOTES-SPEC-001.md) adds complementary first-class teaching content, not additional required answer text. Design cards against objectives and their relevant notes; enable learners to consult notes and return to the same question. Derive revision-aware contextual links from reviewed objective relationships rather than duplicate editable links. Notes do not satisfy assessment indicators or establish learner competency; unaided attempts remain distinct from assisted study. Existing v1.0 assessment contract/approval is unchanged; note schema and related release linkage require separate review.
+
 ## 9. Open decisions
 
 - Canonical rich-card file format and schema version.
