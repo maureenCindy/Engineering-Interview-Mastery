@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M02-IMPLEMENT-001",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "objective_ids": [
+    "LO-1.02-003"
+  ],
+  "type": "IMPLEMENT",
+  "target_levels": [
+    "Senior"
+  ],
+  "level_expectations": {
+    "Senior": "I01: correct timed acquisition, try/finally, no ownership error and interruption contract in both languages."
+  },
+  "evidence_mode": "hypothetical",
+  "prompt": "Hypothetical: a ReentrantLock protects update(). Faulty code calls lock.tryLock(50, MILLISECONDS) inside try, returns BUSY if false, and unconditionally unlocks in finally. Repair the timed acquisition, interruption and exception paths. Sketch Java and Kotlin/JVM implementations: the contract returns BUSY only when acquisition times out, propagates InterruptedException, and does not mask update failure. Assume no preexisting hold by this caller.",
+  "recall_answer": "Acquire with timed tryLock before entering the protected try/finally; if false return BUSY without unlocking. Let interruption propagate; after success unlock in finally even on update failure.",
+  "answer_framework": [
+    "Keep acquisition outside the critical-section try/finally.",
+    "Only successful acquisition authorizes release by this thread.",
+    "Preserve interrupted acquisition separately from timeout; propagate or use documented translation, restoring interrupt status if consuming it at boundary."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "Java sketch: if (!guard.tryLock(50, MILLISECONDS)) return BUSY; try { update(); return OK; } finally { guard.unlock(); }. Method declares InterruptedException. Kotlin/JVM sketch: if (!guard.tryLock(50, TimeUnit.MILLISECONDS)) return BUSY; try { update(); return OK } finally { guard.unlock() }; do not swallow the exception simply because Kotlin does not require a checked-exception declaration. For the stated contract no catch is required. Exclusive protection must cover every participating path."
+    },
+    {
+      "id": "I02",
+      "criterion": "For cancellable indefinite waiting, guard.lockInterruptibly() before try/finally; a failed interrupted acquisition gives no additional hold to unlock. If deliberately translating interruption at a boundary, preserve the interrupt status where appropriate and distinguish failure from success."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "If the timeout requirement changes to indefinite interruptible acquisition, how do you alter the code?",
+      "indicator_ids": [
+        "I02"
+      ]
+    }
+  ],
+  "red_flags": [
+    "Unconditionally unlock after tryLock returns false.",
+    "Catch interruption and pretend the operation succeeded or timed out.",
+    "Release from a different thread.",
+    "Put protected update after unlock."
+  ],
+  "competency_dimensions": [
+    "implement"
+  ],
+  "leadership_competencies": [],
+  "references": [
+    {
+      "title": "ReentrantLock API",
+      "version": "Java SE 21",
+      "locator": "tryLock(timeout, unit); lockInterruptibly; unlock",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "ReentrantLock API",
+      "version": "Java SE 25",
+      "locator": "tryLock(timeout, unit); lockInterruptibly; unlock",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "Lock API",
+      "version": "Java SE 21",
+      "locator": "Usage and locking forms",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/Lock.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "Lock API",
+      "version": "Java SE 25",
+      "locator": "Usage and locking forms",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/Lock.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "version": "Kotlin/JVM API/documentation",
+      "locator": "Java interoperability and checked exception behavior",
+      "url": "https://kotlinlang.org/docs/java-interop.html",
+      "checked_date": "2026-12-19"
+    }
+  ],
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "verification": "Propose tests with a different thread holding the lock for timeout; interrupt a waiter, inject an update exception and verify future acquisition and invariant. Source-based pre-review only; hypothetical code/reasoning, no JDK 21/25 or Kotlin runtime execution claimed.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.02-003",
+      "objective_revision": 1,
+      "dimensions": [
+        "implement"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ]
+}

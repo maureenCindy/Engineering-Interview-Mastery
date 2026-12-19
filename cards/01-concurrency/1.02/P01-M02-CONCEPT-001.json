@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M02-CONCEPT-001",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "objective_ids": [
+    "LO-1.02-002"
+  ],
+  "type": "CONCEPT",
+  "target_levels": [
+    "Senior"
+  ],
+  "level_expectations": {
+    "Senior": "I01: accurately identify identities and explain exclusion/order and equivalent JVM example."
+  },
+  "evidence_mode": "recall",
+  "prompt": "Java Counter has an instance synchronized method inc() touching static sharedCount and a static synchronized method reset() touching the same field. Can concurrent inc() on two instances and reset() race? Explain monitor identity, reentrancy and memory ordering; sketch the equivalent Kotlin/JVM synchronized(lock) monitor choice that fixes the shared static state.",
+  "recall_answer": "An instance synchronized method locks that instance; a static synchronized method locks its declaring Class object. Protect all accesses to sharedCount with one identical stable monitor, reentrant for its owner; unlock-to-later-lock orders accesses.",
+  "answer_framework": [
+    "Identify actual monitors, including two different instances.",
+    "Require a single shared monitor guarding every access to static state; do not mix class and instance monitor protocols.",
+    "Explain same-monitor ownership, re-entry count and unlock/acquire ordering."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "Instance methods use this; distinct Counter objects have distinct monitors. Static synchronized reset uses Counter.class for that declaring class; this does not exclude instance methods. The owning thread may reacquire a monitor; entries/exits must balance. Unlock of a monitor orders a subsequent lock of that same monitor. For Kotlin/JVM use synchronized(Counter::class.java) if matching Java static monitor, or one shared private stable object consistently used by all paths. Kotlin object/companion identity is not automatically the declaring Java Class monitor."
+    },
+    {
+      "id": "I02",
+      "criterion": "No; synchronized(new Object()) or synchronized(Any()) per invocation protects only that new identity, not the shared static variable."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "Would making a new lock object for each call repair the bug?",
+      "indicator_ids": [
+        "I02"
+      ]
+    }
+  ],
+  "red_flags": [
+    "Assume all synchronized methods in a class share a monitor.",
+    "Assume reentrant means other threads may enter.",
+    "Assume unrelated monitor acquisitions establish the required visibility."
+  ],
+  "competency_dimensions": [
+    "understand"
+  ],
+  "leadership_competencies": [],
+  "references": [
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 21",
+      "locator": "§17.1, §17.4.5",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 25",
+      "locator": "§17.1, §17.4.5",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 21",
+      "locator": "§8.4.3.6 synchronized method monitors",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "Java Language Specification",
+      "version": "Java SE 25",
+      "locator": "§8.4.3.6 synchronized method monitors",
+      "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "Kotlin synchronized",
+      "version": "Kotlin/JVM API/documentation",
+      "locator": "JVM synchronized block on given object",
+      "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/synchronized.html",
+      "checked_date": "2026-12-19"
+    }
+  ],
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "verification": "Reason about an explicit conflicting interleaving and same-monitor ordering. Source-based pre-review only; hypothetical code/reasoning, no JDK 21/25 or Kotlin runtime execution claimed.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.02-002",
+      "objective_revision": 1,
+      "dimensions": [
+        "understand"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ]
+}

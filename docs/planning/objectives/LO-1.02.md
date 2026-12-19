@@ -10,7 +10,7 @@
 
 ## 1. Source traceability
 
-Author pre-review compared the actual PDF page 4 text (extracted with pdftotext) to the catalogue before decomposition. The canonical [JSON inventory](../../../coverage/inventories/1.02.json) contains 31 source clauses and 34 draft objectives. This is not an approved denominator. No card, mapping, reference practical or learner result has been created here.
+Author pre-review compared the actual PDF page 4 text (extracted with pdftotext) to the catalogue before decomposition. The canonical [JSON inventory](../../../coverage/inventories/1.02.json) contains 31 source clauses and 34 draft objectives. This is not an approved denominator. On 2026-12-19 the product owner responded "All good. Approved let’s proceed" to the draft objective and portal documents, authorizing the next draft authoring/modeling step. No explicit separate current-revision technical/editorial pass metadata was supplied; the inventory remains draft. See the first batch review below. No reference practical or learner result has been created.
 
 | Source clause | Exact fragment (normalized punctuation in catalogue reconstruction) |
 |---|---|
@@ -100,6 +100,22 @@ Senior foundation: implement and explain shared-state invariants; diagnose actua
 - [ ] Author focused cards/mappings and reference practical only against known current objectives; authoritative API/spec verification required for technical answers.
 - [ ] Reconcile M01 calibration changes, preserve drafts until actual approvals, validate coverage and practical evidence.
 
-No new overall coverage percentage; Module 1.02 has zero mappings and no approved covered objectives.
+No new overall coverage percentage; at initial inventory creation Module 1.02 had zero mappings and no approved covered objectives. Current draft mapping status is below.
 
 Structural checks: bootstrap and coverage validation pass (2/68 inventories; zero complete modules). The existing missing-inventory regression fixture now removes 1.02 explicitly in its temporary copy because the canonical draft inventory exists; the negative assertion is preserved. All 21 regression tests pass.
+
+
+## 5. Batch A — locks and conditions (2026-12-19)
+
+| Card (P01-M02-) | Objectives (LO-1.02-) | Indicators | Evidence mode |
+|---|---|---|---|
+| DESIGN-001 r1 | 001, 004 | I01, I02 | Hypothetical, service and broader role probes |
+| CONCEPT-001 r1 | 002 | I01 | Recall |
+| IMPLEMENT-001 r1 | 003 | I01 | Hypothetical timed-acquisition repair |
+| IMPLEMENT-002 r1 | 005 | I01 | Hypothetical condition protocol |
+| DESIGN-002 r1 | 006 | I01 | Hypothetical, service and broader role probes |
+| IMPLEMENT-003 r1 | 007 | I01 | Hypothetical optimistic-read repair |
+
+The six [canonical cards](../../../cards/01-concurrency/1.02) carry version-specific primary Java 21/25 API/spec references and explicit Kotlin/JVM applicability. Author checked intrinsic monitor identity/order, lock ownership and timed/fair-acquisition limits, predicate loops and signaling, read-write lock upgrade/downgrade rules, and optimistic-read validation/stamp discipline. Sources include JLS §8.4.3.6 and §17.1/§17.4.5, [ReentrantLock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html), [Condition](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/Condition.html), [ReentrantReadWriteLock](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.html), [StampedLock](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/StampedLock.html) and [Kotlin synchronized](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/synchronized.html). Mapped criteria are local to the exact r1 artifacts; Staff/Principal probes are hypothetical scope extensions, not additional source credit or actual experiences.
+
+Structural QA passed: 18 current cards across two inventories; M01 27/27 provisionally mapped, M02.1 7/34 provisionally mapped, zero approved covered; all 21 regression tests pass. No practical code or runtime execution in this batch; remaining 008–034 include atomic operations, collections, progress and liveness, linearizability and all five mandatory practical parts. Formal objective, card and mapping decisions and calibration reconciliation remain open. Next batch: CAS/atomic types, LongAdder, field updaters, ABA and stamped references (008–016).

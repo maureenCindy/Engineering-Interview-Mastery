@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M02-IMPLEMENT-002",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "objective_ids": [
+    "LO-1.02-005"
+  ],
+  "type": "IMPLEMENT",
+  "target_levels": [
+    "Senior"
+  ],
+  "level_expectations": {
+    "Senior": "I01: both correct predicate loops, lock discipline, state changes/notifications and interrupted path."
+  },
+  "evidence_mode": "hypothetical",
+  "prompt": "Hypothetical: implement a one-slot handoff for non-null values using a ReentrantLock, notEmpty and notFull Conditions. slot=null means empty. Sketch put and take in Java or Kotlin/JVM, state the other language interop equivalent, explain predicate checks, ownership, wakeups and interruption. No close protocol in this isolated exercise; callers can be interrupted.",
+  "recall_answer": "Acquire before try; while the predicate is false await on its associated condition. Mutate the slot and signal the opposite condition while holding the lock; release in finally. Recheck predicates even after a signal.",
+  "answer_framework": [
+    "Use one lock to protect slot, both wait predicates and both conditions.",
+    "put: while(slot != null) notFull.await(); slot=v; notEmpty.signal(); take: while(slot == null) notEmpty.await(); copy value; slot=null; notFull.signal(); return copied value.",
+    "Propagate InterruptedException and unlock after successful acquisition; interruption while waiting is not a successful transfer."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "Both operations call lockInterruptibly before try/finally (or lock with documented acquisition semantics). Use lock.newCondition() for both; read and mutate slot only while holding lock. Await releases the associated lock while waiting and reacquires it before completing. Always loop because wakeups may be spurious or another worker may change the predicate. Signal after the relevant state change while owning lock; signalAll is an acceptable alternative. Kotlin/JVM uses the same ReentrantLock and Condition calls with try/finally; a nullable slot needs a non-null value captured after the loop while still protected. Propagate interruption and do not acknowledge an unperformed transfer."
+    },
+    {
+      "id": "I02",
+      "criterion": "For a timed take, compute remaining budget using awaitNanos across repeated waits, return the timeout outcome only if predicate still false and time exhausted, retain finally and interruption behavior; choose separate semantics for total deadline including initial lock acquisition if required."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "How would you add a timeout without extending it after each wakeup?",
+      "indicator_ids": [
+        "I02"
+      ]
+    }
+  ],
+  "red_flags": [
+    "Use if instead of while around await.",
+    "Call await or signal without owning the associated lock.",
+    "Unlock a failed acquisition or swallow cancellation.",
+    "Assume signal means a reserved item is already owned by the waiter."
+  ],
+  "competency_dimensions": [
+    "implement"
+  ],
+  "leadership_competencies": [],
+  "references": [
+    {
+      "title": "Condition API",
+      "version": "Java SE 21",
+      "locator": "Condition association, await, awaitNanos, signal and signalAll; spurious wakeups",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/Condition.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "Condition API",
+      "version": "Java SE 25",
+      "locator": "Condition association, await, awaitNanos, signal and signalAll; spurious wakeups",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/Condition.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "ReentrantLock API",
+      "version": "Java SE 21",
+      "locator": "newCondition; lockInterruptibly; unlock",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "ReentrantLock API",
+      "version": "Java SE 25",
+      "locator": "newCondition; lockInterruptibly; unlock",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "version": "Kotlin/JVM API/documentation",
+      "locator": "Java interoperability and checked exception behavior",
+      "url": "https://kotlinlang.org/docs/java-interop.html",
+      "checked_date": "2026-12-19"
+    }
+  ],
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "verification": "Propose handoff oracle for loss/duplication, interruption, full/empty contention and termination; no execution. Source-based pre-review only; hypothetical code/reasoning, no JDK 21/25 or Kotlin runtime execution claimed.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.02-005",
+      "objective_revision": 1,
+      "dimensions": [
+        "implement"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ]
+}

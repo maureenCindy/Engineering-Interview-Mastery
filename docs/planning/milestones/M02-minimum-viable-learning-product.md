@@ -34,7 +34,7 @@ Pillar 1 (modules 1.01–1.08) of frozen SYLLABUS-001 v1.0. Reuse the M01 framew
 
 Until M01-D04–D06 are resolved, use module-sized, reviewable draft batches (not mass generation); flag source/version/evidence limits and review dependencies. Material pilot findings pause affected work and require an impact check before reusing an affected template. Draft content can be used in private development but not a release. Full first-pillar coverage and all existing release gates remain required. Avoid adding infrastructure or content outside the MVP merely to optimize for hypothetical future scale.
 
-- [ ] M02.1: Module 1.02 — [draft inventory r1](../objectives/LO-1.02.md) prepared (31 source clauses, 34 draft objectives); review inventory, author, verify, review and approve.
+- [ ] M02.1: Module 1.02 — [draft inventory r1](../objectives/LO-1.02.md) prepared (31 source clauses, 34 draft objectives); first six lock/condition cards map 7/34 provisionally. Owner accepted draft direction for continued authoring; formal technical/editorial/mapping approvals, remaining batches and reference practical pending.
 - [ ] M02.2: Module 1.03 — same gates.
 - [ ] M02.3: Module 1.04 — same gates.
 - [ ] M02.4: Module 1.05 — same gates.

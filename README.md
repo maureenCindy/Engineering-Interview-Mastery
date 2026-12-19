@@ -17,7 +17,7 @@ Product documents and milestone structure were approved on 2026-12-18. On 2026-1
 
 ## Active MVP work
 
-- [M02.1 — Module 1.02 source/objective draft](docs/planning/objectives/LO-1.02.md): 31 source clauses, 34 draft objectives; review and authoring pending.
+- [M02.1 — Module 1.02 source/objective draft](docs/planning/objectives/LO-1.02.md): 31 source clauses, 34 draft objectives; first six locks/conditions cards map 7/34 provisionally; formal approvals and remaining authoring pending.
 - [M05-D01 — Draft portal implementation specification](docs/specifications/platform/PLAT-IMPL-SPEC-2026-001.md): scope, candidate/operator journeys, provisional module boundaries, delivery slices and decisions. No build approval.
 
 ## Start here

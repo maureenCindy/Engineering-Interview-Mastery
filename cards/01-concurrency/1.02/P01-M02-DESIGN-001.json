@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M02-DESIGN-001",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "objective_ids": [
+    "LO-1.02-001",
+    "LO-1.02-004"
+  ],
+  "type": "DESIGN",
+  "target_levels": [
+    "Senior",
+    "Staff",
+    "Principal"
+  ],
+  "level_expectations": {
+    "Senior": "I01–I02: invariant, justified lock and fairness under assumptions, timeout semantics and comparison plan.",
+    "Staff": "Core plus I03: align cross-team contracts and staged migration, using evidence.",
+    "Principal": "Core plus I03–I04: risk-based policy and exceptions, impact and review triggers."
+  },
+  "evidence_mode": "hypothetical",
+  "prompt": "Hypothetical: a service reserves capacity from one shared integer remaining, initially nonnegative. A reserve(n) operation must reject nonpositive n or oversubscription and decrement exactly once on success. Request threads have a bounded lock-acquisition budget; measured wait-time variation is unknown. Choose a monitor or ReentrantLock and a fair or nonfair policy, including Java and Kotlin/JVM implementation choices. Define how to evaluate the policy without assuming faster or fairer end-to-end scheduling.",
+  "recall_answer": "Protect the check and decrement using one shared lock. Prefer an explicit timed acquisition if callers need a bounded lock wait; always release after acquisition. Compare fair versus nonfair using measured wait distributions and throughput.",
+  "answer_framework": [
+    "State invariant and linearized decision boundary; validate n before modifying shared state.",
+    "Use a common lock for all reads/writes that participate in the invariant; bound wait and separate timeout from capacity rejection.",
+    "Choose fairness from measured workload requirements; a fair lock is not a general latency or completion guarantee."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "Explain mutual exclusion and ordering for the same monitor or Lock; monitor block exits even on exception but does not supply timed/interruptible acquisition. Choose timed ReentrantLock.tryLock under the stated requirement, releasing only after success with try/finally; Kotlin/JVM uses the same Java lock APIs or synchronized(sharedMonitor) when no timed lock is required. The invariant must hold after every success/failure. A lock wait budget does not bound all request-stage latency."
+    },
+    {
+      "id": "I02",
+      "criterion": "Compare fair and default ReentrantLock: fairness favors longer-waiting contenders, typically trades throughput for more predictable acquisition; nonfair admission can postpone contenders. Untimed tryLock can barge even on a fair lock; timed tryLock follows its fairness policy for nonowners, subject to reentry and scheduling. Compare actual wait percentiles, throughput, timed-out requests and per-thread progress on the same workload; no claim of strict FIFO scheduling or guaranteed service-wide latency."
+    },
+    {
+      "id": "I03",
+      "criterion": "Agree with multiple teams on one reservation contract, time budget and outcome categories. Plan compatibility rollout and rollback; use comparable measurement of capacity violations, admission timeouts, wait distributions and throughput, not invented outcomes."
+    },
+    {
+      "id": "I04",
+      "criterion": "Set a risk-tiered organization policy for bounded admission and starvation-sensitive workloads, with accountable exception owners, review triggers and resource/customer-impact trade-offs. Require evidence before replacing default locking broadly."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "Several clients currently treat lock timeout as capacity exhaustion. How would you align contracts, migrate safely and check adoption?",
+      "indicator_ids": [
+        "I03"
+      ]
+    },
+    {
+      "prompt": "What portfolio-wide lock policy would you establish when some services prioritize throughput and others tail latency?",
+      "indicator_ids": [
+        "I04"
+      ]
+    }
+  ],
+  "red_flags": [
+    "Check and decrement under different locks or separate unprotected accesses.",
+    "Use unlock after unsuccessful tryLock.",
+    "Assume fair lock gives strict FIFO completion or a latency SLA.",
+    "Use untimed tryLock and claim it honors fairness."
+  ],
+  "competency_dimensions": [
+    "design"
+  ],
+  "leadership_competencies": [
+    "engineering_judgement",
+    "technical_leadership",
+    "accountability",
+    "business_impact"
+  ],
+  "references": [
+    {
+      "title": "ReentrantLock API",
+      "version": "Java SE 21",
+      "locator": "Class description; tryLock and timed tryLock; fairness; ownership",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "ReentrantLock API",
+      "version": "Java SE 25",
+      "locator": "Class description; tryLock and timed tryLock; fairness; ownership",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "Lock API",
+      "version": "Java SE 21",
+      "locator": "Memory synchronization; lock acquisition forms",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/Lock.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "Lock API",
+      "version": "Java SE 25",
+      "locator": "Memory synchronization; lock acquisition forms",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/Lock.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "Kotlin synchronized",
+      "version": "Kotlin/JVM API/documentation",
+      "locator": "JVM synchronized block on given object",
+      "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/synchronized.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "version": "Kotlin/JVM API/documentation",
+      "locator": "Java interoperability and checked exception behavior",
+      "url": "https://kotlinlang.org/docs/java-interop.html",
+      "checked_date": "2026-12-19"
+    }
+  ],
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "verification": "Propose a concurrent reservation oracle, including invalid inputs, timed acquisition failure and matched fairness comparisons. Do not present proposed tests as executed. Source-based pre-review only; hypothetical code/reasoning, no JDK 21/25 or Kotlin runtime execution claimed.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.02-001",
+      "objective_revision": 1,
+      "dimensions": [
+        "design"
+      ],
+      "levels": [
+        "Senior",
+        "Staff",
+        "Principal"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    },
+    {
+      "objective_id": "LO-1.02-004",
+      "objective_revision": 1,
+      "dimensions": [
+        "design"
+      ],
+      "levels": [
+        "Senior",
+        "Staff",
+        "Principal"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I02"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "alternate_solutions": [
+    "A monitor is reasonable only if the acquisition-budget requirement is relaxed or separately satisfied; show how the revised contract works."
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M02-DESIGN-002",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "objective_ids": [
+    "LO-1.02-006"
+  ],
+  "type": "DESIGN",
+  "target_levels": [
+    "Senior",
+    "Staff",
+    "Principal"
+  ],
+  "level_expectations": {
+    "Senior": "I01: correct shared lock boundaries, upgrade/downgrade, visibility and workload choice.",
+    "Staff": "Core plus I02: multi-team consistency contract and staged verification.",
+    "Principal": "Core plus I02/I03: risk-based policy, ownership and review mechanisms."
+  },
+  "evidence_mode": "hypothetical",
+  "prompt": "Hypothetical: many request threads inspect a mutable in-memory route table, occasionally a writer replaces one route. A read may return an immutable result copied during the operation. Compare one mutex and ReentrantReadWriteLock. Specify the read/write boundaries, when read-write locking is inappropriate, and how to inspect then update without attempting an unsupported read-to-write upgrade. Explain use from Kotlin/JVM.",
+  "recall_answer": "Use paired read and write locks on the same guard; all mutation is exclusive, readers acquire the read lock and return immutable results. Release read before acquiring write and recheck; a writer can acquire read before releasing write to downgrade.",
+  "answer_framework": [
+    "Define consistent route-table view and protect every access.",
+    "Acquire write lock for mutation; read lock for nonmutating lookup/copy. No mutable table references escape.",
+    "Read-heavy workload alone does not establish wins; benchmark concurrent reads, writes, wait distributions, contention/overhead and payload costs."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "Choose ReadWriteLock when meaningful parallel read work and infrequent writes justify it, with one shared ReentrantReadWriteLock instance. Associated read acquisition sees completed write-lock updates; write lock is exclusive (the owning writer may also acquire read). To inspect and update, release read, acquire write and re-evaluate precondition; cannot upgrade a held read lock to write with ReentrantReadWriteLock. To downgrade, acquire read while holding write then release write, maintaining a protected view. Each success has matching release in finally. Kotlin/JVM uses guard.readLock()/writeLock() and the same try/finally rules; returning a mutable view outside lock breaks the protection. Prefer a simple mutex or immutable snapshots if read sections are short, updates frequent, or complexity/overhead not justified."
+    },
+    {
+      "id": "I02",
+      "criterion": "For shared consumers with different consistency expectations, align on snapshot/lookup contract, audit escaped mutable state, stage compatibility tests and roll back safely; propose production-relevant comparison evidence."
+    },
+    {
+      "id": "I03",
+      "criterion": "Define an evidence-driven portfolio guideline for lock choice with risk/impact, ownership, justified exceptions and review triggers; prioritize invariants and actual latency/throughput rather than mandate read-write locking."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "Three teams consume the table differently; how do you agree on a safe contract and migrate?",
+      "indicator_ids": [
+        "I02"
+      ]
+    },
+    {
+      "prompt": "How would you govern read-write lock adoption across many latency-sensitive services?",
+      "indicator_ids": [
+        "I03"
+      ]
+    }
+  ],
+  "red_flags": [
+    "Acquire write while retaining a read lock to upgrade.",
+    "Assume read-mostly means guaranteed faster.",
+    "Return the mutable map to callers.",
+    "Protect writes using a different lock from readers."
+  ],
+  "competency_dimensions": [
+    "design"
+  ],
+  "leadership_competencies": [
+    "engineering_judgement",
+    "technical_leadership",
+    "accountability",
+    "business_impact"
+  ],
+  "references": [
+    {
+      "title": "ReadWriteLock API",
+      "version": "Java SE 21",
+      "locator": "Paired locks and memory synchronization; workload trade-offs",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReadWriteLock.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "ReadWriteLock API",
+      "version": "Java SE 25",
+      "locator": "Paired locks and memory synchronization; workload trade-offs",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/ReadWriteLock.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "ReentrantReadWriteLock API",
+      "version": "Java SE 21",
+      "locator": "Reentrancy, lock downgrading, fairness",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "ReentrantReadWriteLock API",
+      "version": "Java SE 25",
+      "locator": "Reentrancy, lock downgrading, fairness",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "version": "Kotlin/JVM API/documentation",
+      "locator": "Java interoperability and checked exception behavior",
+      "url": "https://kotlinlang.org/docs/java-interop.html",
+      "checked_date": "2026-12-19"
+    }
+  ],
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "verification": "Propose concurrent lookup/update invariant and compare matched workloads; no performance result inferred. Source-based pre-review only; hypothetical code/reasoning, no JDK 21/25 or Kotlin runtime execution claimed.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.02-006",
+      "objective_revision": 1,
+      "dimensions": [
+        "design"
+      ],
+      "levels": [
+        "Senior",
+        "Staff",
+        "Principal"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ]
+}

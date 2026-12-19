@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "id": "P01-M02-IMPLEMENT-003",
+  "revision": 1,
+  "status": "draft",
+  "review": null,
+  "pillar_id": "01",
+  "module_id": "1.02",
+  "objective_ids": [
+    "LO-1.02-007"
+  ],
+  "type": "IMPLEMENT",
+  "target_levels": [
+    "Senior"
+  ],
+  "level_expectations": {
+    "Senior": "I01: validate copied values, fallback and stamp lifecycle; explicit Kotlin/JVM applicability."
+  },
+  "evidence_mode": "hypothetical",
+  "prompt": "Hypothetical: a component has two int fields low and high with invariant low <= high. Every writer holds the same StampedLock write mode. A proposed read obtains tryOptimisticRead(), creates a result and returns it without checking the stamp. Repair a read returning an immutable pair; show Java or Kotlin/JVM pseudocode and the other language API equivalent. Explain when optimistic reads are unsafe and how stamps are released.",
+  "recall_answer": "Obtain optimistic stamp, read primitives into locals, validate after the reads; if zero or invalid, acquire a real read lock, reread under lock and unlockRead in finally. Return only validated or locked data. Do not unlock an optimistic stamp.",
+  "answer_framework": [
+    "Copy primitive fields without external side effects. Treat optimistic observations as possibly inconsistent until validated.",
+    "If stamp==0 or validation fails, take read lock, recopy both fields, release that read stamp in finally.",
+    "All writes take matching write stamp and unlockWrite in finally; only construct/return result from validated or locked locals."
+  ],
+  "expected_indicators": [
+    {
+      "id": "I01",
+      "criterion": "Sketch: s=guard.tryOptimisticRead(); int l=low,h=high; if (s==0 || !guard.validate(s)) { long r=guard.readLock(); try { l=low; h=high; } finally { guard.unlockRead(r); } } return new immutable Pair(l,h). Successful validation means no write-mode acquisition since stamp; writer discipline is essential. A zero/invalid stamp must not authorize result. Only release acquired read/write stamps with matching modes; optimistic stamps are not lock holds. Kotlin/JVM same Java StampedLock calls, Long stamps (0L), local var l/h, try/finally and immutable result. StampedLock is non-reentrant; never recursively reacquire or invoke unknown callbacks under lock. Optimistic reads of arbitrary mutable structures or side effects can be unsafe before validation."
+    },
+    {
+      "id": "I02",
+      "criterion": "If guarded data becomes a mutable nested tree, do not blindly traverse it speculatively. Simpler real read lock or immutable snapshot publication is acceptable if the required invariant is preserved; validation after a failing or side-effecting operation cannot undo harm."
+    }
+  ],
+  "follow_ups": [
+    {
+      "prompt": "What changes if you must traverse a mutable tree and may encounter an inconsistent pointer while reading?",
+      "indicator_ids": [
+        "I02"
+      ]
+    }
+  ],
+  "red_flags": [
+    "Validate before copying and assume subsequent copies still valid.",
+    "Return unvalidated data on failure.",
+    "Call unlockRead with optimistic stamp.",
+    "Assume StampedLock is reentrant or validation protects external effects."
+  ],
+  "competency_dimensions": [
+    "implement"
+  ],
+  "leadership_competencies": [],
+  "references": [
+    {
+      "title": "StampedLock API",
+      "version": "Java SE 21",
+      "locator": "Optimistic read, validate, read/write modes, stamps and non-reentrancy",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/StampedLock.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "StampedLock API",
+      "version": "Java SE 25",
+      "locator": "Optimistic read, validate, read/write modes, stamps and non-reentrancy",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/StampedLock.html",
+      "checked_date": "2026-12-19"
+    },
+    {
+      "title": "Calling Java from Kotlin",
+      "version": "Kotlin/JVM API/documentation",
+      "locator": "Java interoperability and checked exception behavior",
+      "url": "https://kotlinlang.org/docs/java-interop.html",
+      "checked_date": "2026-12-19"
+    }
+  ],
+  "technology_scope": [
+    "Java-21",
+    "Java-25",
+    "Kotlin-JVM"
+  ],
+  "verification": "Propose two-field invariant oracle with writers and readers and forced invalidation fallback; no benchmark or runtime result. Source-based pre-review only; hypothetical code/reasoning, no JDK 21/25 or Kotlin runtime execution claimed.",
+  "mappings": [
+    {
+      "objective_id": "LO-1.02-007",
+      "objective_revision": 1,
+      "dimensions": [
+        "implement"
+      ],
+      "levels": [
+        "Senior"
+      ],
+      "scope": [
+        "Java-21",
+        "Java-25",
+        "Kotlin-JVM"
+      ],
+      "indicator_ids": [
+        "I01"
+      ],
+      "status": "draft",
+      "review": null
+    }
+  ],
+  "alternate_solutions": [
+    "A real read-lock-only implementation is safe for the stated invariant if the candidate also explains correct optimistic-read repair and why the simpler option is chosen."
+  ]
+}

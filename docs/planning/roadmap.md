@@ -32,7 +32,8 @@
 ## M02 — Minimum Viable Learning Product (draft development authorized)
 
 - [x] Module 1.02 [draft source/objective inventory](objectives/LO-1.02.md): 31 source clauses, 34 draft objectives; 0 mappings, review pending.
-- [ ] Review the Module 1.02 inventory, then author/verify focused cards and integrated practical; proceed one module-sized batch at a time and incorporate pilot feedback.
+- [x] Owner approved draft direction; first lock/condition card batch: six rich draft cards and 7/34 provisional mappings (formal reviews still open).
+- [ ] Review the Module 1.02 inventory and cards, then author/verify remaining focused cards and integrated practical; proceed one module-sized batch at a time and incorporate pilot feedback.
 - [ ] Decompose, author, verify and approve remaining seven concurrency modules (1.02–1.08); full M01 D04–D06 required before M02 acceptance.
 - [ ] Assemble all eight approved modules with practical, STAR, representative design/mock practice and role-based study guide.
 - [ ] Approve license/scope, validate selected learning format and manifest, trial with learners, resolve blocking findings and accept pack release. Re-estimate effort.
