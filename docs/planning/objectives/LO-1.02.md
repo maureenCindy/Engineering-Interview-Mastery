@@ -119,3 +119,23 @@ Structural checks: bootstrap and coverage validation pass (2/68 inventories; zer
 The six [canonical cards](../../../cards/01-concurrency/1.02) carry version-specific primary Java 21/25 API/spec references and explicit Kotlin/JVM applicability. Author checked intrinsic monitor identity/order, lock ownership and timed/fair-acquisition limits, predicate loops and signaling, read-write lock upgrade/downgrade rules, and optimistic-read validation/stamp discipline. Sources include JLS §8.4.3.6 and §17.1/§17.4.5, [ReentrantLock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html), [Condition](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/Condition.html), [ReentrantReadWriteLock](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.html), [StampedLock](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/StampedLock.html) and [Kotlin synchronized](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/synchronized.html). Mapped criteria are local to the exact r1 artifacts; Staff/Principal probes are hypothetical scope extensions, not additional source credit or actual experiences.
 
 Structural QA passed: 18 current cards across two inventories; M01 27/27 provisionally mapped, M02.1 7/34 provisionally mapped, zero approved covered; all 21 regression tests pass. No practical code or runtime execution in this batch; remaining 008–034 include atomic operations, collections, progress and liveness, linearizability and all five mandatory practical parts. Formal objective, card and mapping decisions and calibration reconciliation remain open. Next batch: CAS/atomic types, LongAdder, field updaters, ABA and stamped references (008–016).
+
+
+## 6. Notes retrofit and Batch B — CAS and atomic primitives (2026-12-19)
+
+The [generated review preview](../../../notes/01-concurrency/1.02/README.md) renders 11 canonical draft notes: NOTE-001–005 teach 001–007 (retrofitted to Batch A), NOTE-006–011 teach 008–016 (written before Batch B). Notes distinguish direct and indirect backend use, contract, choice/alternatives, practical reasoning, operational risks and role expectations. Examples are worked reasoning rather than runnable evidence. The preview is reproducible; links derive from current objective revision and technology scope, not automatic semantic approval.
+
+| Card (P01-M02-) | Objectives (LO-1.02-) | Indicators | Evidence mode |
+|---|---|---|---|
+| CONCEPT-002 r1 | 008 | I01 | Hypothetical CAS trace |
+| IMPLEMENT-004 r1 | 009 | I01 | Hypothetical conditional ownership |
+| IMPLEMENT-005 r1 | 010 | I01 | Hypothetical bounded int transition |
+| IMPLEMENT-006 r1 | 011 | I01 | Hypothetical long transition |
+| IMPLEMENT-007 r1 | 012 | I01 | Hypothetical immutable reference transition |
+| DESIGN-003 r1 | 013 | I01 | Hypothetical counting/admission design |
+| IMPLEMENT-008 r1 | 014 | I01 | Hypothetical field updater repair |
+| DIAGNOSE-001 r1 | 015, 016 | I01, I02 | Hypothetical ABA trace and stamped repair |
+
+Each new assessment retains exact draft criterion mappings; Java SE 21/25 API references and Kotlin/JVM interop are in canonical records. Author source-based preparation covers CAS retries and side-effect boundaries, typed bounded transitions and arithmetic range, identity versus value equality, LongAdder observation versus admission guarantees, updater field/access requirements, and ABA/version lifecycle. Staff/Principal probes address broader responsibility where appropriate; none imply actual candidate experience or a passed evaluation.
+
+**Current structural snapshot:** 16/34 provisional assessment and teaching objectives; 14/14 draft cards fully contextually linked (11 notes). No approved coverage or note/card/mapping decisions; the objective inventory is still draft. Bootstrap and coverage validators pass; regression suite passes, including the generated-preview consistency test (47 tests). No practical execution, measured performance or learner calibration claimed for this batch. Remaining objectives: 017–021 concurrent collections/snapshots; 022–029 liveness, contention, progress and linearizability; 030–034 reference practical. Continue in focused draft batches; incorporate pending M01 feedback before release or approval.

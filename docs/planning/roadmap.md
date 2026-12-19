@@ -31,13 +31,14 @@
 
 ## M02 — Minimum Viable Learning Product (draft development authorized)
 
-- [x] Module 1.02 [draft source/objective inventory](objectives/LO-1.02.md): 31 source clauses, 34 draft objectives; 0 mappings, review pending.
+- [x] Module 1.02 [draft source/objective inventory](objectives/LO-1.02.md): 31 source clauses, 34 draft objectives; initially zero mappings, review pending.
 - [x] Owner approved draft direction; first lock/condition card batch: six rich draft cards and 7/34 provisional mappings (formal reviews still open).
 - [x] Owner accepted contextual learning notes (why/where/when/when not, scenarios, trade-offs, practical examples and production diagnosis); drafted [LEARNING-NOTES-SPEC-001](../specifications/LEARNING-NOTES-SPEC-001.md) and added teaching/linkage gates.
 - [x] Owner approved the notes specification to proceed; separate note schema, teaching coverage and derived contextual-link validator implemented with synthetic regression tests.
 - [x] M02-D02: Module 1.01 nine [draft notes](../../notes/01-concurrency/1.01/README.md), 27/27 provisionally taught and 12/12 current draft cards fully contextually linked (exact objective revision/scope). Author JDK 21 reference rerun recorded: 200/200 controlled defect/fix cases, 29/30 buggy versus 0/30 fixed stress failures; JDK 25 execution still pending.
 - [ ] Technical/editorial review and learner calibration of note contract and 1.01 content; resolve JDK 25 execution gap; M01 D04–D06 remain open.
-- [ ] Pilot Module 1.02 notes (locks, conditions, CAS) and retrofit contextual links; then resume notes-first card batches.
+- [x] M02-D02: [Module 1.02 draft notes preview](../../notes/01-concurrency/1.02/README.md): 11 notes covering locks/conditions and CAS/atomic primitives; all six earlier cards retrofitted via derived contextual links.
+- [x] M02-D01: Eight additional Module 1.02 draft atomic-operation/ABA cards; 16/34 objectives provisionally assessed and taught, 14/14 drafts contextually linked. No new practical execution.
 - [ ] Review the Module 1.02 inventory and cards, then author/verify remaining focused notes-first batches and integrated practical; proceed one module-sized batch at a time and incorporate pilot feedback.
 - [ ] Decompose, author, verify and approve remaining seven concurrency modules (1.02–1.08); full M01 D04–D06 required before M02 acceptance.
 - [ ] Assemble all eight approved modules with 100% teaching and assessment coverage, contextual links, practical, STAR, representative design/mock practice and role-based study guide.

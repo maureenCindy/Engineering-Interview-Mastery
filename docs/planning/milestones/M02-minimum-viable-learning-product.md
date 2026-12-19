@@ -34,10 +34,11 @@ Pillar 1 (modules 1.01–1.08) of frozen SYLLABUS-001 v1.0. Reuse the M01 framew
 
 Until M01-D04–D06 are resolved, use module-sized, reviewable draft batches (not mass generation); flag source/version/evidence limits and review dependencies. Material pilot findings pause affected work and require an impact check before reusing an affected template. Draft content can be used in private development but not a release. Full first-pillar coverage and all existing release gates remain required. Avoid adding infrastructure or content outside the MVP merely to optimize for hypothetical future scale.
 
-- [ ] M02.1: Module 1.02 — [draft inventory r1](../objectives/LO-1.02.md) prepared (31 source clauses, 34 draft objectives); first six lock/condition cards map 7/34 provisionally. Owner accepted draft direction for continued authoring; formal technical/editorial/mapping approvals, remaining batches and reference practical pending.
+- [ ] M02.1: Module 1.02 — [draft inventory r1](../objectives/LO-1.02.md) prepared (31 source clauses, 34 draft objectives); 14 rich draft assessments map 16/34 provisionally (locks/conditions and CAS/atomic primitives). Owner accepted draft direction for continued authoring; formal technical/editorial/mapping approvals, remaining batches and reference practical pending.
 - [x] M02-D02 owner approved spec to proceed; module-local note contract and separate teaching/linkage validation implemented for review.
 - [x] M02-D02 Module 1.01 [reviewer preview](../../../notes/01-concurrency/1.01/README.md): nine draft notes, 27/27 provisional teaching objective coverage and 12/12 contextual draft card linkage. No actual note or card approvals; JDK 25 practical execution outstanding.
-- [ ] Review 1.01 notes, schema and semantic relevance; execute representative learner calibration; prepare 1.02 notes and link existing cards. Continue notes-first for remaining objectives.
+- [x] M02-D02 Module 1.02 partial [reviewer preview](../../../notes/01-concurrency/1.02/README.md): 11 draft notes, 16/34 provisional teaching objective coverage, 14/14 contextual draft card linkage (including all six earlier cards). No new runtime evidence.
+- [ ] Review 1.01/1.02 notes, schema and semantic relevance; execute representative learner calibration; continue notes-first for remaining 1.02 objectives (017–034) and integrated practical.
 - [ ] M02.2: Module 1.03 — same gates.
 - [ ] M02.3: Module 1.04 — same gates.
 - [ ] M02.4: Module 1.05 — same gates.
