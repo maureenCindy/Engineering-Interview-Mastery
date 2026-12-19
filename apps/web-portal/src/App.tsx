@@ -10,10 +10,13 @@ import ArrowForwardRounded from "@mui/icons-material/ArrowForwardRounded";
 import ArrowBackRounded from "@mui/icons-material/ArrowBackRounded";
 import SearchOutlined from "@mui/icons-material/SearchOutlined";
 import RefreshRounded from "@mui/icons-material/RefreshRounded";
+import InsightsOutlined from "@mui/icons-material/InsightsOutlined";
+import LogoutOutlined from "@mui/icons-material/LogoutOutlined";
+import BoltOutlined from "@mui/icons-material/BoltOutlined";
 import TerminalRounded from "@mui/icons-material/TerminalRounded";
-import { request, type SystemStatus, type Catalogue, type Module, type ModuleContent, type Note, type Card, type Answer } from "./api";
+import { request, mutate, ApiError, type LearnerProfile, type Progress, type StudyState, type Rating, type ReviewResult, type SystemStatus, type Catalogue, type Module, type ModuleContent, type Note, type Card, type Answer } from "./api";
 
-type View = "overview" | "curriculum" | "review" | "status";
+type View = "overview" | "curriculum" | "review" | "progress" | "status";
 type Detail = { kind: "module"; id: string } | { kind: "note"; id: string; module: string } | { kind: "card"; id: string; module: string } | null;
 const pillars = [
   "Concurrency & multithreading", "Distributed systems & networking", "JVM, SQL & performance",
@@ -24,6 +27,7 @@ const menu = [
   { key: "overview", name: "Overview", icon: SpaceDashboardOutlined },
   { key: "curriculum", name: "Curriculum", icon: MenuBookOutlined },
   { key: "review", name: "Flashcards", icon: StyleOutlined },
+  { key: "progress", name: "My progress", icon: InsightsOutlined },
   { key: "status", name: "System status", icon: SettingsOutlined }
 ] as const;
 const sectionTitles: Record<string, string> = {
@@ -34,7 +38,7 @@ const sectionTitles: Record<string, string> = {
   key_takeaways: "Key takeaways"
 };
 
-type Load<T> = { state: "loading" } | { state: "ready"; data: T } | { state: "error"; error: string };
+type Load<T> = { state: "loading" } | { state: "ready"; data: T } | { state: "error"; error: string; status?: number };
 function useResource<T>(path: string | null) {
   const [data, setData] = useState<Load<T>>({ state: "loading" });
   const [reload, setReload] = useState(0);
@@ -44,10 +48,11 @@ function useResource<T>(path: string | null) {
     setData({ state: "loading" });
     request<T>(path, { signal: controller.signal })
       .then(value => { if (!controller.signal.aborted) setData({ state: "ready", data: value }); })
-      .catch(error => { if (!controller.signal.aborted) setData({ state: "error", error: error instanceof Error ? error.message : "Unable to connect." }); });
+      .catch(error => { if (!controller.signal.aborted) setData({ state: "error", error: error instanceof Error ? error.message : "Unable to connect.", status: error instanceof ApiError ? error.status : undefined }); });
     return () => controller.abort();
   }, [path, reload]);
-  return { data, refresh: () => setReload(x => x + 1) };
+  const refresh = useCallback(() => setReload(x => x + 1), []);
+  return { data, refresh };
 }
 function Loading() { return <div aria-label="Loading" role="status"><Skeleton height={72} /><Skeleton height={130} /></div>; }
 function Warning({ text, retry }: { text: string; retry?: () => void }) {
@@ -76,48 +81,71 @@ export function App() {
   const [drawer, setDrawer] = useState(false);
   const [cardsOnly, setCardsOnly] = useState(false);
   const system = useResource<SystemStatus>("/api/v1/system");
-  const catalogue = useResource<Catalogue>(system.data.state === "ready" && system.data.data.curriculum === "development-preview" ? "/api/v1/preview/catalogue" : null);
+  const learnerMode = system.data.state === "ready" && system.data.data.authentication === "oidc";
+  const profile = useResource<LearnerProfile>(learnerMode ? "/api/v1/me" : null);
+  const signedIn = learnerMode && profile.data.state === "ready";
+  const progress = useResource<Progress>(signedIn ? "/api/v1/progress" : null);
+  useEffect(() => { if (signedIn && (view === "overview" || view === "progress")) progress.refresh(); }, [view, signedIn, progress.refresh]);
+  const catalogue = useResource<Catalogue>(system.data.state === "ready" && system.data.data.curriculum === "development-preview" && (!learnerMode || signedIn) ? "/api/v1/preview/catalogue" : null);
   const catalog = system.data.state === "ready" && system.data.data.curriculum === "development-preview" && catalogue.data.state === "ready" ? catalogue.data.data : null;
   const navigate = useCallback((next: View) => {
     setView(next); setDetail(null); setCardsOnly(next === "review"); setDrawer(false);
   }, []);
   const openModule = (id: string, flashcards = false) => { setView(flashcards ? "review" : "curriculum"); setCardsOnly(flashcards); setDetail({ kind: "module", id }); };
-  const openNote = (id: string, module: string) => { setDetail({ kind: "note", id, module }); };
-  const openCard = (id: string, module: string) => { setDetail({ kind: "card", id, module }); };
+  const openNote = (id: string, module: string) => { setView("curriculum"); setDetail({ kind: "note", id, module }); };
+  const openCard = (id: string, module: string) => { setView("review"); setCardsOnly(true); setDetail({ kind: "card", id, module }); };
+  const [logoutError, setLogoutError] = useState("");
+  async function signOut() {
+    try { await mutate<void>("/logout", "POST"); window.location.reload(); }
+    catch (err) { setLogoutError(err instanceof Error ? err.message : "Could not sign out."); }
+  }
   const nav = <nav aria-label="Main navigation" className="navigation">
-    {menu.map(({ key, name, icon: Icon }) => <button type="button" key={key} onClick={() => navigate(key)} aria-current={view === key ? "page" : undefined} className={view === key ? "nav-item active" : "nav-item"}><Icon fontSize="small" /><span>{name}</span></button>)}
+    {menu.filter(item => item.key !== "progress" || signedIn).map(({ key, name, icon: Icon }) => <button type="button" key={key} onClick={() => navigate(key)} aria-current={view === key ? "page" : undefined} className={view === key ? "nav-item active" : "nav-item"}><Icon fontSize="small" /><span>{name}</span></button>)}
   </nav>;
   const brand = <div className="brand"><span className="brand-mark"><TerminalRounded /></span><span>Engineering <strong>Interview Mastery</strong></span></div>;
   const previewModules = catalog?.modules.filter(m => m.availability !== "unavailable") ?? [];
   const page = detail ? "Module library" : menu.find(x => x.key === view)?.name;
   const refresh = () => { system.refresh(); catalogue.refresh(); };
 
+  if (learnerMode && !signedIn) return <div className="signin-shell">
+    <div className="signin-brand">{brand}</div>
+    <div className="signin-panel">
+      <div className="signin-copy"><span className="eyebrow">Your engineering journey</span><h1>Learn with focus.<br />Interview with confidence.</h1><p>Build a habit of explaining complex systems clearly, one concept at a time.</p>
+      <div className="signin-features"><span><MenuBookOutlined /> Contextual learning notes</span><span><StyleOutlined /> Active recall & spaced review</span><span><InsightsOutlined /> Personal study progress</span></div></div>
+      <div className="signin-action"><span className="brand-mark"><TerminalRounded /></span><h2>Welcome to your workspace</h2><p>Sign in with your local test identity to keep your practice history and pick up where you left off.</p>
+      {profile.data.state === "loading" ? <Loading /> : profile.data.state === "error" && profile.data.status !== 401 ? <Warning text={profile.data.error} retry={profile.refresh} /> : <Button component="a" href="/oauth2/authorization/learning" variant="contained" size="large" endIcon={<ArrowForwardRounded />}>Sign in to continue</Button>}
+      <small>Private development only. Use synthetic test credentials; no live payments.</small></div>
+    </div>
+  </div>;
   return <div className="app-shell">
     <a className="skip" href="#main-content">Skip to content</a>
-    <aside className="sidebar">{brand}{nav}<div className="sidebar-end"><span className="status-dot" /> Development preview<br /><small>No accounts or live payments</small></div></aside>
+    <aside className="sidebar">{brand}{nav}<div className="sidebar-end"><span className="status-dot" /> Development preview<br /><small>{signedIn ? "Private learner test · payments disabled" : "No accounts or live payments"}</small></div></aside>
     <Drawer open={drawer} onClose={() => setDrawer(false)} slotProps={{ paper: { sx: { width: "min(84vw, 304px)" } } }}>
       <div className="drawer-heading">{brand}<IconButton aria-label="Close navigation" onClick={() => setDrawer(false)}><CloseRounded /></IconButton></div>{nav}
     </Drawer>
     <div className="workspace">
-      <header className="topbar"><div className="header-left"><IconButton className="mobile-menu" aria-label="Open navigation" onClick={() => setDrawer(true)}><MenuRounded /></IconButton><span className="breadcrumb">{page}</span></div><span className="topbar-preview">Development preview</span></header>
+      <header className="topbar"><div className="header-left"><IconButton className="mobile-menu" aria-label="Open navigation" onClick={() => setDrawer(true)}><MenuRounded /></IconButton><span className="breadcrumb">{page}</span></div><div className="topbar-account">{signedIn && profile.data.state === "ready" ? <><span className="account-name">{profile.data.data.displayName}</span><IconButton aria-label="Sign out" onClick={signOut}><LogoutOutlined /></IconButton></> : <span className="topbar-preview">Development preview</span>}</div></header>
       <main id="main-content" tabIndex={-1}>
-        <div className="notice"><span className="status-dot" /><span>Local development · Draft content only. No live payments or saved learner progress.</span></div>
-        {view === "status" ? <>
+        <div className="notice"><span className="status-dot" /><span>{signedIn ? "Local learner test · Draft curriculum · Progress is private and saved. No live payments." : "Local development · Draft content only. No live payments or saved learner progress."}</span></div>
+        {logoutError && <Warning text={logoutError} />}
+        {view === "progress" && signedIn && profile.data.state === "ready" ? <ProgressPage profile={profile.data.data} progress={progress.data} refresh={() => {profile.refresh(); progress.refresh();}} openCard={openCard} openModule={openModule} modules={previewModules} /> : view === "status" ? <>
           <PageTitle title="System status" description="Inspect the actual connection and enabled capabilities." />
           <section className="panel"><div className="section-heading"><h2>Application services</h2><Button startIcon={<RefreshRounded />} onClick={refresh}>Refresh connection</Button></div>
             {system.data.state === "loading" ? <Loading /> : system.data.state === "error" ? <Warning text={system.data.error} retry={refresh} /> :
-              <dl className="status-grid"><dt>Backend API</dt><dd>Connected</dd><dt>Content</dt><dd>{system.data.data.curriculum === "development-preview" ? "Isolated draft preview" : "Not loaded"}</dd><dt>Authentication</dt><dd>Not configured</dd><dt>Payments</dt><dd>Disabled</dd></dl>}
+              <dl className="status-grid"><dt>Backend API</dt><dd>Connected</dd><dt>Content</dt><dd>{system.data.data.curriculum === "development-preview" ? "Isolated draft preview" : "Not loaded"}</dd><dt>Authentication</dt><dd>{learnerMode ? "OIDC (local synthetic accounts)" : "Not configured"}</dd><dt>Learner state</dt><dd>{learnerMode ? "PostgreSQL" : "Not persisted"}</dd><dt>Payments</dt><dd>Disabled</dd></dl>}
           </section>
-        </> : detail ? <DetailPane key={detail.kind + detail.id} detail={detail} cardsOnly={cardsOnly} openModule={openModule} openNote={openNote} openCard={openCard} close={() => setDetail(null)} /> :
+        </> : detail ? <DetailPane key={detail.kind + detail.id} detail={detail} cardsOnly={cardsOnly} openModule={openModule} openNote={openNote} openCard={openCard} close={() => setDetail(null)} persistent={signedIn} onReviewed={progress.refresh} /> :
           view === "overview" ? <>
-            <div className="hero"><div><p className="eyebrow">Senior · Staff · Principal</p><h1>Build deeper engineering judgement.</h1><p>Study a concept, practise explaining it, and revisit the reasoning when you need it.</p><Button variant="contained" endIcon={<ArrowForwardRounded />} onClick={() => navigate("curriculum")}>Explore curriculum</Button></div><div className="hero-art" aria-hidden="true"><TerminalRounded /><div className="hero-line" /><div className="hero-line short" /><div className="hero-line medium" /></div></div>
+            {signedIn && profile.data.state === "ready" && <div className="learner-welcome"><div><p className="eyebrow">Your study workspace</p><h1>Welcome, {profile.data.data.displayName.split(" ")[0]}.</h1><p>Preparing for <strong>{profile.data.data.targetRole} Engineer</strong></p></div><Button variant="outlined" onClick={() => navigate("progress")} endIcon={<ArrowForwardRounded />}>My progress</Button></div>}
+            {signedIn && progress.data.state === "ready" && <StudySummary progress={progress.data.data} openCard={openCard} explore={() => navigate("curriculum")} />}
+            {!signedIn && <div className="hero"><div><p className="eyebrow">Senior · Staff · Principal</p><h1>Build deeper engineering judgement.</h1><p>Study a concept, practise explaining it, and revisit the reasoning when you need it.</p><Button variant="contained" endIcon={<ArrowForwardRounded />} onClick={() => navigate("curriculum")}>Explore curriculum</Button></div><div className="hero-art" aria-hidden="true"><TerminalRounded /><div className="hero-line" /><div className="hero-line short" /><div className="hero-line medium" /></div></div>}
             {system.data.state === "error" && <Warning text={system.data.error} retry={refresh} />}
             {system.data.state === "loading" ? <Loading /> : catalog ? <>
-              <div className="stats"><Metric label="Learning notes" value={catalog.noteCount} /><Metric label="Flashcards" value={catalog.cardCount} /><Metric label="Provisional objectives (2 modules)" value={`${catalog.provisionalAssessed}/${catalog.objectiveCount}`} /><Metric label="Modules available" value={previewModules.length} /></div>
+              {!signedIn && <div className="stats"><Metric label="Learning notes" value={catalog.noteCount} /><Metric label="Flashcards" value={catalog.cardCount} /><Metric label="Provisional objectives (2 modules)" value={`${catalog.provisionalAssessed}/${catalog.objectiveCount}`} /><Metric label="Modules available" value={previewModules.length} /></div>}
               <div className="section-heading"><h2>Start learning</h2><Button endIcon={<ArrowForwardRounded />} onClick={() => navigate("curriculum")}>All modules</Button></div>
               <div className="module-grid">{previewModules.map(module => <ModuleTile key={module.id} module={module} open={() => openModule(module.id)} />)}</div>
             </> : <section className="panel"><h2>Curriculum preview</h2><p>The content has not been loaded into this local service. Check the system connection and fixture setup.</p><Button onClick={() => navigate("status")}>View system status</Button>{catalogue.data.state === "error" && <Warning text={catalogue.data.error} retry={refresh} />}</section>}
-          </> : <CataloguePage modules={catalog?.modules ?? []} linked={!!catalog} loading={system.data.state === "loading" || (system.data.state === "ready" && system.data.data.curriculum === "development-preview" && catalogue.data.state === "loading")} cardsOnly={view === "review"} open={openModule} status={() => navigate("status")} />}
+          </> : <CataloguePage modules={catalog?.modules ?? []} linked={!!catalog} loading={system.data.state === "loading" || (system.data.state === "ready" && system.data.data.curriculum === "development-preview" && catalogue.data.state === "loading")} cardsOnly={view === "review"} persistent={signedIn} open={openModule} status={() => navigate("status")} />}
       </main>
       <footer>Engineering Interview Mastery <span>·</span> Local development workspace</footer>
     </div>
@@ -126,12 +154,12 @@ export function App() {
 
 function PageTitle({ title, description }: { title: string; description: string }) { return <div className="page-title"><h1>{title}</h1><p>{description}</p></div>; }
 function Metric({ label, value }: { label: string; value: string | number }) { return <div className="metric"><span>{label}</span><strong>{value}</strong></div>; }
-function CataloguePage({ modules, linked, loading, cardsOnly, open, status }: { modules: Module[]; linked: boolean; loading: boolean; cardsOnly: boolean; open: (id: string, flashcards?: boolean) => void; status: () => void }) {
+function CataloguePage({ modules, linked, loading, cardsOnly, persistent, open, status }: { modules: Module[]; linked: boolean; loading: boolean; cardsOnly: boolean; persistent: boolean; open: (id: string, flashcards?: boolean) => void; status: () => void }) {
   const [query, setQuery] = useState("");
   const [available, setAvailable] = useState(true);
   const filtered = modules.filter(m => (!available && !cardsOnly || m.availability !== "unavailable") && `${m.id} ${m.title}`.toLowerCase().includes(query.trim().toLowerCase()));
   return <>
-    <PageTitle title={cardsOnly ? "Flashcards" : "Curriculum"} description={cardsOnly ? "Choose a module to practise with its draft question bank. Reviews are not saved in this preview." : "Browse the syllabus by pillar. Only the owner-reviewed development snapshot is available for practice."} />
+    <PageTitle title={cardsOnly ? "Flashcards" : "Curriculum"} description={cardsOnly ? (persistent ? "Choose a module to practise. Your completed reviews are saved." : "Choose a module to practise with its draft question bank. Reviews are not saved in this preview.") : "Browse the syllabus by pillar. Only the owner-reviewed development snapshot is available for practice."} />
     {loading ? <Loading /> : !linked ? <section className="panel"><h2>No content loaded</h2><p>Start the backend with the local development fixture.</p><Button onClick={status}>Check connection</Button></section> : <>
       <div className="filter-bar"><label className="search"><SearchOutlined /><input aria-label="Search modules" placeholder="Search modules" value={query} onChange={e => setQuery(e.target.value)} /></label>{!cardsOnly && <label className="check"><input type="checkbox" checked={available} onChange={e => setAvailable(e.target.checked)} /> Available preview only</label>}</div>
       <p className="muted result-count" role="status">{filtered.length} {filtered.length === 1 ? "module" : "modules"}</p>
@@ -141,9 +169,10 @@ function CataloguePage({ modules, linked, loading, cardsOnly, open, status }: { 
   </>;
 }
 
-function DetailPane({ detail, cardsOnly, openModule, openNote, openCard, close }: { detail: NonNullable<Detail>; cardsOnly: boolean; openModule: (id: string, flashcards?: boolean) => void; openNote: (id: string, module: string) => void; openCard: (id: string, module: string) => void; close: () => void }) {
+function DetailPane({ detail, cardsOnly, openModule, openNote, openCard, close, persistent, onReviewed }: { detail: NonNullable<Detail>; cardsOnly: boolean; openModule: (id: string, flashcards?: boolean) => void; openNote: (id: string, module: string) => void; openCard: (id: string, module: string) => void; close: () => void; persistent: boolean; onReviewed: () => void }) {
   if (detail.kind === "module") return <ModulePage id={detail.id} cardsOnly={cardsOnly} openNote={openNote} openCard={openCard} back={close} />;
   if (detail.kind === "note") return <NotePage id={detail.id} openCard={id => openCard(id, detail.module)} back={() => openModule(detail.module)} />;
+  if (persistent) return <PersistentCardPage id={detail.id} back={() => openModule(detail.module, true)} onReviewed={onReviewed} />;
   return <CardPage id={detail.id} openNote={id => openNote(id, detail.module)} back={() => openModule(detail.module, true)} />;
 }
 
@@ -200,5 +229,82 @@ function CardPage({ id, openNote, back }: { id: string; openNote: (id: string) =
     </article><aside className="panel related"><h2>Consult notes</h2><p className="muted">Read without losing your place. Consultation is assisted study, not independent recall.</p>{card.data.data.relatedNotes.map(n => <Button key={n.id} onClick={() => { setConsultId(n.id); setAssisted(true); }} endIcon={<MenuBookOutlined />}>{n.title}</Button>)}{assisted && <Chip color="primary" variant="outlined" label="Assisted rehearsal" size="small" />}
       {consultId && <div className="consult-box"><Button onClick={() => setConsultId(null)} startIcon={<CloseRounded />}>Return to question</Button>{consult.data.state === "loading" ? <Loading /> : consult.data.state === "error" ? <Warning text={consult.data.error} /> : <><h3>{consult.data.data.title}</h3>{Object.entries(consult.data.data.sections).map(([key,text]) => <section key={key}><h4>{sectionTitles[key] ?? key}</h4><p>{text}</p></section>)}<Button onClick={() => openNote(consultId)}>Open full note (leave question)</Button></>}</div>}
     </aside></div>
+  </>}</>;
+}
+
+function formatDue(value: string) {
+  return new Intl.DateTimeFormat(undefined, {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}).format(new Date(value));
+}
+function StudySummary({progress,openCard,explore}:{progress:Progress; openCard:(id:string,module:string)=>void; explore:()=>void}) {
+  const next = progress.resume ?? progress.dueCards[0];
+  return <section className="study-summary">
+    <div className="today-focus"><span className="focus-icon"><BoltOutlined /></span><div><span className="eyebrow">Your next step</span><h2>{progress.resume ? "Continue your practice" : progress.due > 0 ? `${progress.due} reviews due` : progress.reviewed > 0 ? "Keep your momentum" : "Ready to learn?"}</h2><p>{progress.resume ? "Pick up at your last unfinished card." : progress.due > 0 ? "Revisit a concept before moving on." : progress.reviewed > 0 ? "Explore another concept or revisit a card." : "Choose a module and try your first flashcard."}</p></div><Button variant="contained" onClick={() => next ? openCard(next.cardId,next.moduleId) : explore()}>{progress.resume ? "Resume" : progress.due > 0 ? "Review now" : progress.reviewed > 0 ? "Keep learning" : "Start learning"}</Button></div>
+    <div className="summary-stats"><Metric label="Cards reviewed" value={`${progress.reviewed}/${progress.available}`} /><Metric label="Reviews due" value={progress.due} /><Metric label="Unaided reviews" value={progress.unaidedReviews} /></div>
+  </section>;
+}
+function ProgressPage({profile,progress,refresh,openCard,openModule,modules}:{ profile:LearnerProfile;progress:Load<Progress>;refresh:()=>void;openCard:(id:string,module:string)=>void;openModule:(id:string,cards?:boolean)=>void;modules:Module[]}) {
+  const [role,setRole] = useState(profile.targetRole);
+  const [saving,setSaving] = useState(false);
+  const [message,setMessage] = useState("");
+  async function saveRole() {
+    setSaving(true); setMessage("");
+    try { await mutate<LearnerProfile>("/api/v1/me/profile","PATCH",{targetRole:role,version:profile.version}); refresh(); }
+    catch (e) { setMessage(e instanceof Error ? e.message : "Unable to save."); }
+    finally {setSaving(false);}
+  }
+  return <><PageTitle title="My progress" description="Small, consistent steps add up. Your ratings are your own study reflections, not a competency score." />
+    <section className="panel role-panel"><div><h2>Interview target</h2><p className="muted">Your selected level is pinned to new practice attempts.</p></div><div className="role-controls"><label htmlFor="target-role">Target role</label><select id="target-role" value={role} onChange={e=>setRole(e.target.value as LearnerProfile["targetRole"])}><option>Senior</option><option>Staff</option><option>Principal</option></select><Button variant="contained" disabled={saving || role===profile.targetRole} onClick={saveRole}>Save target</Button></div>{message && <Warning text={message}/>}</section>
+    {progress.state==="loading" ? <Loading/> : progress.state==="error" ? <Warning text={progress.error} retry={refresh}/> : <>
+      <StudySummary progress={progress.data} openCard={openCard} explore={()=>openModule(modules[0]?.id ?? "1.01")}/>
+      <div className="progress-layout"><section className="panel"><h2>Module progress</h2><p className="muted">Distinct current flashcards you have rated.</p>
+        {progress.data.modules.map(m=><div className="module-progress-row" key={m.moduleId}><div><strong>{modules.find(x=>x.id===m.moduleId)?.title ?? m.moduleId}</strong><span>{m.reviewed} / {m.available}</span></div><LinearProgress variant="determinate" value={m.available ? 100*m.reviewed/m.available : 0} aria-label={`Module ${m.moduleId} reviewed`}/><Button onClick={()=>openModule(m.moduleId,true)}>Practise module</Button></div>)}</section>
+      <section className="panel"><h2>Practice history</h2><dl className="status-grid"><dt>Total reviews</dt><dd>{progress.data.totalReviews}</dd><dt>Unaided</dt><dd>{progress.data.unaidedReviews}</dd><dt>Assisted</dt><dd>{progress.data.assistedReviews}</dd></dl><p className="muted">Consulting a note is valuable study. It is recorded separately from unaided recall.</p><h3>Due next</h3>{progress.data.dueCards.length ? progress.data.dueCards.map(c=><Button key={c.cardId} onClick={()=>openCard(c.cardId,c.moduleId)}>{c.cardId} · {formatDue(c.dueAt)}</Button>) : <p className="muted">No scheduled reviews due right now.</p>}</section></div>
+    </>}
+  </>;
+}
+
+function AnswerContent({answer}:{answer:Answer}) {
+  return <div className="answer" aria-live="polite"><h3>Reference answer</h3><p>{answer.recallAnswer}</p><h3>Reasoning framework</h3><ul>{answer.answerFramework.map((x,i)=><li key={i}>{x}</li>)}</ul><h3>Expected indicators</h3><ul>{answer.expectedIndicators.map(x=><li key={x.id}>{x.criterion}</li>)}</ul><h3>Red flags</h3><ul>{answer.redFlags.map((x,i)=><li key={i}>{x}</li>)}</ul><h3>Verification</h3><p>{answer.verification}</p><h3>Follow-up questions</h3><ul>{answer.followUps.map((x,i)=><li key={i}>{x.prompt}</li>)}</ul></div>;
+}
+function PersistentCardPage({id,back,onReviewed}:{id:string;back:()=>void;onReviewed:()=>void}) {
+  const card = useResource<Card>(`/api/v1/preview/cards/${encodeURIComponent(id)}`);
+  const path = `/api/v1/preview/learner/cards/${encodeURIComponent(id)}`;
+  const initial = useResource<{item:StudyState|null}>(path+"/state");
+  const [item,setItem] = useState<StudyState|null>(null);
+  const [answer,setAnswer] = useState<Answer|null>(null);
+  const [busy,setBusy] = useState(false);
+  const [error,setError] = useState("");
+  const [consultId,setConsultId] = useState<string|null>(null);
+  const [review,setReview] = useState<ReviewResult|null>(null);
+  const [pending,setPending] = useState<{rating:Rating;key:string}|null>(null);
+  const consult = useResource<Note>(consultId ? `/api/v1/preview/notes/${encodeURIComponent(consultId)}` : null);
+  useEffect(()=>{if(initial.data.state==="ready") setItem(initial.data.data.item)},[initial.data]);
+  async function action(operation:"attempt"|"consult"|"reveal"|"review", value?:string) {
+    setBusy(true);setError("");
+    try {
+      if(operation==="attempt") {setItem(await mutate<StudyState>(path+"/attempt","POST"));onReviewed();}
+      if(operation==="consult") {setItem(await mutate<StudyState>(path+"/consult","POST",{noteId:value}));setConsultId(value!);onReviewed();}
+      if(operation==="reveal" && item) {const next=await mutate<{item:StudyState;answer:Answer}>(path+"/reveal","POST",{itemId:item.itemId});setItem(next.item);setAnswer(next.answer);onReviewed();}
+      if(operation==="review" && item && answer) {
+        const rating=value as Rating;
+        const key= pending?.rating===rating ? pending.key : crypto.randomUUID();
+        setPending({rating,key});
+        const result=await mutate<ReviewResult>(path+"/review","POST",{itemId:item.itemId,version:item.version,requestKey:key,rating});
+        setReview(result);setPending(null);onReviewed();
+      }
+    } catch(e) {setError(e instanceof Error ? e.message : "Unable to save your activity.");}
+    finally {setBusy(false);}
+  }
+  const reset=()=>{setItem(null);setAnswer(null);setConsultId(null);setReview(null);setPending(null);setError("");initial.refresh();};
+  return <><Back onClick={back} label="Back to cards"/>{card.data.state==="loading" || initial.data.state==="loading" ? <Loading/> : card.data.state==="error" ? <Warning text={card.data.error} retry={card.refresh}/> : initial.data.state==="error" ? <Warning text={initial.data.error} retry={initial.refresh}/> : <>
+    <PageTitle title="Active recall" description={`${card.data.data.id} · Revision ${card.data.data.revision} · Development preview`}/>
+    <div className="reader-layout"><article className="panel flashcard"><div className="tile-meta"><Chip label={card.data.data.type} color="primary" size="small" variant="outlined"/><span className="muted">{card.data.data.targetLevels.join(" · ")}</span></div><h2>{card.data.data.prompt}</h2><p className="muted">Think through your answer first. Your attempt and rating are saved, not your spoken or personal answer.</p>
+      <div className="card-actions">{!item?.attempted ? <Button variant="contained" disabled={busy} onClick={()=>action("attempt")}>I've attempted this</Button> : !answer ? <Button variant="contained" disabled={busy} onClick={()=>action("reveal")}>{item.revealed ? "Continue to answer" : "Reveal answer"}</Button> : null}</div>
+      {error && <Warning text={error}/>}
+      {answer && <AnswerContent answer={answer}/>}
+      {answer && !review && <section className="rating-section"><h3>How did it go?</h3><p>Choose an honest self-rating to schedule your next review.</p><div className="rating-grid">{(["Again","Hard","Good","Easy"] as Rating[]).map((rating,i)=><Button key={rating} variant="outlined" className={`rating rating-${i}`} disabled={busy || !!pending && pending.rating!==rating} onClick={()=>action("review",rating)}><strong>{rating}</strong><small>{["Need another try","Some gaps","Mostly recalled","Confident recall"][i]}</small></Button>)}</div>{pending && error && <p className="muted">Retry the same rating to avoid duplicate reviews. If your state changed, return to the card and refresh.</p>}</section>}
+      {review && <section className="review-saved" role="status"><h3>Review saved</h3><p>Next review: {formatDue(review.dueAt)} · {review.assisted ? "Assisted" : "Unaided"}</p><Button variant="contained" onClick={back}>Back to cards</Button><Button onClick={reset}>Practise again</Button></section>}
+    </article><aside className="panel related"><h2>Consult notes</h2><p className="muted">Your assisted practice is saved separately from unaided review.</p>{card.data.data.relatedNotes.map(n=><Button key={n.id} disabled={busy || !!review} onClick={()=>action("consult",n.id)} endIcon={<MenuBookOutlined/>}>{n.title}</Button>)}{item?.assisted && <Chip color="primary" variant="outlined" label="Assisted rehearsal" size="small"/>}
+    {consultId && <div className="consult-box"><Button onClick={()=>setConsultId(null)} startIcon={<CloseRounded/>}>Return to question</Button>{consult.data.state==="loading"?<Loading/>:consult.data.state==="error"?<Warning text={consult.data.error}/>:<><h3>{consult.data.data.title}</h3>{Object.entries(consult.data.data.sections).map(([key,text])=><section key={key}><h4>{sectionTitles[key]??key}</h4><p>{text}</p></section>)}</>}</div>}</aside></div>
   </>}</>;
 }

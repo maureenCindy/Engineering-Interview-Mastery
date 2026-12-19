@@ -3,7 +3,7 @@ export interface SystemStatus {
   environment: "development";
   curriculum: "not-loaded" | "development-preview";
   payments: "disabled";
-  authentication: "not-configured";
+  authentication: "not-configured" | "oidc";
 }
 export interface Module {
   id: string;
@@ -64,16 +64,38 @@ export interface ModuleContent {
   cards: CardListItem[];
 }
 
+export interface LearnerProfile { displayName: string; targetRole: "Senior" | "Staff" | "Principal"; version: number }
+export interface StudyState { itemId: string; attempted: boolean; revealed: boolean; assisted: boolean; version: number }
+export type Rating = "Again" | "Hard" | "Good" | "Easy";
+export interface ReviewResult { rating: Rating; assisted: boolean; dueAt: string; intervalMinutes: number }
+export interface Progress {
+  reviewed: number; available: number; due: number; totalReviews: number; assistedReviews: number; unaidedReviews: number;
+  modules: { moduleId: string; reviewed: number; available: number; due: number }[];
+  dueCards: { cardId: string; moduleId: string; dueAt: string }[];
+  resume: { cardId: string; moduleId: string; attempted: boolean; revealed: boolean; assisted: boolean } | null;
+}
+export class ApiError extends Error {
+  constructor(readonly status: number, message: string) { super(message); }
+}
+
 export async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const response = await fetch(path, {
     ...options, cache: "no-store",
     headers: { Accept: "application/json", ...options?.headers },
   });
   if (!response.ok) {
-    throw new Error(response.status === 404 ? "This material is not available in the preview." : "The local service could not complete the request.");
+    throw new ApiError(response.status, response.status === 401 ? "Your session has ended. Sign in again." : response.status === 404 ? "This material is not available in the preview." : response.status === 409 ? "Your study state has changed. Refresh before retrying." : "The local service could not complete the request.");
   }
+  if (response.status === 204) return undefined as T;
   if (!(response.headers.get("content-type") ?? "").includes("application/json")) {
     throw new Error("The local service did not return JSON.");
   }
   return response.json() as Promise<T>;
+}
+
+
+export async function mutate<T>(path: string, method: "POST" | "PATCH", body?: unknown): Promise<T> {
+  const csrf = await request<{ token: string; headerName: string }>("/api/v1/csrf");
+  return request<T>(path, { method, headers: { [csrf.headerName]: csrf.token, ...(body !== undefined ? {"Content-Type":"application/json"} : {}) },
+    ...(body !== undefined ? { body: JSON.stringify(body) } : {}) });
 }
