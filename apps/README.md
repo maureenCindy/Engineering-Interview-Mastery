@@ -1,6 +1,8 @@
 # Local learning portal
 
-This is the first executable, **non-commercial development preview**, not the released subscription MVP. It runs entirely on loopback, uses the frozen draft snapshot, and has no accounts, paid access, durable progress, database, or production publishing.
+**Persistent learner mode:** see [apps/dev/README.md](dev/README.md) for the opt-in PostgreSQL + Flyway + OIDC study workspace. The instructions below remain the isolated stateless preview.
+
+This is the first executable, **non-commercial development preview**, not the released subscription MVP. The stateless mode runs entirely on loopback, uses the frozen draft snapshot, and has no accounts, paid access, durable progress, database, or production publishing.
 
 ## Requirements
 
