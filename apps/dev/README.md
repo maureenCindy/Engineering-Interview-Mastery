@@ -89,7 +89,7 @@ npm run test:learner
 
 Export the two test passwords in the test runner's shell. Playwright launches the built frontend on port 4173. The test expects a fresh disposable DB, two staged manifests, no active publication and the explicit A grant. It verifies the actual OIDC login, learner-vs-operator isolation, CSRF, initial publication through the UI, review/resume, exact retry/concurrency, rollback and irreversible release revocation, stale release rejection, and responsive layout. `PLAYWRIGHT_CHROMIUM_EXECUTABLE` can select a trusted local Chromium binary.
 
-After the first scenario succeeds, stop the API and start it again with the **same database**, omitting the bundle and manifest configuration. Then run `EIM_TEST_RESTART_ONLY=true npm run test:learner` to exercise authenticated reading and review history without source-file configuration. Each invocation intentionally skips the other scenario. Do not run this against a production database.
+After the first scenario succeeds, stop the API and start it again with the **same database**, omitting the bundle and manifest configuration. Then run `EIM_TEST_RESTART_ONLY=true npm run test:learner` to exercise authenticated reading, study-plan/bookmark/queue persistence and review history without source-file configuration. Each invocation intentionally skips the other scenario. Do not run this against a production database.
 
 The original stateless preview regression remains `npm run test:e2e` against an API started with learner mode disabled. No automatic production deployment is configured.
 
