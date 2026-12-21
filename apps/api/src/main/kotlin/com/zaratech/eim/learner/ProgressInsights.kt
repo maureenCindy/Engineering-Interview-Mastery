@@ -125,10 +125,10 @@ class ProgressInsightsStore(private val jdbc:JdbcTemplate,private val clock:Cloc
 @RestController
 @ConditionalOnProperty(name=["eim.learner.enabled"],havingValue="true")
 class ProgressInsightsController(private val learner:LearnerStore,private val releases:ReleaseStore,
-    private val insights:ProgressInsightsStore) {
+    private val insights:ProgressInsightsStore,private val billing:com.zaratech.eim.billing.BillingStore) {
     @GetMapping("/api/v1/progress/insights")
     fun insights(@AuthenticationPrincipal principal:OidcUser):ResponseEntity<ProgressInsights> {
         val account=learner.account(principal)
-        return releases.withOptionalActive { ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(insights.report(account.id,it)) }
+        return releases.withOptionalActive { ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(insights.report(account.id,it.takeIf { billing.allowed(account.id) })) }
     }
 }

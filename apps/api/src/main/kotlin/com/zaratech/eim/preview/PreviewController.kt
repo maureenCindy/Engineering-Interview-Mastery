@@ -18,7 +18,7 @@ import java.util.UUID
 
 @RestController
 @RequestMapping("/api/v1/preview")
-class PreviewController(private val content: ContentAccess, private val learners:ObjectProvider<LearnerStore>, @Value("\${eim.learner.enabled:false}") private val learnerEnabled: Boolean) {
+class PreviewController(private val content: ContentAccess, private val learners:ObjectProvider<LearnerStore>, private val billing:ObjectProvider<com.zaratech.eim.billing.BillingStore>, @Value("\${eim.learner.enabled:false}") private val learnerEnabled: Boolean) {
     private fun missing(): Nothing = throw ResponseStatusException(HttpStatus.NOT_FOUND)
     private fun conflict(): Nothing = throw ResponseStatusException(HttpStatus.CONFLICT)
     private fun ok(data: Any) = ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(data)
@@ -35,7 +35,8 @@ class PreviewController(private val content: ContentAccess, private val learners
         if (learnerEnabled) {
             val principal=SecurityContextHolder.getContext().authentication?.principal as? OidcUser
                 ?: throw ResponseStatusException(HttpStatus.UNAUTHORIZED)
-            learners.getObject().account(principal)
+            val a=learners.getObject().account(principal)
+            billing.getObject().requirePremium(a.id)
         }
         f(snapshot)
     }

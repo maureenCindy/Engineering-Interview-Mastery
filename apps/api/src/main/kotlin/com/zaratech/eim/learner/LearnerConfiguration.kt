@@ -84,8 +84,10 @@ class LearnerConfiguration {
     }
 
     @Bean
-    fun learnerSecurity(http: HttpSecurity, @Value("\${eim.learner.browser-origin:http://127.0.0.1:5173}") origin: String): SecurityFilterChain =
-        http.authorizeHttpRequests { auth ->
+    fun learnerSecurity(http: HttpSecurity, @Value("\${eim.learner.browser-origin:http://127.0.0.1:5173}") origin: String, billing:com.zaratech.eim.billing.BillingConfiguration): SecurityFilterChain =
+        http.csrf { csrf -> if(billing.enabled)csrf.ignoringRequestMatchers("/api/v1/billing/webhooks/paystack") }
+          .authorizeHttpRequests { auth ->
+            if(billing.enabled)auth.requestMatchers(org.springframework.http.HttpMethod.POST,"/api/v1/billing/webhooks/paystack").permitAll()
             auth.requestMatchers("/api/v1/system","/api/v1/csrf","/actuator/health","/oauth2/authorization/**","/login/oauth2/**","/error").permitAll()
             auth.anyRequest().authenticated()
         }.oauth2Login { it.defaultSuccessUrl("$origin/",true) }

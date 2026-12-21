@@ -10,6 +10,10 @@ import org.springframework.context.ConfigurableApplicationContext
 class DevelopmentBoundary : ApplicationContextInitializer<ConfigurableApplicationContext> {
     override fun initialize(context: ConfigurableApplicationContext) {
         validate(context.environment.activeProfiles.toSet())
+        require(context.environment.getProperty("eim.billing.mode","disabled")=="disabled" ||
+            context.environment.getProperty("eim.learner.enabled","false")=="true") {
+            "Billing simulation requires authenticated learner mode."
+        }
         require(context.environment.getProperty("server.address") == "127.0.0.1") {
             "Development API must bind to loopback."
         }

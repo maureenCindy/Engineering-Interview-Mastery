@@ -17,7 +17,7 @@ data class Story(val id:UUID,val version:Long,val updatedAt:String,val draft:Sto
 
 @Service
 @ConditionalOnProperty(name=["eim.learner.enabled"],havingValue="true")
-class StoryStore(private val jdbc:JdbcTemplate,private val tx:TransactionTemplate) {
+class StoryStore(private val jdbc:JdbcTemplate,private val tx:TransactionTemplate,private val billing:com.zaratech.eim.billing.BillingStore) {
     private fun missing():Nothing = throw ResponseStatusException(HttpStatus.NOT_FOUND)
     private fun conflict():Nothing = throw ResponseStatusException(HttpStatus.CONFLICT)
     private fun invalid():Nothing = throw ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY)
@@ -55,6 +55,7 @@ class StoryStore(private val jdbc:JdbcTemplate,private val tx:TransactionTemplat
     }
     fun create(account:UUID,id:UUID,input:StoryDraft):Story = transaction {
         lock(account)
+        billing.requirePremium(account)
         val d=validate(input)
         val prior=read(account,id)
         if(prior!=null) {
