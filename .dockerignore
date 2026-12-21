@@ -1,0 +1,16 @@
+.git
+**/.git
+**/.gradle
+**/.kotlin
+**/build
+**/node_modules
+**/dist
+**/test-results
+**/playwright-report
+**/__pycache__
+**/.venv
+**/.env
+**/.env.*
+**/generated
+**/candidate-responses
+**/review-history

@@ -1,6 +1,6 @@
 export interface SystemStatus {
   status: "available";
-  environment: "development";
+  environment: "development" | "staging";
   curriculum: "not-loaded" | "development-preview" | "approved-release";
   publicationVersion?: number | null;
   payments: "disabled"|"simulator";
@@ -90,11 +90,11 @@ export async function request<T>(path: string, options?: RequestInit): Promise<T
     headers: { Accept: "application/json", ...options?.headers },
   });
   if (!response.ok) {
-    throw new ApiError(response.status, response.status === 401 ? "Your session has ended. Sign in again." : response.status === 404 ? "This material is not available in the preview." : response.status === 409 ? "Your study state has changed. Refresh before retrying." : "The local service could not complete the request.");
+    throw new ApiError(response.status, response.status === 401 ? "Your session has ended. Sign in again." : response.status === 404 ? "This material is not available in the preview." : response.status === 409 ? "Your study state has changed. Refresh before retrying." : "The service could not complete the request.");
   }
   if (response.status === 204) return undefined as T;
   if (!(response.headers.get("content-type") ?? "").includes("application/json")) {
-    throw new Error("The local service did not return JSON.");
+    throw new Error("The service did not return JSON.");
   }
   return response.json() as Promise<T>;
 }

@@ -46,3 +46,13 @@ dependencyLocking { lockAllConfigurations() }
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()
 }
+
+// One same-origin static portal in the deployable JAR. Local API-only builds
+// remain independent of Node; staging must supply the verified frontend build.
+if (providers.gradleProperty("includePortal").orNull == "true") {
+    tasks.processResources {
+        val portal = layout.projectDirectory.dir("../web-portal/dist")
+        doFirst { require(portal.file("index.html").asFile.isFile) { "Build the web portal first." } }
+        from(portal) { into("static") }
+    }
+}

@@ -1,0 +1,34 @@
+# Owner-only evaluation; no databases, workers, disks or paid plans provisioned.
+services:
+  - type: web
+    name: eim-staging
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: "off"
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: staging
+      - key: EIM_STAGING_ENABLED
+        value: "true"
+      - key: EIM_BILLING_MODE
+        value: disabled
+      - key: EIM_LEARNER_BROWSER_ORIGIN
+        sync: false
+      - key: EIM_LEARNER_JDBC_URL
+        sync: false
+      - key: EIM_LEARNER_DB_USER
+        sync: false
+      - key: EIM_LEARNER_DB_PASSWORD
+        sync: false
+      - key: EIM_LEARNER_OIDC_ISSUER
+        sync: false
+      - key: EIM_LEARNER_OIDC_CLIENT_ID
+        sync: false
+      - key: EIM_LEARNER_OIDC_CLIENT_SECRET
+        sync: false
+      - key: EIM_STAGING_SUBJECTS
+        sync: false
