@@ -27,7 +27,7 @@ In a second terminal (with `JAVA_HOME` set to JDK25), export `EIM_LEARNER_DB_PAS
 
 ```sh
 python -m pip install -r requirements-dev.txt
-python tools/export_content_release.py --profile DEV_FIXTURE --version dev-2026-12-19 \
+python tools/export_content_release.py --profile DEV_FIXTURE --with-practice --version dev-practice-2026-12-21 \
   --output apps/api/generated/dev-release.json
 # Copy the printed Manifest SHA-256 from the independently checked export.
 export EIM_DEV_MANIFEST='<verified manifest digest>'
@@ -43,6 +43,8 @@ java -jar build/libs/engineering-interview-mastery-api-0.1.0-SNAPSHOT.jar \
   --eim.learner.oidc-issuer=http://127.0.0.1:8180/realms/eim-test \
   --eim.learner.oidc-client-id=eim-web
 ```
+
+The opt-in `--with-practice` switch binds the six existing Module 1.01 companion files to the manifest while preserving the exact note/card snapshot digest. Use a **new version label** when adding companions to a previously staged release; do not overwrite its immutable manifest. Older releases without companions still work for study, but Labs & mocks is unavailable. The pack is draft-only and never authorizes an approved release.
 
 The browser origin defaults to the Vite dev server at port 5173. In a third terminal from the repo root:
 
@@ -71,10 +73,10 @@ On restart omit `eim.content.bundles` and `eim.content.trusted-manifests`: the p
 
 ## Run the end-to-end test against a fresh synthetic database
 
-Generate a second test publication containing the **same** pinned content bytes (not a new curriculum revision):
+Generate a second test publication containing the **same** pinned note/card bytes (not a new curriculum revision), but without the optional companions; this exercises availability and invalidation:
 
 ```sh
-python tools/export_content_release.py --profile DEV_FIXTURE --version dev-2026-12-19-b \
+python tools/export_content_release.py --profile DEV_FIXTURE --version dev-practice-2026-12-21-b \
   --output apps/api/generated/dev-release-b.json
 ```
 
@@ -84,15 +86,17 @@ For the test, use a fresh disposable database, both comma-separated bundle paths
 npm run build
 npm test
 npx playwright install chromium
-npm run test:learner
+EIM_TEST_WITH_PRACTICE=true npm run test:learner
 ```
 
-Export the two test passwords in the test runner's shell. Playwright launches the built frontend on port 4173. The test expects a fresh disposable DB, two staged manifests, no active publication and the explicit A grant. It verifies the actual OIDC login, learner-vs-operator isolation, CSRF, initial publication through the UI, review/resume, exact retry/concurrency, rollback and irreversible release revocation, stale release rejection, and responsive layout. `PLAYWRIGHT_CHROMIUM_EXECUTABLE` can select a trusted local Chromium binary.
+Export the two test passwords in the test runner's shell. Playwright launches the built frontend on port 4173. The test expects a fresh disposable DB, two staged manifests, no active publication and the explicit A grant. It verifies the actual OIDC login, learner-vs-operator isolation, CSRF, initial publication through the UI, review/resume, exact retry/concurrency, rollback and irreversible release revocation, stale release rejection, practice companion provenance, local lab downloads, timer/rehearsal transitions, self-observation isolation, non-counting mock completion, and responsive layout. For the legacy regression, stage the original companion-free versions `dev-2026-12-19` and `dev-2026-12-19-b` and omit `EIM_TEST_WITH_PRACTICE`. `PLAYWRIGHT_CHROMIUM_EXECUTABLE` can select a trusted local Chromium binary.
 
-After the first scenario succeeds, stop the API and start it again with the **same database**, omitting the bundle and manifest configuration. Then run `EIM_TEST_RESTART_ONLY=true npm run test:learner` to exercise authenticated reading, study-plan/bookmark/queue persistence, private STAR draft recovery/deletion and review history without source-file configuration. Each invocation intentionally skips the other scenario. Do not run this against a production database.
+After the first scenario succeeds, stop the API and start it again with the **same database**, omitting the bundle and manifest configuration. Then run `EIM_TEST_WITH_PRACTICE=true EIM_TEST_RESTART_ONLY=true npm run test:learner` to exercise authenticated reading, study-plan/bookmark/queue persistence, private STAR draft recovery/deletion, rehearsal timer/history/companion recovery and review history without source-file configuration. Each invocation intentionally skips the other scenario. Do not run this against a production database.
+
+The learner **Labs & mocks** workspace renders the candidate instructions, exact starter file and role-guided mock prompts from the active draft release. After a recorded attempt the learner may inspect the reference code; download and run the supplied examples in a private isolated local folder. The browser/API do not run candidate code, accept code uploads or grade technical competency. The timer continues while running even if the learner leaves the page, and pause is explicit. Do not use real employer or customer data.
 
 The original stateless preview regression remains `npm run test:e2e` against an API started with learner mode disabled. No automatic production deployment is configured.
 
 ## Approved release boundary
 
-The exporter also supports `--profile APPROVED_RELEASE --version ... --module 1.01 --approval-ref docs/...md --output apps/api/generated/...json`. It fails for the present draft modules; it requires a clean checkout and complete approved module scopes, verified canonical artifact reviews and validator graph. A separate maintainer must verify actual semantic and release approval evidence before allowlisting the manifest digest; a hash or file-reference alone is not independent approval. The runtime repeats manifest/profile/digest/graph checks and rejects the pinned draft as approved. Actual eligible content, complete canonical source-file manifest (inventories, schemas, companion exercise files), CI artifact provenance, objective/assessment projection, global artifact withdrawal, shared secure staging/production profile, and production operator MFA are not yet accepted. Local application remains development-only.
+The exporter also supports `--profile APPROVED_RELEASE --version ... --module 1.01 --approval-ref docs/...md --output apps/api/generated/...json`. It fails for the present draft modules; it requires a clean checkout and complete approved module scopes, verified canonical artifact reviews and validator graph. A separate maintainer must verify actual semantic and release approval evidence before allowlisting the manifest digest; a hash or file-reference alone is not independent approval. The runtime repeats manifest/profile/digest/graph checks and rejects the pinned draft as approved. Actual eligible content, complete canonical source-file manifest (inventories, schemas, independently approved companion exercise files), CI artifact provenance, objective/assessment projection, global artifact withdrawal, shared secure staging/production profile, and production operator MFA are not yet accepted. Local application remains development-only.
