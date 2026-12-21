@@ -4,6 +4,7 @@ import CreditCardOutlined from "@mui/icons-material/CreditCardOutlined";
 import CheckCircleOutline from "@mui/icons-material/CheckCircleOutlineOutlined";
 import LockOutlined from "@mui/icons-material/LockOutlined";
 import {mutate,request,type BillingStatus} from "./api";
+import {AccountPrivacy} from "./AccountPrivacy";
 const path="/api/v1/billing";
 const names:Record<BillingStatus["state"],string>={PREVIEW:"Free development preview",NOT_SUBSCRIBED:"Not subscribed",PENDING:"Awaiting verified payment",
   FAILED:"Payment failed",ACTIVE:"Active",PAST_DUE:"Payment issue",CANCELLED:"Cancelled · paid access continues",EXPIRED:"Expired",REVOKED:"Access revoked",RECONCILING:"Verification required"};
@@ -85,5 +86,6 @@ export function BillingPage({status,onStatus,learn}:{status:BillingStatus|null;o
         </div>
       </section>}
     </>}
+    <AccountPrivacy/>
   </div>;
 }

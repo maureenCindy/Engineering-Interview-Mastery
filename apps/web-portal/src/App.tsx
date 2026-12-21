@@ -114,6 +114,18 @@ export function App() {
     return()=>{stopped=true;window.clearInterval(t);window.removeEventListener("focus",check);};
   },[signedIn,simulation,view]);
   useEffect(()=>{if(!premium)setDetail(null);},[premium]);
+  // A terminated session or a closure in another tab must hide cached private
+  // views promptly; every sensitive API independently enforces lifecycle.
+  useEffect(()=>{
+    if(!signedIn)return;
+    let stopped=false;
+    async function check(){
+      try{await request<LearnerProfile>("/api/v1/me");}
+      catch(e){if(!stopped&&e instanceof ApiError&&[401,403,410].includes(e.status))window.location.replace("/");}
+    }
+    const timer=window.setInterval(check,15000);window.addEventListener("focus",check);
+    return()=>{stopped=true;window.clearInterval(timer);window.removeEventListener("focus",check);};
+  },[signedIn]);
   const contentLoaded=system.data.state==="ready" && system.data.data.curriculum!=="not-loaded";
   const approvedRelease=system.data.state==="ready" && system.data.data.curriculum==="approved-release";
   const publisher=signedIn && profile.data.state==="ready" && profile.data.data.publisher===true;
@@ -157,7 +169,8 @@ export function App() {
       <div className="signin-copy"><span className="eyebrow">Your engineering journey</span><h1>Learn with focus.<br />Interview with confidence.</h1><p>Build a habit of explaining complex systems clearly, one concept at a time.</p>
       <div className="signin-features"><span><MenuBookOutlined /> Contextual learning notes</span><span><StyleOutlined /> Active recall & spaced review</span><span><InsightsOutlined /> Personal study progress</span></div></div>
       <div className="signin-action"><span className="brand-mark"><TerminalRounded /></span><h2>Welcome to your workspace</h2><p>Sign in with your local test identity to keep your practice history and pick up where you left off.</p>
-      {profile.data.state === "loading" ? <Loading /> : profile.data.state === "error" && profile.data.status !== 401 ? <Warning text={profile.data.error} retry={profile.refresh} /> : <Button component="a" href="/oauth2/authorization/learning" variant="contained" size="large" endIcon={<ArrowForwardRounded />}>Sign in to continue</Button>}
+      {new URLSearchParams(window.location.search).get("account")==="closed"&&<Alert severity="success">Your local portal account is closed. Test renewals have stopped.</Alert>}
+      {profile.data.state === "loading" ? <Loading /> : profile.data.state === "error" && profile.data.status !== 401 && profile.data.status !== 410 ? <Warning text={profile.data.error} retry={profile.refresh} /> : <>{profile.data.state==="error"&&profile.data.status===410&&<Alert severity="info">This portal account is closed. You may sign in with a different test identity.</Alert>}<Button component="a" href="/oauth2/authorization/learning" variant="contained" size="large" endIcon={<ArrowForwardRounded />}>Sign in to continue</Button></>}
       <small>Private development only. Use synthetic test credentials; no live payments.</small></div>
     </div>
   </div>;

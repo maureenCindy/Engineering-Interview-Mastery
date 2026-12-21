@@ -14,7 +14,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:learner": "playwright test --config playwright.learner.config.ts",
-    "test:billing": "playwright test --config playwright.billing.config.ts"
+    "test:billing": "playwright test --config playwright.billing.config.ts",
+    "test:rights": "playwright test --config playwright.rights.config.ts"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",

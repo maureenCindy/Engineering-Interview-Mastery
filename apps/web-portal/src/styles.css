@@ -274,3 +274,14 @@ footer span{margin:0 6px}
 .billing-locked p,.billing-locked h2{margin:0}
 .billing-sim{border-style:dashed}
 @media(max-width:800px){.billing-grid{grid-template-columns:1fr}.billing-page .MuiButton-root,.billing-locked .MuiButton-root{min-height:44px}.billing-offer>.MuiButton-root,.billing-status>.MuiButton-root{width:100%}}
+
+.privacy-panel { display: grid; gap: 14px; min-width: 0; }
+.privacy-heading { display: flex; align-items: center; gap: 16px; }
+.privacy-heading h2, .privacy-heading p, .privacy-danger h3, .privacy-danger p { margin: 0; }
+.privacy-heading > div { min-width: 0; }
+.privacy-danger { display: grid; gap: 10px; border-top: 1px solid var(--border, #dce5ee); padding-top: 18px; }
+.privacy-danger button { justify-self: start; }
+@media (max-width: 420px) {
+  .privacy-panel .study-actions { display: grid; grid-template-columns: 1fr; }
+  .privacy-panel .study-actions button, .privacy-panel .study-actions a, .privacy-danger button { width: 100%; }
+}
