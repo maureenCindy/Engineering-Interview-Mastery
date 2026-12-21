@@ -138,3 +138,22 @@ export interface RehearsalStep {
 export interface RehearsalDetail {
   session:RehearsalSummary;current:RehearsalStep|null;items:RehearsalResult[];debrief:RehearsalMaterial[];
 }
+
+export interface RecallProgress {
+  moduleId:string;available:number;reviewed:number;newCards:number;revised:number;due:number;difficult:number;assisted:number;
+}
+export type InsightReason = "due"|"rehearsal-gap"|"revised"|"recall-difficulty"|"assisted"|"rehearsal-unobserved"|"new";
+export interface InsightAction {
+  reason:InsightReason;cardId:string;moduleId:string;prompt:string;notes:{id:string;title:string}[];
+  mode:RehearsalMode|null;labPath:LabPath|null;
+}
+export type CriterionStatus = Observation|"not-practised";
+export interface RehearsalInsight {
+  cardId:string;moduleId:string;mode:RehearsalMode;labPath:LabPath|null;
+  criteria:{id:string;criterion:string|null;status:CriterionStatus}[];
+}
+export interface ProgressInsights {
+  releaseId:string|null;role:LearnerProfile["targetRole"];studyPlan:StudyPlan;
+  modules:RecallProgress[];unavailableModules:number;practiceAvailable:boolean;
+  rehearsals:RehearsalInsight[];actions:InsightAction[];
+}

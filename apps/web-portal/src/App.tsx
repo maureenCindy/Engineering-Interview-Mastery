@@ -15,13 +15,14 @@ import LogoutOutlined from "@mui/icons-material/LogoutOutlined";
 import BoltOutlined from "@mui/icons-material/BoltOutlined";
 import RecordVoiceOverOutlined from "@mui/icons-material/RecordVoiceOverOutlined";
 import ScienceOutlined from "@mui/icons-material/ScienceOutlined";
+import { InsightsPanel } from "./ProgressInsights";
 import { RehearsalPage } from "./RehearsalPage";
 import { PracticePage } from "./PracticePage";
 import PublishOutlined from "@mui/icons-material/PublishOutlined";
 import { StudyPage, BookmarkButton } from "./StudyPage";
 import { PublishingPage } from "./PublishingPage";
 import TerminalRounded from "@mui/icons-material/TerminalRounded";
-import { request, mutate, ApiError, type LearnerProfile, type Progress, type StudyState, type Rating, type ReviewResult, type SystemStatus, type Catalogue, type Module, type ModuleContent, type Note, type Card, type Answer } from "./api";
+import { request, mutate, ApiError, type LearnerProfile, type LabPath, type ProgressInsights, type Progress, type StudyState, type Rating, type ReviewResult, type SystemStatus, type Catalogue, type Module, type ModuleContent, type Note, type Card, type Answer } from "./api";
 
 type View = "overview" | "study" | "practice" | "rehearsal" | "curriculum" | "review" | "progress" | "publishing" | "status";
 type Detail = { kind: "module"; id: string } | { kind: "note"; id: string; module: string } | { kind: "card"; id: string; module: string; queueId?:string } | null;
@@ -89,6 +90,7 @@ function ModuleTile({ module, open, cardsOnly = false }: { module: Module; open:
 export function App() {
   const [view, setView] = useState<View>("overview");
   const [detail, setDetail] = useState<Detail>(null);
+  const [nextLabPath,setNextLabPath] = useState<LabPath|undefined>();
   const [storyDirty,setStoryDirty] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [cardsOnly, setCardsOnly] = useState(false);
@@ -105,7 +107,7 @@ export function App() {
   const catalog = contentLoaded && catalogue.data.state === "ready" ? catalogue.data.data : null;
   const navigate = useCallback((next: View) => {
     if(storyDirty&&next!==view&&!window.confirm("Discard your unsaved story changes?"))return;
-    setView(next); setDetail(null); setCardsOnly(next === "review"); setDrawer(false);
+    setNextLabPath(undefined); setView(next); setDetail(null); setCardsOnly(next === "review"); setDrawer(false);
   }, [storyDirty,view]);
   const openModule = (id: string, flashcards = false) => { setView(flashcards ? "review" : "curriculum"); setCardsOnly(flashcards); setDetail({ kind: "module", id }); };
   const openNote = (id: string, module: string) => { setView("curriculum"); setDetail({ kind: "note", id, module }); };
@@ -154,7 +156,7 @@ export function App() {
       <main id="main-content" tabIndex={-1}>
         <div className="notice"><span className="status-dot" /><span>{signedIn ? `Local learner test · ${approvedRelease ? "Approved release (local test)" : contentLoaded ? "Draft curriculum" : "No active release"} · ${catalog?.releaseVersion ? "Release "+catalog.releaseVersion+" · " : ""}Progress is private and saved. No live payments.` : "Local development · Draft content only. No live payments or saved learner progress."}</span></div>
         {logoutError && <Warning text={logoutError} />}
-        {view==="publishing" && publisher ? <PublishingPage onChanged={refresh}/> : view==="study" && signedIn ? <StudyPage modules={previewModules} releaseId={catalog?.releaseId} openNote={openNote} openCard={openCard}/> : view==="rehearsal" && signedIn && profile.data.state==="ready" ? <RehearsalPage role={profile.data.data.targetRole} openCard={openCard}/> : view==="practice" && signedIn && profile.data.state==="ready" ? <PracticePage role={profile.data.data.targetRole} onDirty={setStoryDirty}/> : view === "progress" && signedIn && profile.data.state === "ready" ? <ProgressPage profile={profile.data.data} progress={contentLoaded ? progress.data : {state:"error",error:"No active content release. Your saved history is retained."}} refresh={() => {profile.refresh(); progress.refresh();}} openCard={openCard} openModule={openModule} modules={previewModules} /> : view === "status" ? <>
+        {view==="publishing" && publisher ? <PublishingPage onChanged={refresh}/> : view==="study" && signedIn ? <StudyPage modules={previewModules} releaseId={catalog?.releaseId} openNote={openNote} openCard={openCard}/> : view==="rehearsal" && signedIn && profile.data.state==="ready" ? <RehearsalPage role={profile.data.data.targetRole} openCard={openCard} initialLabPath={nextLabPath}/> : view==="practice" && signedIn && profile.data.state==="ready" ? <PracticePage role={profile.data.data.targetRole} onDirty={setStoryDirty}/> : view === "progress" && signedIn && profile.data.state === "ready" ? <ProgressPage profile={profile.data.data} progress={contentLoaded ? progress.data : {state:"error",error:"No active content release. Your saved history is retained."}} refresh={() => {profile.refresh(); progress.refresh();}} openCard={openCard} openNote={openNote} openModule={openModule} modules={previewModules} releaseId={catalog?.releaseId} openStudy={()=>navigate("study")} openRehearsal={path=>{navigate("rehearsal");setNextLabPath(path);}} /> : view === "status" ? <>
           <PageTitle title="System status" description="Inspect the actual connection and enabled capabilities." />
           <section className="panel"><div className="section-heading"><h2>Application services</h2><Button startIcon={<RefreshRounded />} onClick={refresh}>Refresh connection</Button></div>
             {system.data.state === "loading" ? <Loading /> : system.data.state === "error" ? <Warning text={system.data.error} retry={refresh} /> :
@@ -269,7 +271,8 @@ function StudySummary({progress,openCard,explore}:{progress:Progress; openCard:(
     <div className="summary-stats"><Metric label="Cards reviewed" value={`${progress.reviewed}/${progress.available}`} /><Metric label="Reviews due" value={progress.due} /><Metric label="Unaided reviews" value={progress.unaidedReviews} /></div>
   </section>;
 }
-function ProgressPage({profile,progress,refresh,openCard,openModule,modules}:{ profile:LearnerProfile;progress:Load<Progress>;refresh:()=>void;openCard:(id:string,module:string)=>void;openModule:(id:string,cards?:boolean)=>void;modules:Module[]}) {
+function ProgressPage({profile,progress,refresh,openCard,openNote,openModule,modules,releaseId,openStudy,openRehearsal}:{ profile:LearnerProfile;progress:Load<Progress>;refresh:()=>void;openCard:(id:string,module:string)=>void;openNote:(id:string,module:string)=>void;openModule:(id:string,cards?:boolean)=>void;modules:Module[];releaseId?:string;openStudy:()=>void;openRehearsal:(path?:LabPath)=>void}) {
+  const insights=useResource<ProgressInsights>("/api/v1/progress/insights",releaseId);
   const [role,setRole] = useState(profile.targetRole);
   const [saving,setSaving] = useState(false);
   const [message,setMessage] = useState("");
@@ -282,10 +285,9 @@ function ProgressPage({profile,progress,refresh,openCard,openModule,modules}:{ p
   return <><PageTitle title="My progress" description="Small, consistent steps add up. Your ratings are your own study reflections, not a competency score." />
     <section className="panel role-panel"><div><h2>Interview target</h2><p className="muted">Your selected level is pinned to new practice attempts.</p></div><div className="role-controls"><label htmlFor="target-role">Target role</label><select id="target-role" value={role} onChange={e=>setRole(e.target.value as LearnerProfile["targetRole"])}><option>Senior</option><option>Staff</option><option>Principal</option></select><Button variant="contained" disabled={saving || role===profile.targetRole} onClick={saveRole}>Save target</Button></div>{message && <Warning text={message}/>}</section>
     {progress.state==="loading" ? <Loading/> : progress.state==="error" ? <Warning text={progress.error} retry={refresh}/> : <>
-      <StudySummary progress={progress.data} openCard={openCard} explore={()=>openModule(modules[0]?.id ?? "1.01")}/>
-      <div className="progress-layout"><section className="panel"><h2>Module progress</h2><p className="muted">Distinct current flashcards you have rated.</p>
-        {progress.data.modules.map(m=><div className="module-progress-row" key={m.moduleId}><div><strong>{modules.find(x=>x.id===m.moduleId)?.title ?? m.moduleId}</strong><span>{m.reviewed} / {m.available}</span></div><LinearProgress variant="determinate" value={m.available ? 100*m.reviewed/m.available : 0} aria-label={`Module ${m.moduleId} reviewed`}/><Button onClick={()=>openModule(m.moduleId,true)}>Practise module</Button></div>)}</section>
-      <section className="panel"><h2>Practice history</h2><dl className="status-grid"><dt>Total reviews</dt><dd>{progress.data.totalReviews}</dd><dt>Unaided</dt><dd>{progress.data.unaidedReviews}</dd><dt>Assisted</dt><dd>{progress.data.assistedReviews}</dd></dl><p className="muted">Consulting a note is valuable study. It is recorded separately from unaided recall.</p><h3>Due next</h3>{progress.data.dueCards.length ? progress.data.dueCards.map(c=><Button key={c.cardId} onClick={()=>openCard(c.cardId,c.moduleId)}>{c.cardId} · {formatDue(c.dueAt)}</Button>) : <p className="muted">No scheduled reviews due right now.</p>}</section></div>
+      <div className="summary-stats progress-overview-stats"><Metric label="Cards reviewed" value={`${progress.data.reviewed}/${progress.data.available}`}/><Metric label="Reviews due" value={progress.data.due}/><Metric label="Unaided reviews (all-time)" value={progress.data.unaidedReviews}/></div>
+      {insights.data.state==="loading"?<Loading/>:insights.data.state==="error"?<Warning text={insights.data.error} retry={insights.refresh}/>:insights.data.data.releaseId===releaseId&&insights.data.data.role===profile.targetRole?<InsightsPanel report={insights.data.data} modules={modules} openCard={openCard} openNote={openNote} openModule={openModule} openStudy={openStudy} openRehearsal={openRehearsal}/>:<Warning text="Your release or target has changed. Refresh to see the current report." retry={()=>{refresh();insights.refresh();}}/>}
+      <section className="panel"><h2>All-time practice history</h2><dl className="status-grid"><dt>Total reviews</dt><dd>{progress.data.totalReviews}</dd><dt>Unaided</dt><dd>{progress.data.unaidedReviews}</dd><dt>Assisted</dt><dd>{progress.data.assistedReviews}</dd></dl><p className="muted">Consulting a note is valuable study. It is recorded separately from unaided recall.</p><h3>Due next</h3>{progress.data.dueCards.length ? progress.data.dueCards.map(c=><Button key={c.cardId} onClick={()=>openCard(c.cardId,c.moduleId)}>{c.cardId} · {formatDue(c.dueAt)}</Button>) : <p className="muted">No scheduled reviews due right now.</p>}</section>
     </>}
   </>;
 }

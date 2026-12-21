@@ -55,10 +55,10 @@ function Timer({elapsed,running,planned}:{elapsed:number;running:boolean;planned
   </div>;
 }
 
-export function RehearsalPage({role,openCard}:{role:LearnerProfile["targetRole"];openCard:(id:string,module:string)=>void}) {
+export function RehearsalPage({role,openCard,initialLabPath}:{role:LearnerProfile["targetRole"];openCard:(id:string,module:string)=>void;initialLabPath?:LabPath}) {
   const [library,setLibrary]=useState<RehearsalLibrary|null>(null);
   const [detail,setDetail]=useState<RehearsalDetail|null>(null);
-  const [labPath,setLabPath]=useState<LabPath>("lost-update");
+  const [labPath,setLabPath]=useState<LabPath>(initialLabPath??"lost-update");
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState("");
   const [observations,setObservations]=useState<Record<string,Observation>>({});
