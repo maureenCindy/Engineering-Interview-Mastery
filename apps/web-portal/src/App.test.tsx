@@ -9,7 +9,7 @@ test("displays local capability limits and permits real status navigation", asyn
     status: "available", environment: "development", curriculum: "not-loaded", payments: "disabled", authentication: "not-configured"
   }), { headers: { "Content-Type": "application/json" } })));
   render(<App />);
-  await screen.findByText(/The content has not been loaded/);
+  await screen.findByText(/No active content release is available/);
   await userEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name: "System status" }));
   expect(await screen.findByText("Connected")).toBeInTheDocument();
   expect(screen.getByText("Disabled")).toBeInTheDocument();

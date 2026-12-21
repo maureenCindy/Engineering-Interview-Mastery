@@ -13,10 +13,12 @@ import RefreshRounded from "@mui/icons-material/RefreshRounded";
 import InsightsOutlined from "@mui/icons-material/InsightsOutlined";
 import LogoutOutlined from "@mui/icons-material/LogoutOutlined";
 import BoltOutlined from "@mui/icons-material/BoltOutlined";
+import PublishOutlined from "@mui/icons-material/PublishOutlined";
+import { PublishingPage } from "./PublishingPage";
 import TerminalRounded from "@mui/icons-material/TerminalRounded";
 import { request, mutate, ApiError, type LearnerProfile, type Progress, type StudyState, type Rating, type ReviewResult, type SystemStatus, type Catalogue, type Module, type ModuleContent, type Note, type Card, type Answer } from "./api";
 
-type View = "overview" | "curriculum" | "review" | "progress" | "status";
+type View = "overview" | "curriculum" | "review" | "progress" | "publishing" | "status";
 type Detail = { kind: "module"; id: string } | { kind: "note"; id: string; module: string } | { kind: "card"; id: string; module: string } | null;
 const pillars = [
   "Concurrency & multithreading", "Distributed systems & networking", "JVM, SQL & performance",
@@ -28,6 +30,7 @@ const menu = [
   { key: "curriculum", name: "Curriculum", icon: MenuBookOutlined },
   { key: "review", name: "Flashcards", icon: StyleOutlined },
   { key: "progress", name: "My progress", icon: InsightsOutlined },
+  { key: "publishing", name: "Publishing", icon: PublishOutlined },
   { key: "status", name: "System status", icon: SettingsOutlined }
 ] as const;
 const sectionTitles: Record<string, string> = {
@@ -39,18 +42,18 @@ const sectionTitles: Record<string, string> = {
 };
 
 type Load<T> = { state: "loading" } | { state: "ready"; data: T } | { state: "error"; error: string; status?: number };
-function useResource<T>(path: string | null) {
+function useResource<T>(path: string | null, releaseId?:string) {
   const [data, setData] = useState<Load<T>>({ state: "loading" });
   const [reload, setReload] = useState(0);
   useEffect(() => {
     if (!path) return;
     const controller = new AbortController();
     setData({ state: "loading" });
-    request<T>(path, { signal: controller.signal })
+    request<T>(path, { signal: controller.signal, headers: releaseId ? {"X-Content-Release":releaseId} : undefined })
       .then(value => { if (!controller.signal.aborted) setData({ state: "ready", data: value }); })
       .catch(error => { if (!controller.signal.aborted) setData({ state: "error", error: error instanceof Error ? error.message : "Unable to connect.", status: error instanceof ApiError ? error.status : undefined }); });
     return () => controller.abort();
-  }, [path, reload]);
+  }, [path, reload, releaseId]);
   const refresh = useCallback(() => setReload(x => x + 1), []);
   return { data, refresh };
 }
@@ -60,7 +63,7 @@ function Warning({ text, retry }: { text: string; retry?: () => void }) {
 }
 function Badge({ module }: { module: Module }) {
   return <Chip size="small" variant="outlined" color={module.availability === "unavailable" ? "default" : "primary"}
-    label={module.availability === "preview" ? "Draft preview" : module.availability === "partial-preview" ? "Partial draft" : "Not available"} />;
+    label={module.availability === "released" ? "Released" : module.availability === "preview" ? "Draft preview" : module.availability === "partial-preview" ? "Partial draft" : "Not available"} />;
 }
 function ModuleTile({ module, open, cardsOnly = false }: { module: Module; open: () => void; cardsOnly?: boolean }) {
   return <article className="module-card">
@@ -68,7 +71,7 @@ function ModuleTile({ module, open, cardsOnly = false }: { module: Module; open:
     <h3>{module.title}</h3>
     <p className="muted">{module.availability === "unavailable" ? "Content not authored for this preview." : `${module.notes} learning notes · ${module.cards} flashcards`}</p>
     {module.availability !== "unavailable" && <>
-      <div className="progress-label"><span>Provisional objectives assessed</span><strong>{module.assessed}/{module.objectives}</strong></div>
+      <div className="progress-label"><span>{module.availability==="released" ? "Approved objectives assessed" : "Provisional objectives assessed"}</span><strong>{module.assessed}/{module.objectives}</strong></div>
       <LinearProgress aria-label="Provisional assessed objectives" variant="determinate" value={module.objectives ? module.assessed / module.objectives * 100 : 0} />
       <Button className="module-action" variant="text" endIcon={<ArrowForwardRounded />} onClick={open}>{cardsOnly ? "View flashcards" : "Explore module"}</Button>
     </>}
@@ -84,10 +87,13 @@ export function App() {
   const learnerMode = system.data.state === "ready" && system.data.data.authentication === "oidc";
   const profile = useResource<LearnerProfile>(learnerMode ? "/api/v1/me" : null);
   const signedIn = learnerMode && profile.data.state === "ready";
-  const progress = useResource<Progress>(signedIn ? "/api/v1/progress" : null);
+  const contentLoaded=system.data.state==="ready" && system.data.data.curriculum!=="not-loaded";
+  const approvedRelease=system.data.state==="ready" && system.data.data.curriculum==="approved-release";
+  const publisher=signedIn && profile.data.state==="ready" && profile.data.data.publisher===true;
+  const progress = useResource<Progress>(signedIn && contentLoaded ? "/api/v1/progress" : null);
   useEffect(() => { if (signedIn && (view === "overview" || view === "progress")) progress.refresh(); }, [view, signedIn, progress.refresh]);
-  const catalogue = useResource<Catalogue>(system.data.state === "ready" && system.data.data.curriculum === "development-preview" && (!learnerMode || signedIn) ? "/api/v1/preview/catalogue" : null);
-  const catalog = system.data.state === "ready" && system.data.data.curriculum === "development-preview" && catalogue.data.state === "ready" ? catalogue.data.data : null;
+  const catalogue = useResource<Catalogue>(contentLoaded && (!learnerMode || signedIn) ? "/api/v1/preview/catalogue" : null);
+  const catalog = contentLoaded && catalogue.data.state === "ready" ? catalogue.data.data : null;
   const navigate = useCallback((next: View) => {
     setView(next); setDetail(null); setCardsOnly(next === "review"); setDrawer(false);
   }, []);
@@ -100,12 +106,21 @@ export function App() {
     catch (err) { setLogoutError(err instanceof Error ? err.message : "Could not sign out."); }
   }
   const nav = <nav aria-label="Main navigation" className="navigation">
-    {menu.filter(item => item.key !== "progress" || signedIn).map(({ key, name, icon: Icon }) => <button type="button" key={key} onClick={() => navigate(key)} aria-current={view === key ? "page" : undefined} className={view === key ? "nav-item active" : "nav-item"}><Icon fontSize="small" /><span>{name}</span></button>)}
+    {menu.filter(item => (item.key !== "progress" || signedIn) && (item.key!=="publishing" || publisher)).map(({ key, name, icon: Icon }) => <button type="button" key={key} onClick={() => navigate(key)} aria-current={view === key ? "page" : undefined} className={view === key ? "nav-item active" : "nav-item"}><Icon fontSize="small" /><span>{name}</span></button>)}
   </nav>;
   const brand = <div className="brand"><span className="brand-mark"><TerminalRounded /></span><span>Engineering <strong>Interview Mastery</strong></span></div>;
   const previewModules = catalog?.modules.filter(m => m.availability !== "unavailable") ?? [];
   const page = detail ? "Module library" : menu.find(x => x.key === view)?.name;
-  const refresh = () => { system.refresh(); catalogue.refresh(); };
+  const refresh = () => { system.refresh(); catalogue.refresh(); progress.refresh(); };
+  // Publication version is a lightweight coherence check, not a substitute for server authorization.
+  useEffect(() => {
+    if (!signedIn || system.data.state!=="ready") return;
+    const version=system.data.data.publicationVersion;
+    let stopped=false;
+    async function check(){try {const latest=await request<SystemStatus>("/api/v1/system");if(!stopped && latest.publicationVersion!==version){setDetail(null);setView("overview");system.refresh();catalogue.refresh();progress.refresh();}}catch{/* next explicit action still rechecks server */}}
+    const timer=window.setInterval(check,15000);window.addEventListener("focus",check);
+    return ()=>{stopped=true;window.clearInterval(timer);window.removeEventListener("focus",check);};
+  },[signedIn,system.data,system.refresh,catalogue.refresh,progress.refresh]);
 
   if (learnerMode && !signedIn) return <div className="signin-shell">
     <div className="signin-brand">{brand}</div>
@@ -126,26 +141,26 @@ export function App() {
     <div className="workspace">
       <header className="topbar"><div className="header-left"><IconButton className="mobile-menu" aria-label="Open navigation" onClick={() => setDrawer(true)}><MenuRounded /></IconButton><span className="breadcrumb">{page}</span></div><div className="topbar-account">{signedIn && profile.data.state === "ready" ? <><span className="account-name">{profile.data.data.displayName}</span><IconButton aria-label="Sign out" onClick={signOut}><LogoutOutlined /></IconButton></> : <span className="topbar-preview">Development preview</span>}</div></header>
       <main id="main-content" tabIndex={-1}>
-        <div className="notice"><span className="status-dot" /><span>{signedIn ? "Local learner test · Draft curriculum · Progress is private and saved. No live payments." : "Local development · Draft content only. No live payments or saved learner progress."}</span></div>
+        <div className="notice"><span className="status-dot" /><span>{signedIn ? `Local learner test · ${approvedRelease ? "Approved release (local test)" : contentLoaded ? "Draft curriculum" : "No active release"} · ${catalog?.releaseVersion ? "Release "+catalog.releaseVersion+" · " : ""}Progress is private and saved. No live payments.` : "Local development · Draft content only. No live payments or saved learner progress."}</span></div>
         {logoutError && <Warning text={logoutError} />}
-        {view === "progress" && signedIn && profile.data.state === "ready" ? <ProgressPage profile={profile.data.data} progress={progress.data} refresh={() => {profile.refresh(); progress.refresh();}} openCard={openCard} openModule={openModule} modules={previewModules} /> : view === "status" ? <>
+        {view==="publishing" && publisher ? <PublishingPage onChanged={refresh}/> : view === "progress" && signedIn && profile.data.state === "ready" ? <ProgressPage profile={profile.data.data} progress={contentLoaded ? progress.data : {state:"error",error:"No active content release. Your saved history is retained."}} refresh={() => {profile.refresh(); progress.refresh();}} openCard={openCard} openModule={openModule} modules={previewModules} /> : view === "status" ? <>
           <PageTitle title="System status" description="Inspect the actual connection and enabled capabilities." />
           <section className="panel"><div className="section-heading"><h2>Application services</h2><Button startIcon={<RefreshRounded />} onClick={refresh}>Refresh connection</Button></div>
             {system.data.state === "loading" ? <Loading /> : system.data.state === "error" ? <Warning text={system.data.error} retry={refresh} /> :
-              <dl className="status-grid"><dt>Backend API</dt><dd>Connected</dd><dt>Content</dt><dd>{system.data.data.curriculum === "development-preview" ? "Isolated draft preview" : "Not loaded"}</dd><dt>Authentication</dt><dd>{learnerMode ? "OIDC (local synthetic accounts)" : "Not configured"}</dd><dt>Learner state</dt><dd>{learnerMode ? "PostgreSQL" : "Not persisted"}</dd><dt>Payments</dt><dd>Disabled</dd></dl>}
+              <dl className="status-grid"><dt>Backend API</dt><dd>Connected</dd><dt>Content</dt><dd>{approvedRelease ? "Approved release (local test)" : contentLoaded ? "Isolated draft preview" : "Not loaded"}</dd><dt>Authentication</dt><dd>{learnerMode ? "OIDC (local synthetic accounts)" : "Not configured"}</dd><dt>Learner state</dt><dd>{learnerMode ? "PostgreSQL" : "Not persisted"}</dd><dt>Payments</dt><dd>Disabled</dd></dl>}
           </section>
-        </> : detail ? <DetailPane key={detail.kind + detail.id} detail={detail} cardsOnly={cardsOnly} openModule={openModule} openNote={openNote} openCard={openCard} close={() => setDetail(null)} persistent={signedIn} onReviewed={progress.refresh} /> :
+        </> : detail && contentLoaded ? <DetailPane key={detail.kind + detail.id} detail={detail} cardsOnly={cardsOnly} openModule={openModule} openNote={openNote} openCard={openCard} close={() => setDetail(null)} persistent={signedIn} approved={approvedRelease} onReviewed={progress.refresh} /> :
           view === "overview" ? <>
             {signedIn && profile.data.state === "ready" && <div className="learner-welcome"><div><p className="eyebrow">Your study workspace</p><h1>Welcome, {profile.data.data.displayName.split(" ")[0]}.</h1><p>Preparing for <strong>{profile.data.data.targetRole} Engineer</strong></p></div><Button variant="outlined" onClick={() => navigate("progress")} endIcon={<ArrowForwardRounded />}>My progress</Button></div>}
-            {signedIn && progress.data.state === "ready" && <StudySummary progress={progress.data.data} openCard={openCard} explore={() => navigate("curriculum")} />}
+            {signedIn && contentLoaded && progress.data.state === "ready" && <StudySummary progress={progress.data.data} openCard={openCard} explore={() => navigate("curriculum")} />}
             {!signedIn && <div className="hero"><div><p className="eyebrow">Senior · Staff · Principal</p><h1>Build deeper engineering judgement.</h1><p>Study a concept, practise explaining it, and revisit the reasoning when you need it.</p><Button variant="contained" endIcon={<ArrowForwardRounded />} onClick={() => navigate("curriculum")}>Explore curriculum</Button></div><div className="hero-art" aria-hidden="true"><TerminalRounded /><div className="hero-line" /><div className="hero-line short" /><div className="hero-line medium" /></div></div>}
             {system.data.state === "error" && <Warning text={system.data.error} retry={refresh} />}
             {system.data.state === "loading" ? <Loading /> : catalog ? <>
               {!signedIn && <div className="stats"><Metric label="Learning notes" value={catalog.noteCount} /><Metric label="Flashcards" value={catalog.cardCount} /><Metric label="Provisional objectives (2 modules)" value={`${catalog.provisionalAssessed}/${catalog.objectiveCount}`} /><Metric label="Modules available" value={previewModules.length} /></div>}
               <div className="section-heading"><h2>Start learning</h2><Button endIcon={<ArrowForwardRounded />} onClick={() => navigate("curriculum")}>All modules</Button></div>
               <div className="module-grid">{previewModules.map(module => <ModuleTile key={module.id} module={module} open={() => openModule(module.id)} />)}</div>
-            </> : <section className="panel"><h2>Curriculum preview</h2><p>The content has not been loaded into this local service. Check the system connection and fixture setup.</p><Button onClick={() => navigate("status")}>View system status</Button>{catalogue.data.state === "error" && <Warning text={catalogue.data.error} retry={refresh} />}</section>}
-          </> : <CataloguePage modules={catalog?.modules ?? []} linked={!!catalog} loading={system.data.state === "loading" || (system.data.state === "ready" && system.data.data.curriculum === "development-preview" && catalogue.data.state === "loading")} cardsOnly={view === "review"} persistent={signedIn} open={openModule} status={() => navigate("status")} />}
+            </> : <section className="panel"><h2>Curriculum preview</h2><p>No active content release is available. Your saved history remains private.</p><Button onClick={() => navigate("status")}>View system status</Button>{catalogue.data.state === "error" && <Warning text={catalogue.data.error} retry={refresh} />}</section>}
+          </> : <CataloguePage modules={catalog?.modules ?? []} linked={!!catalog} loading={system.data.state === "loading" || (contentLoaded && catalogue.data.state === "loading")} cardsOnly={view === "review"} persistent={signedIn} open={openModule} status={() => navigate("status")} />}
       </main>
       <footer>Engineering Interview Mastery <span>·</span> Local development workspace</footer>
     </div>
@@ -159,8 +174,8 @@ function CataloguePage({ modules, linked, loading, cardsOnly, persistent, open, 
   const [available, setAvailable] = useState(true);
   const filtered = modules.filter(m => (!available && !cardsOnly || m.availability !== "unavailable") && `${m.id} ${m.title}`.toLowerCase().includes(query.trim().toLowerCase()));
   return <>
-    <PageTitle title={cardsOnly ? "Flashcards" : "Curriculum"} description={cardsOnly ? (persistent ? "Choose a module to practise. Your completed reviews are saved." : "Choose a module to practise with its draft question bank. Reviews are not saved in this preview.") : "Browse the syllabus by pillar. Only the owner-reviewed development snapshot is available for practice."} />
-    {loading ? <Loading /> : !linked ? <section className="panel"><h2>No content loaded</h2><p>Start the backend with the local development fixture.</p><Button onClick={status}>Check connection</Button></section> : <>
+    <PageTitle title={cardsOnly ? "Flashcards" : "Curriculum"} description={cardsOnly ? (persistent ? "Choose a module to practise. Your completed reviews are saved." : "Choose a module to practise with its draft question bank. Reviews are not saved in this preview.") : "Browse the syllabus by pillar. Available modules reflect the current publication."} />
+    {loading ? <Loading /> : !linked ? <section className="panel"><h2>No content loaded</h2><p>No content is currently published in this local service.</p><Button onClick={status}>Check connection</Button></section> : <>
       <div className="filter-bar"><label className="search"><SearchOutlined /><input aria-label="Search modules" placeholder="Search modules" value={query} onChange={e => setQuery(e.target.value)} /></label>{!cardsOnly && <label className="check"><input type="checkbox" checked={available} onChange={e => setAvailable(e.target.checked)} /> Available preview only</label>}</div>
       <p className="muted result-count" role="status">{filtered.length} {filtered.length === 1 ? "module" : "modules"}</p>
       {pillars.map((name, i) => {const group = filtered.filter(m => m.pillar === i + 1); return group.length ? <section key={name} className="pillar-section"><div className="section-heading"><h2>{name}</h2></div><div className="module-grid">{group.map(module => <ModuleTile key={module.id} module={module} cardsOnly={cardsOnly} open={() => open(module.id, cardsOnly)} />)}</div></section> : null;})}
@@ -169,10 +184,10 @@ function CataloguePage({ modules, linked, loading, cardsOnly, persistent, open, 
   </>;
 }
 
-function DetailPane({ detail, cardsOnly, openModule, openNote, openCard, close, persistent, onReviewed }: { detail: NonNullable<Detail>; cardsOnly: boolean; openModule: (id: string, flashcards?: boolean) => void; openNote: (id: string, module: string) => void; openCard: (id: string, module: string) => void; close: () => void; persistent: boolean; onReviewed: () => void }) {
+function DetailPane({ detail, cardsOnly, openModule, openNote, openCard, close, persistent, approved, onReviewed }: { detail: NonNullable<Detail>; cardsOnly: boolean; openModule: (id: string, flashcards?: boolean) => void; openNote: (id: string, module: string) => void; openCard: (id: string, module: string) => void; close: () => void; persistent: boolean; approved:boolean; onReviewed: () => void }) {
   if (detail.kind === "module") return <ModulePage id={detail.id} cardsOnly={cardsOnly} openNote={openNote} openCard={openCard} back={close} />;
   if (detail.kind === "note") return <NotePage id={detail.id} openCard={id => openCard(id, detail.module)} back={() => openModule(detail.module)} />;
-  if (persistent) return <PersistentCardPage id={detail.id} back={() => openModule(detail.module, true)} onReviewed={onReviewed} />;
+  if (persistent) return <PersistentCardPage id={detail.id} approved={approved} back={() => openModule(detail.module, true)} onReviewed={onReviewed} />;
   return <CardPage id={detail.id} openNote={id => openNote(id, detail.module)} back={() => openModule(detail.module, true)} />;
 }
 
@@ -266,10 +281,11 @@ function ProgressPage({profile,progress,refresh,openCard,openModule,modules}:{ p
 function AnswerContent({answer}:{answer:Answer}) {
   return <div className="answer" aria-live="polite"><h3>Reference answer</h3><p>{answer.recallAnswer}</p><h3>Reasoning framework</h3><ul>{answer.answerFramework.map((x,i)=><li key={i}>{x}</li>)}</ul><h3>Expected indicators</h3><ul>{answer.expectedIndicators.map(x=><li key={x.id}>{x.criterion}</li>)}</ul><h3>Red flags</h3><ul>{answer.redFlags.map((x,i)=><li key={i}>{x}</li>)}</ul><h3>Verification</h3><p>{answer.verification}</p><h3>Follow-up questions</h3><ul>{answer.followUps.map((x,i)=><li key={i}>{x.prompt}</li>)}</ul></div>;
 }
-function PersistentCardPage({id,back,onReviewed}:{id:string;back:()=>void;onReviewed:()=>void}) {
+function PersistentCardPage({id,approved,back,onReviewed}:{id:string;approved:boolean;back:()=>void;onReviewed:()=>void}) {
   const card = useResource<Card>(`/api/v1/preview/cards/${encodeURIComponent(id)}`);
   const path = `/api/v1/preview/learner/cards/${encodeURIComponent(id)}`;
-  const initial = useResource<{item:StudyState|null}>(path+"/state");
+  const releaseId=card.data.state==="ready" ? card.data.data.releaseId : undefined;
+  const initial = useResource<{item:StudyState|null}>(releaseId ? path+"/state" : null,releaseId);
   const [item,setItem] = useState<StudyState|null>(null);
   const [answer,setAnswer] = useState<Answer|null>(null);
   const [busy,setBusy] = useState(false);
@@ -277,27 +293,27 @@ function PersistentCardPage({id,back,onReviewed}:{id:string;back:()=>void;onRevi
   const [consultId,setConsultId] = useState<string|null>(null);
   const [review,setReview] = useState<ReviewResult|null>(null);
   const [pending,setPending] = useState<{rating:Rating;key:string}|null>(null);
-  const consult = useResource<Note>(consultId ? `/api/v1/preview/notes/${encodeURIComponent(consultId)}` : null);
+  const consult = useResource<Note>(consultId ? `/api/v1/preview/notes/${encodeURIComponent(consultId)}` : null,releaseId);
   useEffect(()=>{if(initial.data.state==="ready") setItem(initial.data.data.item)},[initial.data]);
   async function action(operation:"attempt"|"consult"|"reveal"|"review", value?:string) {
     setBusy(true);setError("");
     try {
-      if(operation==="attempt") {setItem(await mutate<StudyState>(path+"/attempt","POST"));onReviewed();}
-      if(operation==="consult") {setItem(await mutate<StudyState>(path+"/consult","POST",{noteId:value}));setConsultId(value!);onReviewed();}
-      if(operation==="reveal" && item) {const next=await mutate<{item:StudyState;answer:Answer}>(path+"/reveal","POST",{itemId:item.itemId});setItem(next.item);setAnswer(next.answer);onReviewed();}
+      if(operation==="attempt") {setItem(await mutate<StudyState>(path+"/attempt","POST",undefined,releaseId));onReviewed();}
+      if(operation==="consult") {setItem(await mutate<StudyState>(path+"/consult","POST",{noteId:value},releaseId));setConsultId(value!);onReviewed();}
+      if(operation==="reveal" && item) {const next=await mutate<{item:StudyState;answer:Answer}>(path+"/reveal","POST",{itemId:item.itemId},releaseId);setItem(next.item);setAnswer(next.answer);onReviewed();}
       if(operation==="review" && item && answer) {
         const rating=value as Rating;
         const key= pending?.rating===rating ? pending.key : crypto.randomUUID();
         setPending({rating,key});
-        const result=await mutate<ReviewResult>(path+"/review","POST",{itemId:item.itemId,version:item.version,requestKey:key,rating});
+        const result=await mutate<ReviewResult>(path+"/review","POST",{itemId:item.itemId,version:item.version,requestKey:key,rating},releaseId);
         setReview(result);setPending(null);onReviewed();
       }
-    } catch(e) {setError(e instanceof Error ? e.message : "Unable to save your activity.");}
+    } catch(e) {if(e instanceof ApiError && (e.status===404 || e.status===409)){setAnswer(null);setConsultId(null);setPending(null);setReview(null);} setError(e instanceof Error ? e.message : "Unable to save your activity.");}
     finally {setBusy(false);}
   }
   const reset=()=>{setItem(null);setAnswer(null);setConsultId(null);setReview(null);setPending(null);setError("");initial.refresh();};
-  return <><Back onClick={back} label="Back to cards"/>{card.data.state==="loading" || initial.data.state==="loading" ? <Loading/> : card.data.state==="error" ? <Warning text={card.data.error} retry={card.refresh}/> : initial.data.state==="error" ? <Warning text={initial.data.error} retry={initial.refresh}/> : <>
-    <PageTitle title="Active recall" description={`${card.data.data.id} · Revision ${card.data.data.revision} · Development preview`}/>
+  return <><Back onClick={back} label="Back to cards"/>{card.data.state==="error" ? <Warning text={card.data.error} retry={card.refresh}/> : card.data.state==="loading" || initial.data.state==="loading" ? <Loading/> : initial.data.state==="error" ? <Warning text={initial.data.error} retry={initial.refresh}/> : <>
+    <PageTitle title="Active recall" description={`${card.data.data.id} · Revision ${card.data.data.revision} · ${approved ? "Approved release (local test)" : "Development preview"}`}/>
     <div className="reader-layout"><article className="panel flashcard"><div className="tile-meta"><Chip label={card.data.data.type} color="primary" size="small" variant="outlined"/><span className="muted">{card.data.data.targetLevels.join(" · ")}</span></div><h2>{card.data.data.prompt}</h2><p className="muted">Think through your answer first. Your attempt and rating are saved, not your spoken or personal answer.</p>
       <div className="card-actions">{!item?.attempted ? <Button variant="contained" disabled={busy} onClick={()=>action("attempt")}>I've attempted this</Button> : !answer ? <Button variant="contained" disabled={busy} onClick={()=>action("reveal")}>{item.revealed ? "Continue to answer" : "Reveal answer"}</Button> : null}</div>
       {error && <Warning text={error}/>}

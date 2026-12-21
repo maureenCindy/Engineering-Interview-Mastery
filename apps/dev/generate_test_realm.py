@@ -3,13 +3,14 @@
 import json
 import os
 import sys
+import uuid
 
 users = []
 for suffix, name in (("a", "Alex"), ("b", "Jordan")):
     password = os.environ["EIM_TEST_PASSWORD_" + suffix.upper()]
     if len(password) < 12:
         raise SystemExit("Use a synthetic test password of at least 12 characters")
-    users.append({"username": "learner-" + suffix, "enabled": True, "firstName": name,
+    users.append({"id": str(uuid.uuid5(uuid.NAMESPACE_URL, "https://example.invalid/eim-test/learner-" + suffix)), "username": "learner-" + suffix, "enabled": True, "firstName": name,
                   "lastName": "Test", "email": f"learner-{suffix}@example.invalid",
                   "emailVerified": True, "credentials": [{"type": "password", "value": password, "temporary": False}]})
 print(json.dumps({"realm": "eim-test", "enabled": True, "registrationAllowed": False,

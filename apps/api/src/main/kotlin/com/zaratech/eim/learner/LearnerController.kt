@@ -1,27 +1,37 @@
 package com.zaratech.eim.learner
 
-import com.zaratech.eim.preview.DevelopmentFixture
+import com.zaratech.eim.content.ContentAccess
+import com.zaratech.eim.content.ContentSnapshot
+import com.zaratech.eim.content.ReleaseStore
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
 import org.springframework.http.CacheControl
+import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.security.core.annotation.AuthenticationPrincipal
 import org.springframework.security.oauth2.core.oidc.user.OidcUser
 import org.springframework.security.web.csrf.CsrfToken
 import org.springframework.web.bind.annotation.*
+import org.springframework.web.server.ResponseStatusException
 import java.util.UUID
 
 @RestController
 @RequestMapping("/api/v1")
 @ConditionalOnProperty(name = ["eim.learner.enabled"], havingValue = "true")
-class LearnerController(private val store: LearnerStore, private val fixture: DevelopmentFixture) {
+class LearnerController(private val store: LearnerStore, private val content: ContentAccess, private val releases:ReleaseStore) {
     private fun ok(value: Any?) = ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(value)
     data class ProfileChange(val targetRole: String, val version: Long)
     data class Consult(val noteId: String)
     data class Reveal(val itemId: UUID)
     data class Review(val itemId: UUID, val version: Long, val requestKey: UUID, val rating: String)
     private fun profile(p: OidcUser, a: Learner) = mapOf("displayName" to (p.fullName ?: p.preferredUsername ?: "Learner"),
-        "targetRole" to a.targetRole,"version" to a.version)
+        "targetRole" to a.targetRole,"version" to a.version,"publisher" to releases.hasGrant(a.id))
 
+    // The browser must pass the exact release returned with its prompt for
+    // content-dependent operations. A stale tab cannot mutate a different revision.
+    private fun <T:Any> active(release:String?, f:(ContentSnapshot)->T):T = content.withActive {
+        if(release!=it.releaseId) throw ResponseStatusException(HttpStatus.CONFLICT)
+        f(it)
+    }
     @GetMapping("/csrf")
     fun csrf(token: CsrfToken) = ok(mapOf("token" to token.token,"headerName" to token.headerName))
 
@@ -33,30 +43,34 @@ class LearnerController(private val store: LearnerStore, private val fixture: De
         ok(profile(p,store.role(store.account(p).id,b.targetRole,b.version)))
 
     @GetMapping("/progress")
-    fun progress(@AuthenticationPrincipal p: OidcUser) = ok(store.progress(store.account(p).id))
-
-    @GetMapping("/preview/learner/cards/{id}/state")
-    fun state(@AuthenticationPrincipal p: OidcUser,@PathVariable id: String) =
-        ok(mapOf("item" to store.state(store.account(p).id,id)))
-
-    @PostMapping("/preview/learner/cards/{id}/attempt")
-    fun attempt(@AuthenticationPrincipal p: OidcUser,@PathVariable id: String) = ok(store.attempt(store.account(p).id,id))
-
-    @PostMapping("/preview/learner/cards/{id}/consult")
-    fun consult(@AuthenticationPrincipal p: OidcUser,@PathVariable id: String,@RequestBody b: Consult) =
-        ok(store.consult(store.account(p).id,id,b.noteId))
-
-    @PostMapping("/preview/learner/cards/{id}/reveal")
-    fun reveal(@AuthenticationPrincipal p: OidcUser,@PathVariable id: String,@RequestBody b: Reveal): ResponseEntity<Any> {
-        val item = store.reveal(store.account(p).id,id,b.itemId)
-        val c = fixture.cards.getValue(id)
-        val answer = mapOf("recallAnswer" to c.get("recall_answer"),"answerFramework" to c.get("answer_framework"),
-            "expectedIndicators" to c.get("expected_indicators"),"redFlags" to c.get("red_flags"),
-            "followUps" to c.get("follow_ups"),"verification" to c.get("verification"))
-        return ok(mapOf("item" to item,"answer" to answer))
+    fun progress(@AuthenticationPrincipal p: OidcUser) = store.account(p).let { a ->
+        content.withActive { ok(store.progress(a.id,it)) }
     }
 
+    @GetMapping("/preview/learner/cards/{id}/state")
+    fun state(@AuthenticationPrincipal p: OidcUser,@PathVariable id: String,@RequestHeader("X-Content-Release",required=false) release:String?) =
+        store.account(p).let { a -> active(release){ ok(mapOf("item" to store.state(a.id,id,it))) } }
+
+    @PostMapping("/preview/learner/cards/{id}/attempt")
+    fun attempt(@AuthenticationPrincipal p: OidcUser,@PathVariable id: String,@RequestHeader("X-Content-Release",required=false) release:String?) =
+        store.account(p).let { a -> active(release){ ok(store.attempt(a.id,id,it)) } }
+
+    @PostMapping("/preview/learner/cards/{id}/consult")
+    fun consult(@AuthenticationPrincipal p: OidcUser,@PathVariable id: String,@RequestBody b: Consult,@RequestHeader("X-Content-Release",required=false) release:String?) =
+        store.account(p).let { a -> active(release){ ok(store.consult(a.id,id,b.noteId,it)) } }
+
+    @PostMapping("/preview/learner/cards/{id}/reveal")
+    fun reveal(@AuthenticationPrincipal p: OidcUser,@PathVariable id: String,@RequestBody b: Reveal,@RequestHeader("X-Content-Release",required=false) release:String?): ResponseEntity<Any> =
+        store.account(p).let { a -> active(release) { s ->
+            val item = store.reveal(a.id,id,b.itemId,s)
+            val c = s.cards.getValue(id)
+            val answer = mapOf("recallAnswer" to c.get("recall_answer"),"answerFramework" to c.get("answer_framework"),
+                "expectedIndicators" to c.get("expected_indicators"),"redFlags" to c.get("red_flags"),
+                "followUps" to c.get("follow_ups"),"verification" to c.get("verification"))
+            ok(mapOf("item" to item,"answer" to answer))
+        } }
+
     @PostMapping("/preview/learner/cards/{id}/review")
-    fun review(@AuthenticationPrincipal p: OidcUser,@PathVariable id: String,@RequestBody b: Review) =
-        ok(store.review(store.account(p).id,id,b.itemId,b.version,b.requestKey,b.rating))
+    fun review(@AuthenticationPrincipal p: OidcUser,@PathVariable id: String,@RequestBody b: Review,@RequestHeader("X-Content-Release",required=false) release:String?) =
+        store.account(p).let { a -> active(release){ ok(store.review(a.id,id,b.itemId,b.version,b.requestKey,b.rating,it)) } }
 }

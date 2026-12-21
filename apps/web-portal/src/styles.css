@@ -147,3 +147,8 @@ footer span{margin:0 6px}
 .signin-action p,.signin-action small{color:var(--muted)}
 .signin-action .MuiButton-root{min-height:48px}
 @media(max-width:767px){.learner-welcome{align-items:flex-start}.account-name{max-width:95px;font-size:.8rem}.today-focus{flex-wrap:wrap;padding:15px;gap:10px}.today-focus .MuiButton-root{width:100%;min-height:44px}.summary-stats{gap:7px}.summary-stats .metric strong{font-size:1.2rem}.summary-stats .metric span{font-size:.72rem}.progress-layout{grid-template-columns:1fr}.role-controls{width:100%}.role-controls select{flex:1}.signin-shell{padding:18px 14px;justify-content:flex-start}.signin-panel{grid-template-columns:1fr}.signin-copy,.signin-action{padding:24px}.signin-features{margin-top:15px}.signin-copy h1{font-size:1.9rem}.rating-grid .MuiButton-root{padding:10px}}
+.release-row {display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.release-row>div:first-child {flex:1;min-width:0}
+.release-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.release-digest {font:12px ui-monospace,monospace;overflow-wrap:anywhere;color:var(--muted,#536b74)}
+.publication-reason {display:block;width:100%;min-height:100px;margin:8px 0 16px;padding:12px;font:inherit;border:1px solid #a8b8bd;border-radius:8px;resize:vertical}

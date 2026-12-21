@@ -1,7 +1,8 @@
 export interface SystemStatus {
   status: "available";
   environment: "development";
-  curriculum: "not-loaded" | "development-preview";
+  curriculum: "not-loaded" | "development-preview" | "approved-release";
+  publicationVersion?: number | null;
   payments: "disabled";
   authentication: "not-configured" | "oidc";
 }
@@ -9,7 +10,7 @@ export interface Module {
   id: string;
   title: string;
   pillar: number;
-  availability: "preview" | "partial-preview" | "unavailable";
+  availability: "preview" | "partial-preview" | "unavailable" | "released";
   notes: number;
   cards: number;
   taught: number;
@@ -17,6 +18,9 @@ export interface Module {
   objectives: number;
 }
 export interface Catalogue {
+  releaseId?: string;
+  releaseVersion?: string;
+  releaseProfile?: "DEV_FIXTURE"|"APPROVED_RELEASE";
   baseline: string;
   sourceCommit: string;
   modules: Module[];
@@ -47,6 +51,7 @@ export interface CardListItem {
   prompt: string;
 }
 export interface Card extends CardListItem {
+  releaseId: string;
   technologyScope: string[];
   relatedNotes: NoteListItem[];
 }
@@ -64,7 +69,7 @@ export interface ModuleContent {
   cards: CardListItem[];
 }
 
-export interface LearnerProfile { displayName: string; targetRole: "Senior" | "Staff" | "Principal"; version: number }
+export interface LearnerProfile { displayName: string; targetRole: "Senior" | "Staff" | "Principal"; version: number; publisher?: boolean }
 export interface StudyState { itemId: string; attempted: boolean; revealed: boolean; assisted: boolean; version: number }
 export type Rating = "Again" | "Hard" | "Good" | "Easy";
 export interface ReviewResult { rating: Rating; assisted: boolean; dueAt: string; intervalMinutes: number }
@@ -94,8 +99,8 @@ export async function request<T>(path: string, options?: RequestInit): Promise<T
 }
 
 
-export async function mutate<T>(path: string, method: "POST" | "PATCH", body?: unknown): Promise<T> {
+export async function mutate<T>(path: string, method: "POST" | "PATCH", body?: unknown, releaseId?: string): Promise<T> {
   const csrf = await request<{ token: string; headerName: string }>("/api/v1/csrf");
-  return request<T>(path, { method, headers: { [csrf.headerName]: csrf.token, ...(body !== undefined ? {"Content-Type":"application/json"} : {}) },
+  return request<T>(path, { method, headers: { [csrf.headerName]: csrf.token, ...(releaseId ? {"X-Content-Release": releaseId} : {}), ...(body !== undefined ? {"Content-Type":"application/json"} : {}) },
     ...(body !== undefined ? { body: JSON.stringify(body) } : {}) });
 }
