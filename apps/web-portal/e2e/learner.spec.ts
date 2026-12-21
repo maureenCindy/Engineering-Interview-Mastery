@@ -523,3 +523,35 @@ test("published catalogue and review history remain readable after a file-free r
   expect(ops.releases.filter((r:{revoked:boolean})=>r.revoked)).toHaveLength(1);
   await expect(page.getByText(new RegExp("Release "+firstVersion))).toBeVisible();
 });
+
+// This probe runs after the restart scenario has deliberately deleted the story
+// and ended the active rehearsal. It must not mutate a restored snapshot.
+test("post-lifecycle recovery preserves progress and does not resurrect deleted stories",async({page})=>{
+  test.skip(process.env.EIM_TEST_RESTORED_ONLY!=="true","Run against a disposable restored database after the restart scenario");
+  await login(page,"a");
+  const cat=await(await page.request.get("/api/v1/preview/catalogue")).json();
+  expect(cat.releaseVersion).toBe(firstVersion);
+  expect(cat.noteCount).toBe(20);expect(cat.cardCount).toBe(26);
+  expect(await(await page.request.get("/api/v1/me/plan")).json()).toEqual({pace:1,scope:"selected",moduleIds:["1.01"],version:1});
+  expect(await(await page.request.get("/api/v1/study/bookmarks")).json()).toHaveLength(2);
+  expect((await(await page.request.get("/api/v1/study/queue")).json()).queue.status).toBe("INVALIDATED");
+  expect(await(await page.request.get("/api/v1/practice/stories")).json()).toEqual([]);
+  expect((await(await page.request.get("/api/v1/practice/stories/export")).json()).stories).toEqual([]);
+  const progress=await(await page.request.get("/api/v1/progress")).json();
+  expect(progress.totalReviews).toBe(2);expect(progress.reviewed).toBe(2);
+  const persisted=await insights(page);
+  expect(persisted.modules.reduce((n:number,m:any)=>n+m.reviewed,0)).toBe(2);
+  if(withPractice){
+    const lib=await(await page.request.get(practice)).json();
+    expect(lib.available).toBe(true);
+    expect(lib.sessions.some((x:any)=>x.mode==="mock"&&x.status==="ABANDONED")).toBeTruthy();
+    expect(lib.sessions.some((x:any)=>x.status==="ACTIVE")).toBeFalsy();
+    expect(lib.sessions.some((x:any)=>x.status==="INVALIDATED")).toBeTruthy();
+    const complete=lib.sessions.find((x:any)=>x.mode==="lab"&&x.status==="COMPLETE");
+    expect((await rehearsal(page,complete.id)).debrief.map((x:any)=>x.id)).toEqual(["reference-guide","reference-code"]);
+    expect(status(group(persisted,"P01-M01-VERIFY-002","lost-update"),"I01")).toBe("needs-practice");
+  }
+  const ops=await(await page.request.get("/api/v1/ops/releases")).json();
+  expect(ops.publication.version).toBe(4);
+  expect(ops.releases.filter((r:{revoked:boolean})=>r.revoked)).toHaveLength(1);
+});
