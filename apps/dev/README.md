@@ -1,6 +1,6 @@
 # Persistent learner mode (isolated local development)
 
-**Do not expose these services to a network or use real learner data.** The API rejects production profiles, non-loopback binding, non-loopback PostgreSQL URLs and non-loopback OIDC issuers. The ordinary anonymous preview still runs without these dependencies when learner mode is disabled; it does not save progress. When learner mode is enabled, the draft catalogue, notes and cards require a validated OIDC session. Local operator grants and publication are implemented; no production registration, entitlement or billing is included.
+**Do not expose these services to a network or use real learner data.** The API rejects production profiles, non-loopback binding, non-loopback PostgreSQL URLs and non-loopback OIDC issuers. The ordinary anonymous preview still runs without these dependencies when learner mode is disabled; it does not save progress. When learner mode is enabled, the draft catalogue, notes and cards require a validated OIDC session. Local operator grants and publication are implemented. An isolated, optional subscription simulator and server-side entitlement gate are available; production registration and actual Paystack integration remain disabled.
 
 ## Data ownership
 
@@ -96,6 +96,30 @@ After the first scenario succeeds, stop the API and start it again with the **sa
 The learner **Labs & mocks** workspace renders the candidate instructions, exact starter file and role-guided mock prompts from the active draft release. After a recorded attempt the learner may inspect the reference code; download and run the supplied examples in a private isolated local folder. The browser/API do not run candidate code, accept code uploads or grade technical competency. The timer continues while running even if the learner leaves the page, and pause is explicit. Do not use real employer or customer data.
 
 The original stateless preview regression remains `npm run test:e2e` against an API started with learner mode disabled. No automatic production deployment is configured.
+
+## Optional isolated billing simulation
+
+Use a **fresh** disposable database for this run, not the existing free-preview learner database. In both API and test-runner shells, set the same locally generated synthetic signing secret and key ID, with no actual merchant credentials:
+
+```sh
+export EIM_BILLING_MODE=simulator
+export EIM_BILLING_WEBHOOK_KEY_ID=whk_eim_local
+# Generate once, privately; load the same value into both local shells.
+export EIM_BILLING_WEBHOOK_SECRET="whsec_$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
+```
+
+Use the same authenticated learner startup settings and staged practice bundle as above. In Account & billing start the test checkout, simulate the provider outcome, then verify it. The R100 test amount is deliberately non-commercial. The `/api/v1/billing/simulate` route exists only in the opt-in loopback simulator; it updates its independent ledger, not app entitlement. An active verified paid interval is required for premium endpoints. Existing personal stories and progress remain after lapse. Never run this mode with real accounts or data.
+
+For repeatable browser verification, stage both manifests with the same test version labels as the learner scenario, grant publisher A, leave publication inactive and pin origin to port 4173. Set the **same** synthetic key/secret in the test runner, alongside the synthetic OIDC credentials:
+
+```sh
+npm run build
+npm run test:billing
+# Stop API, restart against the identical DB without bundle paths.
+EIM_TEST_BILLING_RESTART=true npm run test:billing
+```
+
+Do not run the regular free-preview `test:learner` suite with simulation enabled. To run it independently, set `EIM_BILLING_MODE=disabled` (default) using a separate disposable database. Keep generated secrets, identities and test snapshots out of Git. See [P04.1 review](../../docs/planning/reviews/M05-P04.1-sandbox-billing.md) for exact scope and P04.2 prerequisites. The real Paystack transport cannot be activated until a provisioned test-mode integration and verified payment/invoice lifecycle mapping pass sandbox acceptance. Live mode remains unsupported.
 
 ## Approved release boundary
 
