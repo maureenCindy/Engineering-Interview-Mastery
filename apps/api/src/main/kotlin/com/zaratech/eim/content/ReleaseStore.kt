@@ -171,6 +171,12 @@ class ReleaseStore(private val jdbc: JdbcTemplate, private val tx: TransactionTe
             if(p.releaseId==id) null else p.releaseId
         } else id
         if(p.releaseId!=null && p.releaseId!=next) {
+            jdbc.update("""UPDATE learner_rehearsal_item i SET elapsed_ms=i.elapsed_ms+
+                GREATEST(0,CAST(EXTRACT(EPOCH FROM (clock_timestamp()-r.running_since))*1000 AS bigint))
+                FROM learner_rehearsal r WHERE i.account_id=r.account_id AND i.rehearsal_id=r.rehearsal_id
+                AND i.ordinal=r.cursor AND r.release_id=? AND r.status='ACTIVE' AND r.running_since IS NOT NULL""",p.releaseId)
+            jdbc.update("""UPDATE learner_rehearsal SET status='INVALIDATED',running_since=NULL,ended_at=clock_timestamp(),version=version+1
+                WHERE release_id=? AND status='ACTIVE'""",p.releaseId)
             jdbc.update("""UPDATE learner_study_queue SET status='INVALIDATED',ended_at=now(),version=version+1
                 WHERE release_id=? AND status='ACTIVE'""",p.releaseId)
             // A pointer switch interrupts unfinished sessions rather than silently
