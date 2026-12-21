@@ -87,6 +87,10 @@ class ReleaseStore(private val jdbc: JdbcTemplate, private val tx: TransactionTe
         f(snapshot(id))
     }
 
+    fun <T:Any> withOptionalActive(f:(ContentSnapshot?)->T):T = transaction {
+        f(pointer("FOR SHARE").releaseId?.let(::snapshot))
+    }
+
     // Only one immutable release retained in process; active-pointer and revocation
     // checks always hit PostgreSQL before the memoized projection is used.
     @Volatile private var cached:ContentSnapshot?=null
@@ -162,6 +166,8 @@ class ReleaseStore(private val jdbc: JdbcTemplate, private val tx: TransactionTe
             if(p.releaseId==id) null else p.releaseId
         } else id
         if(p.releaseId!=null && p.releaseId!=next) {
+            jdbc.update("""UPDATE learner_study_queue SET status='INVALIDATED',ended_at=now(),version=version+1
+                WHERE release_id=? AND status='ACTIVE'""",p.releaseId)
             // A pointer switch interrupts unfinished sessions rather than silently
             // replacing their release. Completed evidence remains immutable.
             jdbc.update("""UPDATE preview_study_item SET invalidated_at=now(),version=version+1

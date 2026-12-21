@@ -58,7 +58,7 @@ class PreviewController(private val content: ContentAccess, private val learners
         if(release != null && release != fixture.releaseId) conflict()
         val n = fixture.notes[id] ?: missing()
         ok(noteSummary(n) + select(n, "sections" to "sections", "relevance" to "relevance",
-            "references" to "references") + mapOf("relatedCards" to fixture.relatedCards(id).map(::cardSummary)))
+            "references" to "references") + mapOf("relatedCards" to fixture.relatedCards(id).map(::cardSummary),"releaseId" to fixture.releaseId))
     }
 
     @GetMapping("/cards/{id}")

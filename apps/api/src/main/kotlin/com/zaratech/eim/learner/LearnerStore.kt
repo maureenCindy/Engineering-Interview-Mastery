@@ -28,7 +28,7 @@ data class Progress(val reviewed: Int, val available: Int, val due: Int, val tot
 @Service
 @ConditionalOnProperty(name = ["eim.learner.enabled"], havingValue = "true")
 class LearnerStore(private val jdbc: JdbcTemplate, private val tx: TransactionTemplate,
-    private val clock: Clock) {
+    private val clock: Clock, private val workspace:StudyStore) {
     private val roleNames = setOf("Senior","Staff","Principal")
     private fun now() = OffsetDateTime.ofInstant(clock.instant(), ZoneOffset.UTC).truncatedTo(ChronoUnit.MICROS)
     private fun notFound(): Nothing = throw ResponseStatusException(HttpStatus.NOT_FOUND)
@@ -68,64 +68,73 @@ class LearnerStore(private val jdbc: JdbcTemplate, private val tx: TransactionTe
         current.copy(targetRole = role, version = version+1)
     }
 
-    private fun active(account: UUID, snapshot: String, card: String, rev: Int): StudyState? =
+    private fun active(account: UUID, snapshot: String, card: String, rev: Int, queue:UUID?): StudyState? =
         jdbc.query("""SELECT * FROM preview_study_item WHERE account_id=? AND snapshot_sha=? AND card_id=?
-            AND revision=? AND reviewed_at IS NULL AND invalidated_at IS NULL""",stateMapper,account,snapshot,card,rev).singleOrNull()
+            AND revision=? AND queue_id IS NOT DISTINCT FROM CAST(? AS uuid) AND reviewed_at IS NULL AND invalidated_at IS NULL""",stateMapper,account,snapshot,card,rev,queue).singleOrNull()
 
-    fun state(account: UUID, card: String, content: ContentSnapshot): StudyState? = active(account,content.snapshotSha,card,revision(content,card))
-
-    private fun open(account: Learner, snapshot: String, card: String, rev: Int, releaseId: String): StudyState {
-        active(account.id,snapshot,card,rev)?.let { return it }
-        val id = UUID.randomUUID()
-        jdbc.update("""INSERT INTO preview_study_item(account_id,item_id,snapshot_sha,card_id,revision,target_role,created_at,release_id)
-            VALUES (?,?,?,?,?,?,?,?)""",account.id,id,snapshot,card,rev,account.targetRole,now(),releaseId)
-        return active(account.id,snapshot,card,rev)!!
+    fun state(account: UUID, card: String, content: ContentSnapshot, queue:UUID?=null): StudyState? = tx.execute {
+        lock(account)
+        val rev=revision(content,card)
+        queue?.let { workspace.requireCurrent(account,it,content,card,rev) }
+        active(account,content.snapshotSha,card,rev,queue)
     }
 
-    fun attempt(account: UUID, card: String, content: ContentSnapshot): StudyState = transaction {
+    private fun open(account: Learner, snapshot: String, card: String, rev: Int, releaseId: String, queue:UUID?): StudyState {
+        active(account.id,snapshot,card,rev,queue)?.let { return it }
+        val id = UUID.randomUUID()
+        jdbc.update("""INSERT INTO preview_study_item(account_id,item_id,snapshot_sha,card_id,revision,target_role,created_at,release_id,queue_id)
+            VALUES (?,?,?,?,?,?,?,?,?)""",account.id,id,snapshot,card,rev,account.targetRole,now(),releaseId,queue)
+        return active(account.id,snapshot,card,rev,queue)!!
+    }
+
+    fun attempt(account: UUID, card: String, content: ContentSnapshot, queue:UUID?=null): StudyState = transaction {
         val snapshot=content.snapshotSha
         val actor = lock(account); val rev = revision(content,card)
-        val state = open(actor,snapshot,card,rev,content.releaseId)
+        val target=queue?.let { workspace.requireCurrent(account,it,content,card,rev) } ?: actor.targetRole
+        val state = open(actor.copy(targetRole=target),snapshot,card,rev,content.releaseId,queue)
         if (!state.attempted) jdbc.update("""UPDATE preview_study_item SET attempted_at=?,version=version+1
             WHERE account_id=? AND item_id=?""",now(),account,state.itemId)
-        active(account,snapshot,card,rev)!!
+        active(account,snapshot,card,rev,queue)!!
     }
 
-    fun consult(account: UUID, card: String, note: String, content: ContentSnapshot): StudyState = transaction {
+    fun consult(account: UUID, card: String, note: String, content: ContentSnapshot, queue:UUID?=null): StudyState = transaction {
         val snapshot=content.snapshotSha
         val actor = lock(account); val rev = revision(content,card)
         if (content.relatedNotes(card).none { it.get("id").asText() == note }) notFound()
-        val state = open(actor,snapshot,card,rev,content.releaseId)
+        val target=queue?.let { workspace.requireCurrent(account,it,content,card,rev) } ?: actor.targetRole
+        val state = open(actor.copy(targetRole=target),snapshot,card,rev,content.releaseId,queue)
         if (!state.assisted) jdbc.update("UPDATE preview_study_item SET assisted=true,version=version+1 WHERE account_id=? AND item_id=?",account,state.itemId)
-        active(account,snapshot,card,rev)!!
+        active(account,snapshot,card,rev,queue)!!
     }
 
-    fun reveal(account: UUID, card: String, item: UUID, content: ContentSnapshot): StudyState = transaction {
+    fun reveal(account: UUID, card: String, item: UUID, content: ContentSnapshot, queue:UUID?=null): StudyState = transaction {
         val snapshot=content.snapshotSha
         lock(account); val rev = revision(content,card)
-        val state = active(account,snapshot,card,rev) ?: notFound()
+        queue?.let { workspace.requireCurrent(account,it,content,card,rev) }
+        val state = active(account,snapshot,card,rev,queue) ?: notFound()
         if (state.itemId != item) notFound()
         if (!state.attempted) conflict()
         if (!state.revealed) jdbc.update("UPDATE preview_study_item SET revealed_at=?,version=version+1 WHERE account_id=? AND item_id=?",now(),account,item)
-        active(account,snapshot,card,rev)!!
+        active(account,snapshot,card,rev,queue)!!
     }
 
-    private data class StoredReview(val itemId: UUID, val cardId: String, val snapshot: String, val revision: Int, val expectedVersion: Long, val result: ReviewResult)
+    private data class StoredReview(val itemId: UUID, val cardId: String, val snapshot: String, val revision: Int, val expectedVersion: Long, val queueId:UUID?, val result: ReviewResult)
 
-    fun review(account: UUID, card: String, item: UUID, version: Long, key: UUID, rating: String, content: ContentSnapshot): ReviewResult = transaction {
+    fun review(account: UUID, card: String, item: UUID, version: Long, key: UUID, rating: String, content: ContentSnapshot, queue:UUID?=null): ReviewResult = transaction {
         val snapshot=content.snapshotSha
         lock(account); val rev = revision(content,card)
         if (rating !in FixedIntervalScheduler.ratings) invalid()
         // Idempotent exact retry; same key with a different item/rating is a conflict.
-        val previous = jdbc.query("SELECT * FROM preview_review_attempt WHERE account_id=? AND request_key=?",RowMapper { r, _ ->
-            StoredReview(r.getObject("item_id",UUID::class.java),r.getString("card_id"),r.getString("snapshot_sha"),r.getInt("revision"),r.getLong("expected_version"),ReviewResult(r.getString("rating"),r.getBoolean("assisted"),
+        val previous = jdbc.query("SELECT a.*,i.queue_id FROM preview_review_attempt a JOIN preview_study_item i USING(account_id,item_id) WHERE a.account_id=? AND a.request_key=?",RowMapper { r, _ ->
+            StoredReview(r.getObject("item_id",UUID::class.java),r.getString("card_id"),r.getString("snapshot_sha"),r.getInt("revision"),r.getLong("expected_version"),r.getObject("queue_id",UUID::class.java),ReviewResult(r.getString("rating"),r.getBoolean("assisted"),
                 r.getObject("due_at",OffsetDateTime::class.java).toInstant().toString(),r.getLong("interval_minutes")))
         },account,key).singleOrNull()
         if (previous != null) {
-            if (previous.itemId != item || previous.cardId != card || previous.snapshot != snapshot || previous.revision != rev || previous.result.rating != rating || previous.expectedVersion != version) conflict()
+            if (previous.itemId != item || previous.cardId != card || previous.snapshot != snapshot || previous.revision != rev || previous.result.rating != rating || previous.expectedVersion != version || previous.queueId != queue) conflict()
             return@transaction previous.result
         }
-        val state = active(account,snapshot,card,rev) ?: notFound()
+        queue?.let { workspace.requireCurrent(account,it,content,card,rev) }
+        val state = active(account,snapshot,card,rev,queue) ?: notFound()
         if (state.itemId != item) notFound()
         if (!state.revealed || !state.attempted || state.version != version) conflict()
         val prior = jdbc.query("""SELECT interval_minutes FROM preview_card_review_state
@@ -142,6 +151,7 @@ class LearnerStore(private val jdbc: JdbcTemplate, private val tx: TransactionTe
             last_reviewed_at=EXCLUDED.last_reviewed_at,due_at=EXCLUDED.due_at,interval_minutes=EXCLUDED.interval_minutes,
             last_rating=EXCLUDED.last_rating,version=preview_card_review_state.version+1""",account,snapshot,card,rev,reviewed,due,mins,rating)
         jdbc.update("UPDATE preview_study_item SET reviewed_at=?,version=version+1 WHERE account_id=? AND item_id=?",reviewed,account,item)
+        queue?.let { workspace.advance(account,it) }
         ReviewResult(rating,state.assisted,due.toInstant().toString(),mins)
     }
 
@@ -165,7 +175,7 @@ class LearnerStore(private val jdbc: JdbcTemplate, private val tx: TransactionTe
             DueCard(r.getString("card_id"),r.getString("module_id"),r.getObject("due_at",OffsetDateTime::class.java).toInstant().toString()) },account,snapshot,time)
         val resume = jdbc.query("""SELECT i.card_id,c.module_id,i.attempted_at,i.revealed_at,i.assisted
             FROM preview_study_item i JOIN preview_card_revision c USING(snapshot_sha,card_id,revision)
-            WHERE i.account_id=? AND i.snapshot_sha=? AND i.reviewed_at IS NULL AND i.invalidated_at IS NULL
+            WHERE i.account_id=? AND i.snapshot_sha=? AND i.reviewed_at IS NULL AND i.invalidated_at IS NULL AND i.queue_id IS NULL
             ORDER BY i.created_at DESC,i.item_id LIMIT 1""",RowMapper { r,_ -> ResumeCard(r.getString("card_id"),r.getString("module_id"),
             r.getObject("attempted_at") != null,r.getObject("revealed_at") != null,r.getBoolean("assisted")) },account,snapshot).singleOrNull()
         Progress(modules.sumOf { it.reviewed },modules.sumOf { it.available },modules.sumOf { it.due },total,assisted,total-assisted,modules,due,resume)
