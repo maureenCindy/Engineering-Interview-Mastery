@@ -138,3 +138,7 @@ EIM_TEST_RIGHTS_RESTART=true npm run test:rights
 ## Approved release boundary
 
 The exporter also supports `--profile APPROVED_RELEASE --version ... --module 1.01 --approval-ref docs/...md --output apps/api/generated/...json`. It fails for the present draft modules; it requires a clean checkout and complete approved module scopes, verified canonical artifact reviews and validator graph. A separate maintainer must verify actual semantic and release approval evidence before allowlisting the manifest digest; a hash or file-reference alone is not independent approval. The runtime repeats manifest/profile/digest/graph checks and rejects the pinned draft as approved. Actual eligible content, complete canonical source-file manifest (inventories, schemas, independently approved companion exercise files), CI artifact provenance, objective/assessment projection, global artifact withdrawal, shared secure staging/production profile, and production operator MFA are not yet accepted. Local application remains development-only.
+
+## Owner-only free staging
+
+See the [dedicated Render/Neon/Auth0 runbook](../../deploy/README.md). Do not expose the local development profile to the internet; hosted staging requires separate secrets and invited synthetic identities.
