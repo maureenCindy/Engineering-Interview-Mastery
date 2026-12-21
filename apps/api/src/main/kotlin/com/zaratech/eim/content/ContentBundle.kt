@@ -20,9 +20,11 @@ internal fun JsonNode.array(key: String): List<JsonNode> = get(key).let { requir
 internal fun JsonNode.keys(expected: Set<String>) { require(isObject && propertyNames().toSet() == expected) { "Unexpected object fields" } }
 internal fun JsonNode.texts(): List<String> { require(isArray); return toList().map { require(it.isTextual); it.asText() } }
 
+data class PracticeCompanion(val id:String,val moduleId:String,val path:String,val sha256:String,val raw:String)
 data class ContentSnapshot(
     val releaseId: String, val snapshotSha: String, val profile: String, val versionLabel:String, val catalogue: JsonNode,
-    val notes: Map<String, JsonNode>, val cards: Map<String, JsonNode>, val links: Map<String,List<String>>
+    val notes: Map<String, JsonNode>, val cards: Map<String, JsonNode>, val links: Map<String,List<String>>,
+    val companions: Map<String,PracticeCompanion> = emptyMap()
 ) {
     fun relatedNotes(card: String) = links[card].orEmpty().map { notes.getValue(it) }
     fun relatedCards(note: String) = cards.values.filter { note in links[it.string("id")].orEmpty() }
@@ -36,6 +38,33 @@ internal data class ContentBundle(val manifest: String, val validation: String, 
         private val idPattern = Regex("[A-Za-z0-9][A-Za-z0-9._-]{0,119}")
         private val modulePattern = Regex("[1-8]\\.[0-9]{2}")
         private val versionPattern = Regex("[A-Za-z0-9][A-Za-z0-9._-]{0,79}")
+        private const val PRACTICE_DIGEST = "016d157131133ffda35faf28d42d527de53e8eec75e76ddceb3ebd636734be8f"
+        private val companionPaths=mapOf(
+            "candidate" to "scenarios/practical/1.01/calibration/CANDIDATE.md",
+            "starter" to "scenarios/practical/1.01/calibration/CounterStarter.java",
+            "reference-guide" to "scenarios/practical/1.01/README.md",
+            "reference-code" to "scenarios/practical/1.01/LostUpdate.java",
+            "interviewer" to "cards/01-concurrency/1.01/INTERVIEWER-GUIDE.md",
+            "star" to "cards/01-concurrency/1.01/STAR-practice.md"
+        )
+        internal fun validatePractice(raw:String, claimed:String, profile:String, tree:String):Map<String,PracticeCompanion> {
+            require(profile=="DEV_FIXTURE" && tree==DevelopmentFixture.SOURCE_TREE &&
+                claimed==PRACTICE_DIGEST && digest(raw)==claimed) { "Unrecognized practice companion payload" }
+            val root=parse(raw)
+            root.keys(setOf("schemaVersion","sourceTree","companions"))
+            require(root.number("schemaVersion")==1 && root.string("sourceTree")==tree)
+            val entries=root.array("companions")
+            require(entries.size==companionPaths.size)
+            val records=entries.associate { entry ->
+                entry.keys(setOf("id","moduleId","path","sha256","raw"))
+                val id=entry.string("id"); val module=entry.string("moduleId"); val path=entry.string("path")
+                val hash=entry.string("sha256");val text=entry.string("raw")
+                require(companionPaths[id]==path && module=="1.01" && digest(text)==hash)
+                id to PracticeCompanion(id,module,path,hash,text)
+            }
+            require(records.keys==companionPaths.keys)
+            return records
+        }
         const val BASELINE = "SYLLABUS-001 v1.0"
         const val PDF = "6256d98a78125064b939d3b6b8d9fb90c581da74d93b384c278eac74051c878b"
 
@@ -47,14 +76,15 @@ internal data class ContentBundle(val manifest: String, val validation: String, 
         fun validate(text: String, trusted: Set<String>): ContentBundle {
             require(text.toByteArray(Charsets.UTF_8).size in 1..32_000_000)
             val envelope = parse(text)
-            envelope.keys(setOf("manifest","validation","projection"))
+            val hasPractice=envelope.has("practice")
+            envelope.keys(setOf("manifest","validation","projection") + if(hasPractice) setOf("practice") else emptySet())
             val manifest = envelope.string("manifest")
             val releaseId = digest(manifest)
             require(releaseId in trusted) { "Untrusted manifest digest" }
             val validation = envelope.string("validation")
             val projection = envelope.string("projection")
             val m = parse(manifest)
-            m.keys(setOf("schemaVersion","profile","version","sourceCommit","sourceTree","baseline","baselinePdfSha256","projectionSha256","validationSha256","scope","approvalRef"))
+            m.keys(setOf("schemaVersion","profile","version","sourceCommit","sourceTree","baseline","baselinePdfSha256","projectionSha256","validationSha256","scope","approvalRef") + if(hasPractice) setOf("practiceSha256") else emptySet())
             require(m.number("schemaVersion") == 1 && m.string("baseline") == BASELINE && m.string("baselinePdfSha256") == PDF)
             val profile = m.string("profile")
             val version = m.string("version")
@@ -77,6 +107,7 @@ internal data class ContentBundle(val manifest: String, val validation: String, 
                 }
                 else -> error("Unknown release profile")
             }
+            val companions=if(hasPractice) validatePractice(envelope.string("practice"),m.string("practiceSha256"),profile,tree) else emptyMap()
             val report = parse(validation)
             require(report.get("valid").isBoolean && report.get("valid").asBoolean() && report.string("baseline") == BASELINE)
             val reportRows = report.array("modules")
@@ -153,7 +184,7 @@ internal data class ContentBundle(val manifest: String, val validation: String, 
             require(catalogue.number("provisionalTaught")==modules.sumOf { it.number("taught") } &&
                 catalogue.number("provisionalAssessed")==modules.sumOf { it.number("assessed") } &&
                 catalogue.number("objectiveCount")==modules.sumOf { it.number("objectives") })
-            return ContentBundle(manifest,validation,version,ContentSnapshot(releaseId,snapshot,profile,version,catalogue,notes,cards,links),artifacts)
+            return ContentBundle(manifest,validation,version,ContentSnapshot(releaseId,snapshot,profile,version,catalogue,notes,cards,links,companions),artifacts)
         }
     }
 }

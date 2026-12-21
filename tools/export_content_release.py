@@ -19,6 +19,14 @@ VERSION = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}\Z")
 DIGEST = lambda b: hashlib.sha256(b).hexdigest()
 PDF_DIGEST = "6256d98a78125064b939d3b6b8d9fb90c581da74d93b384c278eac74051c878b"
 FIXTURE_DIGEST = "3a5a155a7af44f08eafa6bde742c1fde7b98d1c4cee05a72335839c5147c1ecc"
+PRACTICE_PATHS = {
+    "candidate": "scenarios/practical/1.01/calibration/CANDIDATE.md",
+    "starter": "scenarios/practical/1.01/calibration/CounterStarter.java",
+    "reference-guide": "scenarios/practical/1.01/README.md",
+    "reference-code": "scenarios/practical/1.01/LostUpdate.java",
+    "interviewer": "cards/01-concurrency/1.01/INTERVIEWER-GUIDE.md",
+    "star": "cards/01-concurrency/1.01/STAR-practice.md",
+}
 SOURCE_PATHS = ("curriculum", "coverage", "notes", "cards", "scenarios", "schemas", "tools", "docs")
 
 
@@ -82,21 +90,38 @@ def approved_projection(report, scopes, commit, tree):
         objectiveCount=sum(m["objectives"] for m in modules)), links=links, **records))
 
 
-def envelope(profile, version, projection, commit, tree, scopes, approval_ref, report):
+def practice_payload():
+    # export_fixture() already checks all canonical source trees, including scenarios.
+    records = []
+    for id_, path in sorted(PRACTICE_PATHS.items()):
+        source = ROOT / path
+        if source.is_symlink():
+            raise ValueError("Symlink companion not allowed")
+        raw = source.read_bytes()
+        records.append(dict(id=id_, moduleId="1.01", path=path, sha256=DIGEST(raw), raw=raw.decode("utf-8")))
+    return encoded(dict(schemaVersion=1, sourceTree=SOURCE_TREE, companions=records))
+
+
+def envelope(profile, version, projection, commit, tree, scopes, approval_ref, report, practice=None):
     if not VERSION.fullmatch(version):
         raise ValueError("Invalid release version")
     parsed = json.loads(projection)
     validation = encoded(report)
-    manifest = encoded(dict(schemaVersion=1, profile=profile, version=version,
+    manifest_fields = dict(schemaVersion=1, profile=profile, version=version,
         sourceCommit=commit, sourceTree=tree, baseline=parsed["catalogue"]["baseline"],
         baselinePdfSha256=PDF_DIGEST,
         projectionSha256=DIGEST(projection), validationSha256=DIGEST(validation),
-        scope=sorted(scopes), approvalRef=approval_ref))
-    return encoded(dict(manifest=manifest.decode(), projection=projection.decode(),
-                        validation=validation.decode())), DIGEST(manifest)
+        scope=sorted(scopes), approvalRef=approval_ref)
+    payload = dict(projection=projection.decode(), validation=validation.decode())
+    if practice is not None:
+        manifest_fields["practiceSha256"] = DIGEST(practice)
+        payload["practice"] = practice.decode()
+    manifest = encoded(manifest_fields)
+    payload["manifest"] = manifest.decode()
+    return encoded(payload), DIGEST(manifest)
 
 
-def build(profile, version, scopes, approval_ref):
+def build(profile, version, scopes, approval_ref, with_practice=False):
     if DIGEST((ROOT / "curriculum/Advanced_Backend_Engineering_Complete_Syllabus.pdf").read_bytes()) != PDF_DIGEST:
         raise ValueError("Frozen syllabus digest mismatch")
     if profile == "DEV_FIXTURE":
@@ -107,7 +132,9 @@ def build(profile, version, scopes, approval_ref):
         if DIGEST(projection) != FIXTURE_DIGEST:
             raise ValueError("Development snapshot digest mismatch")
         return envelope(profile, version, projection, SOURCE_COMMIT, SOURCE_TREE,
-                        ("1.01", "1.02"), None, coverage_report())
+                        ("1.01", "1.02"), None, coverage_report(), practice_payload() if with_practice else None)
+    if with_practice:
+        raise ValueError("Practice companions are permitted only for the pinned draft development snapshot")
     if git("status", "--porcelain", "--untracked-files=all", "--", *SOURCE_PATHS):
         raise ValueError("Approved release requires a clean canonical and validator checkout")
     if not approval_ref or not re.fullmatch(r"docs/[a-zA-Z0-9_./-]+\.md", approval_ref):
@@ -130,10 +157,11 @@ def main():
     parser.add_argument("--version", required=True)
     parser.add_argument("--module", action="append", default=[])
     parser.add_argument("--approval-ref")
+    parser.add_argument("--with-practice", action="store_true", help="Include exact draft lab and interviewer companion files; use a new version label")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
-        data, digest = build(args.profile, args.version, args.module, args.approval_ref)
+        data, digest = build(args.profile, args.version, args.module, args.approval_ref, args.with_practice)
         # Use only the ignored runtime directory, not content source paths.
         dest = args.output.resolve()
         generated = (ROOT / "apps/api/generated").resolve()

@@ -59,6 +59,9 @@ class ReleaseStore(private val jdbc: JdbcTemplate, private val tx: TransactionTe
                     String::class.java,s.snapshotSha,a.id,a.revision)==a.module) { "Existing study membership mismatch" }
             }
         }
+        s.companions.values.forEach { c ->
+            jdbc.update("INSERT INTO content_practice_companion VALUES (?,?,?,?,?,?)",s.releaseId,c.id,c.moduleId,c.path,c.sha256,c.raw)
+        }
         s.links.forEach { (card,notes) ->
             notes.forEach { note ->
                 jdbc.update("""INSERT INTO content_teaching_link(release_id,module_id,card_id,card_revision,note_id,note_revision)
@@ -106,7 +109,9 @@ class ReleaseStore(private val jdbc: JdbcTemplate, private val tx: TransactionTe
             .forEach { (kind,artifact,payload)->(if(kind=="note") notes else cards)[artifact]=payload }
         val links=jdbc.query("SELECT card_id,note_id FROM content_teaching_link WHERE release_id=? ORDER BY card_id,note_id",
             RowMapper { r,_->r.getString(1) to r.getString(2) },id).groupBy({it.first},{it.second})
-        return ContentSnapshot(id,release["snapshot_sha"] as String,release["profile"] as String,release["version_label"] as String,parse(release["catalogue"] as String),notes,cards,links).also { cached=it }
+        val companions=jdbc.query("""SELECT companion_id,module_id,source_path,sha256,raw_text FROM content_practice_companion
+            WHERE release_id=? ORDER BY companion_id""",RowMapper { r,_->PracticeCompanion(r.getString(1),r.getString(2),r.getString(3),r.getString(4),r.getString(5)) },id).associateBy { it.id }
+        return ContentSnapshot(id,release["snapshot_sha"] as String,release["profile"] as String,release["version_label"] as String,parse(release["catalogue"] as String),notes,cards,links,companions).also { cached=it }
     }
 
     fun hasGrant(actor:UUID):Boolean = jdbc.queryForObject("""SELECT EXISTS(SELECT 1 FROM content_operator_grant g
@@ -137,7 +142,7 @@ class ReleaseStore(private val jdbc: JdbcTemplate, private val tx: TransactionTe
         val summary=jdbc.query("$summariesSql WHERE r.release_id=?",summaryMapper,id).singleOrNull() ?: missing()
         if(summary.revoked) conflict()
         val s=snapshot(id)
-        mapOf("release" to summary,"catalogue" to s.catalogue)
+        mapOf("release" to summary,"catalogue" to s.catalogue,"practiceCompanionCount" to s.companions.size)
     }
 
     fun change(actor:UUID,id:String,action:String,command:PublicationCommand):Publication = transaction {
