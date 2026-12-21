@@ -17,6 +17,7 @@ from validate_coverage import approved, read
 
 VERSION = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}\Z")
 DIGEST = lambda b: hashlib.sha256(b).hexdigest()
+PDF_DIGEST = "6256d98a78125064b939d3b6b8d9fb90c581da74d93b384c278eac74051c878b"
 FIXTURE_DIGEST = "3a5a155a7af44f08eafa6bde742c1fde7b98d1c4cee05a72335839c5147c1ecc"
 SOURCE_PATHS = ("curriculum", "coverage", "notes", "cards", "scenarios", "schemas", "tools", "docs")
 
@@ -88,7 +89,7 @@ def envelope(profile, version, projection, commit, tree, scopes, approval_ref, r
     validation = encoded(report)
     manifest = encoded(dict(schemaVersion=1, profile=profile, version=version,
         sourceCommit=commit, sourceTree=tree, baseline=parsed["catalogue"]["baseline"],
-        baselinePdfSha256="6256d98a78125064b939d3b6b8d9fb90c581da74d93b384c278eac74051c878b",
+        baselinePdfSha256=PDF_DIGEST,
         projectionSha256=DIGEST(projection), validationSha256=DIGEST(validation),
         scope=sorted(scopes), approvalRef=approval_ref))
     return encoded(dict(manifest=manifest.decode(), projection=projection.decode(),
@@ -96,6 +97,8 @@ def envelope(profile, version, projection, commit, tree, scopes, approval_ref, r
 
 
 def build(profile, version, scopes, approval_ref):
+    if DIGEST((ROOT / "curriculum/Advanced_Backend_Engineering_Complete_Syllabus.pdf").read_bytes()) != PDF_DIGEST:
+        raise ValueError("Frozen syllabus digest mismatch")
     if profile == "DEV_FIXTURE":
         if scopes or approval_ref:
             raise ValueError("Development scope is fixed and cannot claim approval")
