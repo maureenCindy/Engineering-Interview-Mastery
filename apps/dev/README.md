@@ -121,6 +121,20 @@ EIM_TEST_BILLING_RESTART=true npm run test:billing
 
 Do not run the regular free-preview `test:learner` suite with simulation enabled. To run it independently, set `EIM_BILLING_MODE=disabled` (default) using a separate disposable database. Keep generated secrets, identities and test snapshots out of Git. See [P04.1 review](../../docs/planning/reviews/M05-P04.1-sandbox-billing.md) for exact scope and P04.2 prerequisites. The real Paystack transport cannot be activated until a provisioned test-mode integration and verified payment/invoice lifecycle mapping pass sandbox acceptance. Live mode remains unsupported.
 
+## Account privacy and destructive local verification
+
+Account & billing includes **Privacy & account data**. Confirm identity through the local OIDC flow (fresh authentication is valid for five minutes). Download the private JSON account export without a subscription; save it securely. Closing a portal account requires typing `CLOSE MY ACCOUNT` and permanently removes its local personal learning records and synthetic subscription data. The same test OIDC identity is blocked from automatically creating a new learner; the Keycloak identity itself remains. Use only disposable synthetic data.
+
+To run the account-rights browser scenarios, first complete both billing scenarios above in a fresh isolated simulator database (A has lapsed access and saved learning records; B has an active test subscription). Then run:
+
+```sh
+npm run test:rights
+# Stop API; restart using the same DB, with no source bundle paths.
+EIM_TEST_RIGHTS_RESTART=true npm run test:rights
+```
+
+**Destructive test:** the first scenario closes B; the second verifies the tombstone survives API restart and closes A. Do not reuse this database for subsequent billing/learner scenarios. The tests require real test OIDC sign-in and a fresh billing fixture. Keep the synthetic passwords, export downloads, private data and browser traces out of Git. After tests, discard the isolated volumes. See [local account-rights review](../../docs/planning/reviews/M05-P03.3-account-rights-and-local-security.md) for boundaries; actual identity-provider deletion, Paystack cancellation and backup deletion replay remain open.
+
 ## Approved release boundary
 
 The exporter also supports `--profile APPROVED_RELEASE --version ... --module 1.01 --approval-ref docs/...md --output apps/api/generated/...json`. It fails for the present draft modules; it requires a clean checkout and complete approved module scopes, verified canonical artifact reviews and validator graph. A separate maintainer must verify actual semantic and release approval evidence before allowlisting the manifest digest; a hash or file-reference alone is not independent approval. The runtime repeats manifest/profile/digest/graph checks and rejects the pinned draft as approved. Actual eligible content, complete canonical source-file manifest (inventories, schemas, independently approved companion exercise files), CI artifact provenance, objective/assessment projection, global artifact withdrawal, shared secure staging/production profile, and production operator MFA are not yet accepted. Local application remains development-only.
