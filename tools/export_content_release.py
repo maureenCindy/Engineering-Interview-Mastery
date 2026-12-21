@@ -88,6 +88,7 @@ def envelope(profile, version, projection, commit, tree, scopes, approval_ref, r
     validation = encoded(report)
     manifest = encoded(dict(schemaVersion=1, profile=profile, version=version,
         sourceCommit=commit, sourceTree=tree, baseline=parsed["catalogue"]["baseline"],
+        baselinePdfSha256="6256d98a78125064b939d3b6b8d9fb90c581da74d93b384c278eac74051c878b",
         projectionSha256=DIGEST(projection), validationSha256=DIGEST(validation),
         scope=sorted(scopes), approvalRef=approval_ref))
     return encoded(dict(manifest=manifest.decode(), projection=projection.decode(),
