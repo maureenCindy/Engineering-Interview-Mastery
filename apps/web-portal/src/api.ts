@@ -111,3 +111,7 @@ export interface Bookmark { kind: "card"|"note"; id: string; moduleId: string; s
 export interface QueueCard { cardId: string; moduleId: string; revision: number; reason: "due"|"relearn"|"new" }
 export interface StudyQueue { id: string; releaseId: string; targetRole: string; mode: "due"|"mixed"; planVersion: number; status: "ACTIVE"|"COMPLETE"|"ABANDONED"|"INVALIDATED"; cursor: number; size: number; version: number; current: QueueCard|null }
 export interface QueueOverview { due: number; relearn: number; newCards: number; queue: StudyQueue|null }
+
+export interface StoryDraft { title:string; targetRole:LearnerProfile["targetRole"]; situation:string; task:string; action:string; result:string; evidence:string; reflection:string }
+export interface StorySummary { id:string; title:string; targetRole:LearnerProfile["targetRole"]; version:number; updatedAt:string }
+export interface Story { id:string; version:number; updatedAt:string; draft:StoryDraft }

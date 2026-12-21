@@ -169,3 +169,14 @@ footer span{margin:0 6px}
 .bookmark-list article p { margin:.5rem 0; }
 .bookmark-list article small { color:inherit; }
 @media(max-width:800px){.study-columns{grid-template-columns:1fr;}.study-metrics > div{padding:.75rem;}.study-actions .MuiButton-root{min-height:44px;}}
+
+/* Private interview rehearsal */
+.practice-layout { display:grid; grid-template-columns:minmax(220px,1fr) minmax(0,2.3fr); gap:1.25rem; margin-top:1.25rem; align-items:start; }
+.story-list .section-heading { gap:.3rem; flex-wrap:wrap; }
+.story-row { display:flex; flex-direction:column; width:100%; text-align:left; border:1px solid #dce4ec; border-radius:10px; background:transparent; padding:.8rem; margin-bottom:.55rem; gap:.3rem; cursor:pointer; color:inherit; overflow-wrap:anywhere; }
+.story-row span { font-size:.85rem; }
+.story-row.selected { border-color:#00705e; background:#e4f3ed; }
+.story-row:focus-visible { outline:2px solid #00705e; outline-offset:2px; }
+.story-form { display:flex; flex-direction:column; gap:1.3rem; margin-top:1.3rem; }
+.story-editor .section-heading { gap:.8rem; flex-wrap:wrap; }
+@media(max-width:860px){.practice-layout{grid-template-columns:1fr;}.story-row{min-height:44px;}}

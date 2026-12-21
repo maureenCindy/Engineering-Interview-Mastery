@@ -13,13 +13,15 @@ import RefreshRounded from "@mui/icons-material/RefreshRounded";
 import InsightsOutlined from "@mui/icons-material/InsightsOutlined";
 import LogoutOutlined from "@mui/icons-material/LogoutOutlined";
 import BoltOutlined from "@mui/icons-material/BoltOutlined";
+import RecordVoiceOverOutlined from "@mui/icons-material/RecordVoiceOverOutlined";
+import { PracticePage } from "./PracticePage";
 import PublishOutlined from "@mui/icons-material/PublishOutlined";
 import { StudyPage, BookmarkButton } from "./StudyPage";
 import { PublishingPage } from "./PublishingPage";
 import TerminalRounded from "@mui/icons-material/TerminalRounded";
 import { request, mutate, ApiError, type LearnerProfile, type Progress, type StudyState, type Rating, type ReviewResult, type SystemStatus, type Catalogue, type Module, type ModuleContent, type Note, type Card, type Answer } from "./api";
 
-type View = "overview" | "study" | "curriculum" | "review" | "progress" | "publishing" | "status";
+type View = "overview" | "study" | "practice" | "curriculum" | "review" | "progress" | "publishing" | "status";
 type Detail = { kind: "module"; id: string } | { kind: "note"; id: string; module: string } | { kind: "card"; id: string; module: string; queueId?:string } | null;
 const pillars = [
   "Concurrency & multithreading", "Distributed systems & networking", "JVM, SQL & performance",
@@ -31,6 +33,7 @@ const menu = [
   { key: "study", name: "My study", icon: BoltOutlined },
   { key: "curriculum", name: "Curriculum", icon: MenuBookOutlined },
   { key: "review", name: "Flashcards", icon: StyleOutlined },
+  { key: "practice", name: "Interview practice", icon: RecordVoiceOverOutlined },
   { key: "progress", name: "My progress", icon: InsightsOutlined },
   { key: "publishing", name: "Publishing", icon: PublishOutlined },
   { key: "status", name: "System status", icon: SettingsOutlined }
@@ -83,6 +86,7 @@ function ModuleTile({ module, open, cardsOnly = false }: { module: Module; open:
 export function App() {
   const [view, setView] = useState<View>("overview");
   const [detail, setDetail] = useState<Detail>(null);
+  const [storyDirty,setStoryDirty] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [cardsOnly, setCardsOnly] = useState(false);
   const system = useResource<SystemStatus>("/api/v1/system");
@@ -97,18 +101,20 @@ export function App() {
   const catalogue = useResource<Catalogue>(contentLoaded && (!learnerMode || signedIn) ? "/api/v1/preview/catalogue" : null);
   const catalog = contentLoaded && catalogue.data.state === "ready" ? catalogue.data.data : null;
   const navigate = useCallback((next: View) => {
+    if(storyDirty&&next!==view&&!window.confirm("Discard your unsaved story changes?"))return;
     setView(next); setDetail(null); setCardsOnly(next === "review"); setDrawer(false);
-  }, []);
+  }, [storyDirty,view]);
   const openModule = (id: string, flashcards = false) => { setView(flashcards ? "review" : "curriculum"); setCardsOnly(flashcards); setDetail({ kind: "module", id }); };
   const openNote = (id: string, module: string) => { setView("curriculum"); setDetail({ kind: "note", id, module }); };
   const openCard = (id: string, module: string, queueId?:string) => { setView("review"); setCardsOnly(true); setDetail({ kind: "card", id, module, queueId }); };
   const [logoutError, setLogoutError] = useState("");
   async function signOut() {
+    if(storyDirty&&!window.confirm("Discard your unsaved story changes and sign out?"))return;
     try { await mutate<void>("/logout", "POST"); window.location.reload(); }
     catch (err) { setLogoutError(err instanceof Error ? err.message : "Could not sign out."); }
   }
   const nav = <nav aria-label="Main navigation" className="navigation">
-    {menu.filter(item => ((item.key !== "progress" && item.key !== "study") || signedIn) && (item.key!=="publishing" || publisher)).map(({ key, name, icon: Icon }) => <button type="button" key={key} onClick={() => navigate(key)} aria-current={view === key ? "page" : undefined} className={view === key ? "nav-item active" : "nav-item"}><Icon fontSize="small" /><span>{name}</span></button>)}
+    {menu.filter(item => ((item.key !== "progress" && item.key !== "study" && item.key !== "practice") || signedIn) && (item.key!=="publishing" || publisher)).map(({ key, name, icon: Icon }) => <button type="button" key={key} onClick={() => navigate(key)} aria-current={view === key ? "page" : undefined} className={view === key ? "nav-item active" : "nav-item"}><Icon fontSize="small" /><span>{name}</span></button>)}
   </nav>;
   const brand = <div className="brand"><span className="brand-mark"><TerminalRounded /></span><span>Engineering <strong>Interview Mastery</strong></span></div>;
   const previewModules = catalog?.modules.filter(m => m.availability !== "unavailable") ?? [];
@@ -116,13 +122,13 @@ export function App() {
   const refresh = () => { system.refresh(); catalogue.refresh(); progress.refresh(); };
   // Publication version is a lightweight coherence check, not a substitute for server authorization.
   useEffect(() => {
-    if (!signedIn || system.data.state!=="ready") return;
+    if (!signedIn || view==="practice" || system.data.state!=="ready") return;
     const version=system.data.data.publicationVersion;
     let stopped=false;
     async function check(){try {const latest=await request<SystemStatus>("/api/v1/system");if(!stopped && latest.publicationVersion!==version){setDetail(null);setView("overview");system.refresh();catalogue.refresh();progress.refresh();}}catch{/* next explicit action still rechecks server */}}
     const timer=window.setInterval(check,15000);window.addEventListener("focus",check);
     return ()=>{stopped=true;window.clearInterval(timer);window.removeEventListener("focus",check);};
-  },[signedIn,system.data,system.refresh,catalogue.refresh,progress.refresh]);
+  },[signedIn,view,system.data,system.refresh,catalogue.refresh,progress.refresh]);
 
   if (learnerMode && !signedIn) return <div className="signin-shell">
     <div className="signin-brand">{brand}</div>
@@ -145,7 +151,7 @@ export function App() {
       <main id="main-content" tabIndex={-1}>
         <div className="notice"><span className="status-dot" /><span>{signedIn ? `Local learner test · ${approvedRelease ? "Approved release (local test)" : contentLoaded ? "Draft curriculum" : "No active release"} · ${catalog?.releaseVersion ? "Release "+catalog.releaseVersion+" · " : ""}Progress is private and saved. No live payments.` : "Local development · Draft content only. No live payments or saved learner progress."}</span></div>
         {logoutError && <Warning text={logoutError} />}
-        {view==="publishing" && publisher ? <PublishingPage onChanged={refresh}/> : view==="study" && signedIn ? <StudyPage modules={previewModules} releaseId={catalog?.releaseId} openNote={openNote} openCard={openCard}/> : view === "progress" && signedIn && profile.data.state === "ready" ? <ProgressPage profile={profile.data.data} progress={contentLoaded ? progress.data : {state:"error",error:"No active content release. Your saved history is retained."}} refresh={() => {profile.refresh(); progress.refresh();}} openCard={openCard} openModule={openModule} modules={previewModules} /> : view === "status" ? <>
+        {view==="publishing" && publisher ? <PublishingPage onChanged={refresh}/> : view==="study" && signedIn ? <StudyPage modules={previewModules} releaseId={catalog?.releaseId} openNote={openNote} openCard={openCard}/> : view==="practice" && signedIn && profile.data.state==="ready" ? <PracticePage role={profile.data.data.targetRole} onDirty={setStoryDirty}/> : view === "progress" && signedIn && profile.data.state === "ready" ? <ProgressPage profile={profile.data.data} progress={contentLoaded ? progress.data : {state:"error",error:"No active content release. Your saved history is retained."}} refresh={() => {profile.refresh(); progress.refresh();}} openCard={openCard} openModule={openModule} modules={previewModules} /> : view === "status" ? <>
           <PageTitle title="System status" description="Inspect the actual connection and enabled capabilities." />
           <section className="panel"><div className="section-heading"><h2>Application services</h2><Button startIcon={<RefreshRounded />} onClick={refresh}>Refresh connection</Button></div>
             {system.data.state === "loading" ? <Loading /> : system.data.state === "error" ? <Warning text={system.data.error} retry={refresh} /> :
