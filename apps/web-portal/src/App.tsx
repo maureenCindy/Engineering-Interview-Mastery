@@ -14,12 +14,13 @@ import InsightsOutlined from "@mui/icons-material/InsightsOutlined";
 import LogoutOutlined from "@mui/icons-material/LogoutOutlined";
 import BoltOutlined from "@mui/icons-material/BoltOutlined";
 import PublishOutlined from "@mui/icons-material/PublishOutlined";
+import { StudyPage, BookmarkButton } from "./StudyPage";
 import { PublishingPage } from "./PublishingPage";
 import TerminalRounded from "@mui/icons-material/TerminalRounded";
 import { request, mutate, ApiError, type LearnerProfile, type Progress, type StudyState, type Rating, type ReviewResult, type SystemStatus, type Catalogue, type Module, type ModuleContent, type Note, type Card, type Answer } from "./api";
 
-type View = "overview" | "curriculum" | "review" | "progress" | "publishing" | "status";
-type Detail = { kind: "module"; id: string } | { kind: "note"; id: string; module: string } | { kind: "card"; id: string; module: string } | null;
+type View = "overview" | "study" | "curriculum" | "review" | "progress" | "publishing" | "status";
+type Detail = { kind: "module"; id: string } | { kind: "note"; id: string; module: string } | { kind: "card"; id: string; module: string; queueId?:string } | null;
 const pillars = [
   "Concurrency & multithreading", "Distributed systems & networking", "JVM, SQL & performance",
   "Security engineering", "Java, Kotlin & Spring", "Correctness & verification",
@@ -27,6 +28,7 @@ const pillars = [
 ];
 const menu = [
   { key: "overview", name: "Overview", icon: SpaceDashboardOutlined },
+  { key: "study", name: "My study", icon: BoltOutlined },
   { key: "curriculum", name: "Curriculum", icon: MenuBookOutlined },
   { key: "review", name: "Flashcards", icon: StyleOutlined },
   { key: "progress", name: "My progress", icon: InsightsOutlined },
@@ -42,18 +44,18 @@ const sectionTitles: Record<string, string> = {
 };
 
 type Load<T> = { state: "loading" } | { state: "ready"; data: T } | { state: "error"; error: string; status?: number };
-function useResource<T>(path: string | null, releaseId?:string) {
+function useResource<T>(path: string | null, releaseId?:string, queueId?:string) {
   const [data, setData] = useState<Load<T>>({ state: "loading" });
   const [reload, setReload] = useState(0);
   useEffect(() => {
     if (!path) return;
     const controller = new AbortController();
     setData({ state: "loading" });
-    request<T>(path, { signal: controller.signal, headers: releaseId ? {"X-Content-Release":releaseId} : undefined })
+    request<T>(path, { signal: controller.signal, headers: {...(releaseId?{"X-Content-Release":releaseId}:{}),...(queueId?{"X-Study-Queue":queueId}:{})} })
       .then(value => { if (!controller.signal.aborted) setData({ state: "ready", data: value }); })
       .catch(error => { if (!controller.signal.aborted) setData({ state: "error", error: error instanceof Error ? error.message : "Unable to connect.", status: error instanceof ApiError ? error.status : undefined }); });
     return () => controller.abort();
-  }, [path, reload, releaseId]);
+  }, [path, reload, releaseId, queueId]);
   const refresh = useCallback(() => setReload(x => x + 1), []);
   return { data, refresh };
 }
@@ -99,14 +101,14 @@ export function App() {
   }, []);
   const openModule = (id: string, flashcards = false) => { setView(flashcards ? "review" : "curriculum"); setCardsOnly(flashcards); setDetail({ kind: "module", id }); };
   const openNote = (id: string, module: string) => { setView("curriculum"); setDetail({ kind: "note", id, module }); };
-  const openCard = (id: string, module: string) => { setView("review"); setCardsOnly(true); setDetail({ kind: "card", id, module }); };
+  const openCard = (id: string, module: string, queueId?:string) => { setView("review"); setCardsOnly(true); setDetail({ kind: "card", id, module, queueId }); };
   const [logoutError, setLogoutError] = useState("");
   async function signOut() {
     try { await mutate<void>("/logout", "POST"); window.location.reload(); }
     catch (err) { setLogoutError(err instanceof Error ? err.message : "Could not sign out."); }
   }
   const nav = <nav aria-label="Main navigation" className="navigation">
-    {menu.filter(item => (item.key !== "progress" || signedIn) && (item.key!=="publishing" || publisher)).map(({ key, name, icon: Icon }) => <button type="button" key={key} onClick={() => navigate(key)} aria-current={view === key ? "page" : undefined} className={view === key ? "nav-item active" : "nav-item"}><Icon fontSize="small" /><span>{name}</span></button>)}
+    {menu.filter(item => ((item.key !== "progress" && item.key !== "study") || signedIn) && (item.key!=="publishing" || publisher)).map(({ key, name, icon: Icon }) => <button type="button" key={key} onClick={() => navigate(key)} aria-current={view === key ? "page" : undefined} className={view === key ? "nav-item active" : "nav-item"}><Icon fontSize="small" /><span>{name}</span></button>)}
   </nav>;
   const brand = <div className="brand"><span className="brand-mark"><TerminalRounded /></span><span>Engineering <strong>Interview Mastery</strong></span></div>;
   const previewModules = catalog?.modules.filter(m => m.availability !== "unavailable") ?? [];
@@ -143,15 +145,15 @@ export function App() {
       <main id="main-content" tabIndex={-1}>
         <div className="notice"><span className="status-dot" /><span>{signedIn ? `Local learner test · ${approvedRelease ? "Approved release (local test)" : contentLoaded ? "Draft curriculum" : "No active release"} · ${catalog?.releaseVersion ? "Release "+catalog.releaseVersion+" · " : ""}Progress is private and saved. No live payments.` : "Local development · Draft content only. No live payments or saved learner progress."}</span></div>
         {logoutError && <Warning text={logoutError} />}
-        {view==="publishing" && publisher ? <PublishingPage onChanged={refresh}/> : view === "progress" && signedIn && profile.data.state === "ready" ? <ProgressPage profile={profile.data.data} progress={contentLoaded ? progress.data : {state:"error",error:"No active content release. Your saved history is retained."}} refresh={() => {profile.refresh(); progress.refresh();}} openCard={openCard} openModule={openModule} modules={previewModules} /> : view === "status" ? <>
+        {view==="publishing" && publisher ? <PublishingPage onChanged={refresh}/> : view==="study" && signedIn ? <StudyPage modules={previewModules} releaseId={catalog?.releaseId} openNote={openNote} openCard={openCard}/> : view === "progress" && signedIn && profile.data.state === "ready" ? <ProgressPage profile={profile.data.data} progress={contentLoaded ? progress.data : {state:"error",error:"No active content release. Your saved history is retained."}} refresh={() => {profile.refresh(); progress.refresh();}} openCard={openCard} openModule={openModule} modules={previewModules} /> : view === "status" ? <>
           <PageTitle title="System status" description="Inspect the actual connection and enabled capabilities." />
           <section className="panel"><div className="section-heading"><h2>Application services</h2><Button startIcon={<RefreshRounded />} onClick={refresh}>Refresh connection</Button></div>
             {system.data.state === "loading" ? <Loading /> : system.data.state === "error" ? <Warning text={system.data.error} retry={refresh} /> :
               <dl className="status-grid"><dt>Backend API</dt><dd>Connected</dd><dt>Content</dt><dd>{approvedRelease ? "Approved release (local test)" : contentLoaded ? "Isolated draft preview" : "Not loaded"}</dd><dt>Authentication</dt><dd>{learnerMode ? "OIDC (local synthetic accounts)" : "Not configured"}</dd><dt>Learner state</dt><dd>{learnerMode ? "PostgreSQL" : "Not persisted"}</dd><dt>Payments</dt><dd>Disabled</dd></dl>}
           </section>
-        </> : detail && contentLoaded ? <DetailPane key={detail.kind + detail.id} detail={detail} cardsOnly={cardsOnly} openModule={openModule} openNote={openNote} openCard={openCard} close={() => setDetail(null)} persistent={signedIn} approved={approvedRelease} onReviewed={progress.refresh} /> :
+        </> : detail && contentLoaded ? <DetailPane key={detail.kind + detail.id + (detail.kind==="card"?detail.queueId??"":"")} detail={detail} cardsOnly={cardsOnly} openModule={openModule} openNote={openNote} openCard={openCard} close={() => setDetail(null)} persistent={signedIn} approved={approvedRelease} onReviewed={progress.refresh} onStudy={()=>navigate("study")} /> :
           view === "overview" ? <>
-            {signedIn && profile.data.state === "ready" && <div className="learner-welcome"><div><p className="eyebrow">Your study workspace</p><h1>Welcome, {profile.data.data.displayName.split(" ")[0]}.</h1><p>Preparing for <strong>{profile.data.data.targetRole} Engineer</strong></p></div><Button variant="outlined" onClick={() => navigate("progress")} endIcon={<ArrowForwardRounded />}>My progress</Button></div>}
+            {signedIn && profile.data.state === "ready" && <div className="learner-welcome"><div><p className="eyebrow">Your study workspace</p><h1>Welcome, {profile.data.data.displayName.split(" ")[0]}.</h1><p>Preparing for <strong>{profile.data.data.targetRole} Engineer</strong></p></div><Button variant="outlined" onClick={() => navigate("study")} endIcon={<ArrowForwardRounded />}>My study</Button></div>}
             {signedIn && contentLoaded && progress.data.state === "ready" && <StudySummary progress={progress.data.data} openCard={openCard} explore={() => navigate("curriculum")} />}
             {!signedIn && <div className="hero"><div><p className="eyebrow">Senior · Staff · Principal</p><h1>Build deeper engineering judgement.</h1><p>Study a concept, practise explaining it, and revisit the reasoning when you need it.</p><Button variant="contained" endIcon={<ArrowForwardRounded />} onClick={() => navigate("curriculum")}>Explore curriculum</Button></div><div className="hero-art" aria-hidden="true"><TerminalRounded /><div className="hero-line" /><div className="hero-line short" /><div className="hero-line medium" /></div></div>}
             {system.data.state === "error" && <Warning text={system.data.error} retry={refresh} />}
@@ -184,10 +186,10 @@ function CataloguePage({ modules, linked, loading, cardsOnly, persistent, open, 
   </>;
 }
 
-function DetailPane({ detail, cardsOnly, openModule, openNote, openCard, close, persistent, approved, onReviewed }: { detail: NonNullable<Detail>; cardsOnly: boolean; openModule: (id: string, flashcards?: boolean) => void; openNote: (id: string, module: string) => void; openCard: (id: string, module: string) => void; close: () => void; persistent: boolean; approved:boolean; onReviewed: () => void }) {
+function DetailPane({ detail, cardsOnly, openModule, openNote, openCard, close, persistent, approved, onReviewed, onStudy }: { detail: NonNullable<Detail>; cardsOnly: boolean; openModule: (id: string, flashcards?: boolean) => void; openNote: (id: string, module: string) => void; openCard: (id: string, module: string) => void; close: () => void; persistent: boolean; approved:boolean; onReviewed: () => void; onStudy:()=>void }) {
   if (detail.kind === "module") return <ModulePage id={detail.id} cardsOnly={cardsOnly} openNote={openNote} openCard={openCard} back={close} />;
-  if (detail.kind === "note") return <NotePage id={detail.id} openCard={id => openCard(id, detail.module)} back={() => openModule(detail.module)} />;
-  if (persistent) return <PersistentCardPage id={detail.id} approved={approved} back={() => openModule(detail.module, true)} onReviewed={onReviewed} />;
+  if (detail.kind === "note") return <NotePage persistent={persistent} id={detail.id} openCard={id => openCard(id, detail.module)} back={() => openModule(detail.module)} />;
+  if (persistent) return <PersistentCardPage id={detail.id} queueId={detail.queueId} approved={approved} back={detail.queueId?onStudy:()=>openModule(detail.module,true)} onReviewed={onReviewed} />;
   return <CardPage id={detail.id} openNote={id => openNote(id, detail.module)} back={() => openModule(detail.module, true)} />;
 }
 
@@ -204,10 +206,11 @@ function ModulePage({ id, cardsOnly, openNote, openCard, back }: { id: string; c
       module.data.data.cards.map(c => <button key={c.id} onClick={() => openCard(c.id, id)}><span className="lesson-icon"><StyleOutlined /></span><span><strong>{c.prompt}</strong><small>{c.type} · {c.targetLevels.join(", ")} · Rev {c.revision}</small></span><ArrowForwardRounded className="lesson-arrow" /></button>)}</div>
   </>}</>;
 }
-function NotePage({ id, openCard, back }: { id: string; openCard: (id: string) => void; back: () => void }) {
+function NotePage({ id, openCard, back, persistent }: { persistent:boolean; id: string; openCard: (id: string) => void; back: () => void }) {
   const note = useResource<Note>(`/api/v1/preview/notes/${encodeURIComponent(id)}`);
   return <><Back onClick={back} label="Back to module" />{note.data.state === "loading" ? <Loading /> : note.data.state === "error" ? <Warning text={note.data.error} retry={note.refresh} /> : <>
     <PageTitle title={note.data.data.title} description={`${note.data.data.readingMinutes} min read · Revision ${note.data.data.revision} · Development preview`} />
+    {persistent&&note.data.data.releaseId&&<BookmarkButton kind="note" id={id} releaseId={note.data.data.releaseId}/>}
     <div className="reader-layout"><article className="panel note-reader"><section><h2>How this applies to your work</h2>{Object.entries(note.data.data.relevance).map(([key, text]) => <p key={key}><strong>{key[0].toUpperCase() + key.slice(1)}:</strong> {text}</p>)}</section>{Object.entries(note.data.data.sections).map(([key, text]) => <section key={key} id={key}><h2>{sectionTitles[key] ?? key.replaceAll("_", " ")}</h2><p>{text}</p></section>)}<section><h2>References</h2><ul>{note.data.data.references.map((r, i) => <li key={i}>{safeReference(r.url) ? <a href={r.url} target="_blank" rel="noreferrer">{r.title} {r.version}</a> : r.title}</li>)}</ul></section></article>
     <aside className="panel related"><h2>Related practice</h2>{note.data.data.relatedCards.map(c => <Button key={c.id} endIcon={<ArrowForwardRounded />} onClick={() => openCard(c.id)}>{c.type} · {c.id.split("-").at(-1)}</Button>)}</aside></div>
   </>}</>;
@@ -281,11 +284,11 @@ function ProgressPage({profile,progress,refresh,openCard,openModule,modules}:{ p
 function AnswerContent({answer}:{answer:Answer}) {
   return <div className="answer" aria-live="polite"><h3>Reference answer</h3><p>{answer.recallAnswer}</p><h3>Reasoning framework</h3><ul>{answer.answerFramework.map((x,i)=><li key={i}>{x}</li>)}</ul><h3>Expected indicators</h3><ul>{answer.expectedIndicators.map(x=><li key={x.id}>{x.criterion}</li>)}</ul><h3>Red flags</h3><ul>{answer.redFlags.map((x,i)=><li key={i}>{x}</li>)}</ul><h3>Verification</h3><p>{answer.verification}</p><h3>Follow-up questions</h3><ul>{answer.followUps.map((x,i)=><li key={i}>{x.prompt}</li>)}</ul></div>;
 }
-function PersistentCardPage({id,approved,back,onReviewed}:{id:string;approved:boolean;back:()=>void;onReviewed:()=>void}) {
+function PersistentCardPage({id,approved,back,onReviewed,queueId}:{id:string;queueId?:string;approved:boolean;back:()=>void;onReviewed:()=>void}) {
   const card = useResource<Card>(`/api/v1/preview/cards/${encodeURIComponent(id)}`);
   const path = `/api/v1/preview/learner/cards/${encodeURIComponent(id)}`;
   const releaseId=card.data.state==="ready" ? card.data.data.releaseId : undefined;
-  const initial = useResource<{item:StudyState|null}>(releaseId ? path+"/state" : null,releaseId);
+  const initial = useResource<{item:StudyState|null}>(releaseId ? path+"/state" : null,releaseId,queueId);
   const [item,setItem] = useState<StudyState|null>(null);
   const [answer,setAnswer] = useState<Answer|null>(null);
   const [busy,setBusy] = useState(false);
@@ -298,28 +301,29 @@ function PersistentCardPage({id,approved,back,onReviewed}:{id:string;approved:bo
   async function action(operation:"attempt"|"consult"|"reveal"|"review", value?:string) {
     setBusy(true);setError("");
     try {
-      if(operation==="attempt") {setItem(await mutate<StudyState>(path+"/attempt","POST",undefined,releaseId));onReviewed();}
-      if(operation==="consult") {setItem(await mutate<StudyState>(path+"/consult","POST",{noteId:value},releaseId));setConsultId(value!);onReviewed();}
-      if(operation==="reveal" && item) {const next=await mutate<{item:StudyState;answer:Answer}>(path+"/reveal","POST",{itemId:item.itemId},releaseId);setItem(next.item);setAnswer(next.answer);onReviewed();}
+      if(operation==="attempt") {setItem(await mutate<StudyState>(path+"/attempt","POST",undefined,releaseId,queueId));onReviewed();}
+      if(operation==="consult") {setItem(await mutate<StudyState>(path+"/consult","POST",{noteId:value},releaseId,queueId));setConsultId(value!);onReviewed();}
+      if(operation==="reveal" && item) {const next=await mutate<{item:StudyState;answer:Answer}>(path+"/reveal","POST",{itemId:item.itemId},releaseId,queueId);setItem(next.item);setAnswer(next.answer);onReviewed();}
       if(operation==="review" && item && answer) {
         const rating=value as Rating;
         const key= pending?.rating===rating ? pending.key : crypto.randomUUID();
         setPending({rating,key});
-        const result=await mutate<ReviewResult>(path+"/review","POST",{itemId:item.itemId,version:item.version,requestKey:key,rating},releaseId);
+        const result=await mutate<ReviewResult>(path+"/review","POST",{itemId:item.itemId,version:item.version,requestKey:key,rating},releaseId,queueId);
         setReview(result);setPending(null);onReviewed();
       }
     } catch(e) {if(e instanceof ApiError && (e.status===404 || e.status===409)){setAnswer(null);setConsultId(null);setPending(null);setReview(null);} setError(e instanceof Error ? e.message : "Unable to save your activity.");}
     finally {setBusy(false);}
   }
   const reset=()=>{setItem(null);setAnswer(null);setConsultId(null);setReview(null);setPending(null);setError("");initial.refresh();};
-  return <><Back onClick={back} label="Back to cards"/>{card.data.state==="error" ? <Warning text={card.data.error} retry={card.refresh}/> : card.data.state==="loading" || initial.data.state==="loading" ? <Loading/> : initial.data.state==="error" ? <Warning text={initial.data.error} retry={initial.refresh}/> : <>
+  return <><Back onClick={back} label={queueId?"Back to my study":"Back to cards"}/>{card.data.state==="error" ? <Warning text={card.data.error} retry={card.refresh}/> : card.data.state==="loading" || initial.data.state==="loading" ? <Loading/> : initial.data.state==="error" ? <Warning text={initial.data.error} retry={initial.refresh}/> : <>
     <PageTitle title="Active recall" description={`${card.data.data.id} · Revision ${card.data.data.revision} · ${approved ? "Approved release (local test)" : "Development preview"}`}/>
+    <BookmarkButton kind="card" id={id} releaseId={card.data.data.releaseId}/>
     <div className="reader-layout"><article className="panel flashcard"><div className="tile-meta"><Chip label={card.data.data.type} color="primary" size="small" variant="outlined"/><span className="muted">{card.data.data.targetLevels.join(" · ")}</span></div><h2>{card.data.data.prompt}</h2><p className="muted">Think through your answer first. Your attempt and rating are saved, not your spoken or personal answer.</p>
       <div className="card-actions">{!item?.attempted ? <Button variant="contained" disabled={busy} onClick={()=>action("attempt")}>I've attempted this</Button> : !answer ? <Button variant="contained" disabled={busy} onClick={()=>action("reveal")}>{item.revealed ? "Continue to answer" : "Reveal answer"}</Button> : null}</div>
       {error && <Warning text={error}/>}
       {answer && <AnswerContent answer={answer}/>}
       {answer && !review && <section className="rating-section"><h3>How did it go?</h3><p>Choose an honest self-rating to schedule your next review.</p><div className="rating-grid">{(["Again","Hard","Good","Easy"] as Rating[]).map((rating,i)=><Button key={rating} variant="outlined" className={`rating rating-${i}`} disabled={busy || !!pending && pending.rating!==rating} onClick={()=>action("review",rating)}><strong>{rating}</strong><small>{["Need another try","Some gaps","Mostly recalled","Confident recall"][i]}</small></Button>)}</div>{pending && error && <p className="muted">Retry the same rating to avoid duplicate reviews. If your state changed, return to the card and refresh.</p>}</section>}
-      {review && <section className="review-saved" role="status"><h3>Review saved</h3><p>Next review: {formatDue(review.dueAt)} · {review.assisted ? "Assisted" : "Unaided"}</p><Button variant="contained" onClick={back}>Back to cards</Button><Button onClick={reset}>Practise again</Button></section>}
+      {review && <section className="review-saved" role="status"><h3>Review saved</h3><p>Next review: {formatDue(review.dueAt)} · {review.assisted ? "Assisted" : "Unaided"}</p><Button variant="contained" onClick={back}>{queueId?"Continue session":"Back to cards"}</Button>{!queueId&&<Button onClick={reset}>Practise again</Button>}</section>}
     </article><aside className="panel related"><h2>Consult notes</h2><p className="muted">Your assisted practice is saved separately from unaided review.</p>{card.data.data.relatedNotes.map(n=><Button key={n.id} disabled={busy || !!review} onClick={()=>action("consult",n.id)} endIcon={<MenuBookOutlined/>}>{n.title}</Button>)}{item?.assisted && <Chip color="primary" variant="outlined" label="Assisted rehearsal" size="small"/>}
     {consultId && <div className="consult-box"><Button onClick={()=>setConsultId(null)} startIcon={<CloseRounded/>}>Return to question</Button>{consult.data.state==="loading"?<Loading/>:consult.data.state==="error"?<Warning text={consult.data.error}/>:<><h3>{consult.data.data.title}</h3>{Object.entries(consult.data.data.sections).map(([key,text])=><section key={key}><h4>{sectionTitles[key]??key}</h4><p>{text}</p></section>)}</>}</div>}</aside></div>
   </>}</>;

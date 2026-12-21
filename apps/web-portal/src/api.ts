@@ -38,6 +38,7 @@ export interface NoteListItem {
   technologyScope: string[];
 }
 export interface Note extends NoteListItem {
+  releaseId?: string;
   sections: Record<string, string>;
   relevance: Record<string, string>;
   references: { title: string; url: string; version?: string; locator?: string }[];
@@ -99,8 +100,14 @@ export async function request<T>(path: string, options?: RequestInit): Promise<T
 }
 
 
-export async function mutate<T>(path: string, method: "POST" | "PATCH", body?: unknown, releaseId?: string): Promise<T> {
+export async function mutate<T>(path: string, method: "POST" | "PATCH" | "PUT" | "DELETE", body?: unknown, releaseId?: string, queueId?: string): Promise<T> {
   const csrf = await request<{ token: string; headerName: string }>("/api/v1/csrf");
-  return request<T>(path, { method, headers: { [csrf.headerName]: csrf.token, ...(releaseId ? {"X-Content-Release": releaseId} : {}), ...(body !== undefined ? {"Content-Type":"application/json"} : {}) },
+  return request<T>(path, { method, headers: { [csrf.headerName]: csrf.token, ...(releaseId ? {"X-Content-Release": releaseId} : {}), ...(queueId ? {"X-Study-Queue": queueId} : {}), ...(body !== undefined ? {"Content-Type":"application/json"} : {}) },
     ...(body !== undefined ? { body: JSON.stringify(body) } : {}) });
 }
+
+export interface StudyPlan { pace: number; scope: "all"|"selected"; moduleIds: string[]; version: number }
+export interface Bookmark { kind: "card"|"note"; id: string; moduleId: string; savedRevision: number; currentRevision: number|null; label: string|null }
+export interface QueueCard { cardId: string; moduleId: string; revision: number; reason: "due"|"relearn"|"new" }
+export interface StudyQueue { id: string; releaseId: string; targetRole: string; mode: "due"|"mixed"; planVersion: number; status: "ACTIVE"|"COMPLETE"|"ABANDONED"|"INVALIDATED"; cursor: number; size: number; version: number; current: QueueCard|null }
+export interface QueueOverview { due: number; relearn: number; newCards: number; queue: StudyQueue|null }
