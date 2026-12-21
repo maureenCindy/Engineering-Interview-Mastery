@@ -21,7 +21,7 @@ const roleGuidance={
 };
 const err=(e:unknown)=>e instanceof Error?e.message:"Unable to complete the request.";
 type Editor={id:string;version:number;draft:StoryDraft;original:StoryDraft};
-export function PracticePage({role,onDirty}:{role:LearnerProfile["targetRole"];onDirty:(dirty:boolean)=>void}) {
+export function PracticePage({role,onDirty,premium=true}:{role:LearnerProfile["targetRole"];onDirty:(dirty:boolean)=>void;premium?:boolean}) {
   const [items,setItems]=useState<StorySummary[]>([]);
   const [editor,setEditor]=useState<Editor|null>(null);
   const [busy,setBusy]=useState(false);
@@ -49,7 +49,7 @@ export function PracticePage({role,onDirty}:{role:LearnerProfile["targetRole"];o
     try{choose(await request<Story>(path+"/"+id));}catch(e){setError(err(e));}finally{setBusy(false);}
   }
   function create(){
-    if(!canLeave())return;
+    if(!premium||!canLeave())return;
     const draft=empty(role);setEditor({id:crypto.randomUUID(),version:0,draft,original:draft});setError("");setStatus("");
   }
   function change<K extends keyof StoryDraft>(key:K,value:StoryDraft[K]){
@@ -91,11 +91,12 @@ export function PracticePage({role,onDirty}:{role:LearnerProfile["targetRole"];o
   return <>
     <div className="page-title"><h1>Interview practice</h1><p>Build a private collection of authentic STAR stories to draw on in interviews.</p></div>
     <Alert severity="info">Use synthetic examples for this local test only. For real interview preparation, never include confidential employer/customer information or invent accomplishments or metrics.</Alert>
+    {!premium&&<Alert severity="info">Existing drafts can be edited, exported or deleted. Restore premium access to create new stories.</Alert>}
     {error&&<Alert severity="warning" action={<Button disabled={busy} onClick={refresh}>Refresh</Button>}>{error}</Alert>}
     {status&&<Alert severity="success" role="status">{status}</Alert>}
     {loading?<LinearProgress aria-label="Loading stories"/>:<div className="practice-layout">
       <section className="panel story-list">
-        <div className="section-heading"><h2>My stories</h2><Button size="small" disabled={busy||items.length>=50} startIcon={<AddRounded/>} onClick={create}>New story</Button></div>
+        <div className="section-heading"><h2>My stories</h2><Button size="small" disabled={busy||!premium||items.length>=50} startIcon={<AddRounded/>} onClick={create}>New story</Button></div>
         {items.length===0?<p className="muted">No saved stories yet.</p>:items.map(i=><button type="button" key={i.id} className={"story-row"+(editor?.id===i.id?" selected":"")} disabled={busy} onClick={()=>open(i.id)}><strong>{i.title}</strong><span>{i.targetRole}</span></button>)}
         <Button disabled={busy||items.length===0} startIcon={<DownloadRounded/>} onClick={download}>Export saved stories</Button>
       </section>
@@ -106,9 +107,9 @@ export function PracticePage({role,onDirty}:{role:LearnerProfile["targetRole"];o
           <TextField select label="Interview target" value={editor.draft.targetRole} disabled={busy} onChange={e=>change("targetRole",e.target.value as StoryDraft["targetRole"])}>{(["Senior","Staff","Principal"] as const).map(r=><MenuItem key={r} value={r}>{r} Engineer</MenuItem>)}</TextField>
           <p className="muted">{roleGuidance[editor.draft.targetRole]}</p>
           {fields.map(([key,label,guide])=><TextField key={key} fullWidth multiline minRows={3} maxRows={9} label={label} value={editor.draft[key]} helperText={guide} slotProps={{htmlInput:{maxLength:4000}}} disabled={busy} onChange={e=>change(key,e.target.value)}/>)}
-          <div className="study-actions"><Button variant="contained" disabled={busy||!editor.draft.title.trim()||editor.version>0&&!dirty} onClick={save}>Save story</Button><Button color="error" disabled={busy} onClick={remove}>{editor.version===0?"Discard draft":"Delete story"}</Button></div>
+          <div className="study-actions"><Button variant="contained" disabled={busy||(!premium&&editor.version===0)||!editor.draft.title.trim()||editor.version>0&&!dirty} onClick={save}>Save story</Button><Button color="error" disabled={busy} onClick={remove}>{editor.version===0?"Discard draft":"Delete story"}</Button></div>
         </div>
-      </section>:<section className="panel story-empty"><h2>Prepare your story</h2><p>Choose a genuine experience. Explain your responsibility, reasoning, results and lessons learned. Leave fields incomplete if you need time to gather evidence.</p><Button variant="contained" startIcon={<AddRounded/>} onClick={create} disabled={busy||items.length>=50}>Create a story</Button></section>}
+      </section>:<section className="panel story-empty"><h2>Prepare your story</h2><p>Choose a genuine experience. Explain your responsibility, reasoning, results and lessons learned. Leave fields incomplete if you need time to gather evidence.</p><Button variant="contained" startIcon={<AddRounded/>} onClick={create} disabled={busy||!premium||items.length>=50}>Create a story</Button></section>}
     </div>}
   </>;
 }

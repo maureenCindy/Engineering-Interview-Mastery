@@ -55,7 +55,7 @@ function Timer({elapsed,running,planned}:{elapsed:number;running:boolean;planned
   </div>;
 }
 
-export function RehearsalPage({role,openCard,initialLabPath}:{role:LearnerProfile["targetRole"];openCard:(id:string,module:string)=>void;initialLabPath?:LabPath}) {
+export function RehearsalPage({role,openCard,initialLabPath,premium=true}:{role:LearnerProfile["targetRole"];openCard:(id:string,module:string)=>void;initialLabPath?:LabPath;premium?:boolean}) {
   const [library,setLibrary]=useState<RehearsalLibrary|null>(null);
   const [detail,setDetail]=useState<RehearsalDetail|null>(null);
   const [labPath,setLabPath]=useState<LabPath>(initialLabPath??"lost-update");
@@ -124,9 +124,9 @@ export function RehearsalPage({role,openCard,initialLabPath}:{role:LearnerProfil
     {!detail?<>
       {!library&&!error?<LinearProgress aria-label="Loading practice library"/>:null}
       {library&&<>
-        {!library.available&&<Alert severity="warning">The active release does not contain practice companions. Publish a trusted development release with the practice pack to start.</Alert>}
-        {active&&<section className="panel rehearsal-resume"><div><h2>Continue your rehearsal</h2><p>{modeLabel(active.mode)} · {active.targetRole} · {active.cursor} of {active.size} steps reviewed or skipped</p></div><Button variant="contained" disabled={busy} onClick={()=>open(active.id)}>Resume rehearsal</Button></section>}
-        <div className="rehearsal-options">
+        {!premium?<Alert severity="info">Saved rehearsal history remains available. Restore premium access to resume or start practice.</Alert>:!library.available&&<Alert severity="warning">The active release does not contain practice companions. Publish a trusted development release with the practice pack to start.</Alert>}
+        {active&&<section className="panel rehearsal-resume"><div><h2>{premium?"Continue your rehearsal":"Saved active rehearsal"}</h2><p>{modeLabel(active.mode)} · {active.targetRole} · {active.cursor} of {active.size} steps reviewed or skipped</p></div><Button variant="contained" disabled={busy} onClick={()=>open(active.id)}>{premium?"Resume rehearsal":"View saved session"}</Button></section>}
+        {premium&&<div className="rehearsal-options">
           <section className="panel rehearsal-option"><div className="rehearsal-icon"><ScienceOutlined/></div><h2>Practical exercise</h2><p>Reproduce a concurrency defect, repair the invariant and verify it with a controlled counterexample and stress runs.</p><div className="tile-meta"><Chip size="small" label="Java 21 / 25" variant="outlined"/><Chip size="small" label="45–60 min suggested" variant="outlined"/></div>
             <TextField select label="Exercise path" value={labPath} onChange={e=>setLabPath(e.target.value as LabPath)} disabled={busy||!!active||!!pending}>
               <MenuItem value="lost-update">Lost update</MenuItem><MenuItem value="unsafe-publication">Unsafe publication alternative</MenuItem>
@@ -137,7 +137,7 @@ export function RehearsalPage({role,openCard,initialLabPath}:{role:LearnerProfil
             <p className="muted">Answer aloud or work privately. Pause whenever you need. Review the authored criteria after your attempt.</p>
             <Button variant="contained" disabled={busy||!library.available||!!active||!!pending&&pending.mode!=="mock"} onClick={()=>start("mock")}>Start guided mock</Button>
           </section>
-        </div>
+        </div>}
         <section className="panel"><h2>Recent rehearsals</h2>{library.sessions.length?library.sessions.map(sessionRow):<p className="muted">Your saved sessions will appear here.</p>}</section>
       </>}
     </>:session&&<>

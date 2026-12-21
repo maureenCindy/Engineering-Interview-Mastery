@@ -3,7 +3,7 @@ export interface SystemStatus {
   environment: "development";
   curriculum: "not-loaded" | "development-preview" | "approved-release";
   publicationVersion?: number | null;
-  payments: "disabled";
+  payments: "disabled"|"simulator";
   authentication: "not-configured" | "oidc";
 }
 export interface Module {
@@ -156,4 +156,10 @@ export interface ProgressInsights {
   releaseId:string|null;role:LearnerProfile["targetRole"];studyPlan:StudyPlan;
   modules:RecallProgress[];unavailableModules:number;practiceAvailable:boolean;
   rehearsals:RehearsalInsight[];actions:InsightAction[];
+}
+
+export interface BillingStatus {
+  mode:"disabled"|"simulator";state:"PREVIEW"|"NOT_SUBSCRIBED"|"PENDING"|"FAILED"|"ACTIVE"|"PAST_DUE"|"CANCELLED"|"EXPIRED"|"REVOKED"|"RECONCILING";
+  premium:boolean;offer:{version:string;plan:string;amountMinor:number;currency:"ZAR";interval:"monthly"}|null;
+  checkoutRef:string|null;subscriptionBound:boolean;paidThrough:string|null;cancelPending:boolean;reconciliationPending:boolean;canCheckout:boolean;canCancel:boolean;canRenew:boolean;canEnd:boolean;
 }

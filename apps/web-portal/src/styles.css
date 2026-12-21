@@ -253,3 +253,24 @@ footer span{margin:0 6px}
 @media(max-width:800px){.insight-action-grid{grid-template-columns:1fr}.insight-criteria-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.insight-filter{width:100%}.insight-action-buttons .MuiButton-root{min-height:44px}.insight-question summary{min-height:44px}.insight-action{padding:13px}}
 .progress-overview-stats{margin-bottom:16px}
 .insight-more.MuiButton-root{margin-top:12px;min-height:44px}
+
+/* Billing: one clearly scoped test offer, lifecycle status, separate simulation. */
+.billing-page{display:grid;gap:16px}
+.billing-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.billing-offer,.billing-status{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+.billing-offer{background:linear-gradient(150deg,#eef8f2,#fff 65%);border-color:#bcdccd}
+.billing-icon{width:48px;height:48px;border-radius:13px;background:#e2f2e9;color:var(--accent);display:grid;place-items:center}
+.billing-offer h2,.billing-offer p,.billing-status h2,.billing-status p{margin:0}
+.billing-price{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.billing-price strong{font-size:clamp(2rem,4vw,2.9rem);line-height:1.1;letter-spacing:-.035em}
+.billing-price span{font-size:.9rem;color:var(--muted)}
+.billing-features{display:grid;gap:11px;margin:0;padding:0;list-style:none}
+.billing-features li{display:flex;gap:9px;align-items:flex-start;font-size:.93rem}
+.billing-features svg{color:var(--accent);flex-shrink:0}
+.billing-status .status-grid{width:100%;margin:0}
+.billing-status .MuiChip-root{max-width:100%;height:auto;min-height:32px}
+.billing-status .MuiChip-label{white-space:normal}
+.billing-locked{display:flex;align-items:flex-start;flex-direction:column;gap:12px}
+.billing-locked p,.billing-locked h2{margin:0}
+.billing-sim{border-style:dashed}
+@media(max-width:800px){.billing-grid{grid-template-columns:1fr}.billing-page .MuiButton-root,.billing-locked .MuiButton-root{min-height:44px}.billing-offer>.MuiButton-root,.billing-status>.MuiButton-root{width:100%}}

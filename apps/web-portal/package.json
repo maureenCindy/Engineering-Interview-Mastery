@@ -13,7 +13,8 @@
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "test:learner": "playwright test --config playwright.learner.config.ts"
+    "test:learner": "playwright test --config playwright.learner.config.ts",
+    "test:billing": "playwright test --config playwright.billing.config.ts"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",

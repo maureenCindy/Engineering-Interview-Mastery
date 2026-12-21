@@ -41,6 +41,10 @@ test("real OIDC, database publication, review isolation, rollback, revoke and re
   expect((await page.request.get(practice)).status()).toBe(401);
   expect((await page.request.get(insightsPath)).status()).toBe(401);
   await login(page,"a");
+  const billing=await(await page.request.get("/api/v1/billing/status")).json();
+  expect(billing.mode).toBe("disabled");expect(billing.state).toBe("PREVIEW");expect(billing.premium).toBe(true);
+  expect((await command(page,"/api/v1/billing/checkout",{offerVersion:"sandbox-monthly-v1",requestKey:crypto.randomUUID()})).status()).toBe(404);
+  expect((await command(page,"/api/v1/billing/simulate",{reference:"unknown",action:"success"})).status()).toBe(404);
   expect((await page.request.get("/api/v1/preview/catalogue")).status()).toBe(404);
   const absent=await insights(page);expect(absent.releaseId).toBeNull();expect(absent.actions).toEqual([]);expect(absent.rehearsals).toEqual([]);
   const ops="/api/v1/ops/releases";
