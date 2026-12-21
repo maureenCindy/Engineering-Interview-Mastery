@@ -1,4 +1,14 @@
 import {test,expect,type Page} from "@playwright/test";
+import {createHash} from "node:crypto";
+import {readFile} from "node:fs/promises";
+const withPractice=process.env.EIM_TEST_WITH_PRACTICE==="true";
+const firstVersion=withPractice?"dev-practice-2026-12-21":"dev-2026-12-19";
+const secondVersion=withPractice?"dev-practice-2026-12-21-b":"dev-2026-12-19-b";
+const practice="/api/v1/practice/rehearsals";
+async function rehearsal(page:Page,id:string) {return (await page.request.get(practice+"/"+id)).json();}
+async function rehearsalAction(page:Page,d:any,action:string,observations?:Record<string,string>) {
+  return command(page,practice+"/"+d.session.id+"/command",{version:d.session.version,releaseId:d.session.releaseId,action,...(observations?{observations}:{})});
+}
 
 async function login(page:Page, user:"a"|"b") {
   await page.goto("/");
@@ -19,22 +29,25 @@ test("real OIDC, database publication, review isolation, rollback, revoke and re
   test.skip(process.env.EIM_TEST_RESTART_ONLY==="true","Fresh installation scenario");
   expect((await page.request.get("/api/v1/me")).status()).toBe(401);
   expect((await page.request.get("/api/v1/preview/catalogue")).status()).toBe(401);
+  expect((await page.request.get(practice)).status()).toBe(401);
   await login(page,"a");
   expect((await page.request.get("/api/v1/preview/catalogue")).status()).toBe(404);
   const ops="/api/v1/ops/releases";
   const staged=await(await page.request.get(ops)).json();
   expect(staged.publication.version).toBe(0);
   expect(staged.releases).toHaveLength(2);
-  const first=staged.releases.find((r:{versionLabel:string})=>r.versionLabel==="dev-2026-12-19");
-  const secondRelease=staged.releases.find((r:{versionLabel:string})=>r.versionLabel==="dev-2026-12-19-b");
+  const first=staged.releases.find((r:{versionLabel:string})=>r.versionLabel===firstVersion);
+  const secondRelease=staged.releases.find((r:{versionLabel:string})=>r.versionLabel===secondVersion);
   const releaseId=first.releaseId;
+  expect((await(await page.request.get(ops+"/"+releaseId+"/preview")).json()).practiceCompanionCount).toBe(withPractice?6:0);
+  expect((await(await page.request.get(ops+"/"+secondRelease.releaseId+"/preview")).json()).practiceCompanionCount).toBe(0);
   await page.getByRole("navigation").getByRole("button",{name:"Publishing"}).click();
   await expect(page.getByRole("heading",{name:"Publishing",exact:true})).toBeVisible();
   await page.getByRole("button",{name:"Preview",exact:true}).first().click();
   await expect(page.getByText("20 learning notes · 26 flashcards")).toBeVisible();
   for (const width of [1280,360,320]) {await page.setViewportSize({width,height:800});await noOverflow(page);if(width!==320) await page.screenshot({path:`test-results/publishing-${width}.png`,fullPage:true});}
   await page.setViewportSize({width:1280,height:900});
-  const firstRow=page.locator(".release-row").filter({has:page.getByRole("heading",{name:"dev-2026-12-19",exact:true})});
+  const firstRow=page.locator(".release-row").filter({has:page.getByRole("heading",{name:firstVersion,exact:true})});
   await firstRow.getByRole("button",{name:"Publish",exact:true}).click();
   await page.getByLabel("Reason for change").fill("Development test: initial snapshot");
   await page.getByRole("button",{name:"Confirm publish"}).click();
@@ -42,7 +55,7 @@ test("real OIDC, database publication, review isolation, rollback, revoke and re
   await page.getByRole("navigation").getByRole("button",{name:"Overview"}).click();
   await expect(page.getByRole("heading",{name:/Welcome, /})).toBeVisible();
   const activeCatalogue=await(await page.request.get("/api/v1/preview/catalogue")).json();
-  expect(activeCatalogue.releaseVersion).toBe("dev-2026-12-19");
+  expect(activeCatalogue.releaseVersion).toBe(firstVersion);
   const original=await (await page.request.get("/api/v1/progress")).json();
   expect(original.reviewed).toBe(0);
   expect((await page.request.get("/api/v1/me/plan")).ok()).toBeTruthy();
@@ -56,6 +69,102 @@ test("real OIDC, database publication, review isolation, rollback, revoke and re
   await page.getByLabel("Target role").selectOption("Staff");
   await page.getByRole("button",{name:"Save target"}).click();
   await expect.poll(async()=> (await (await page.request.get("/api/v1/me")).json()).targetRole).toBe("Staff");
+  // The richer release includes exact companions; legacy releases stay unchanged.
+  let completedLabId:string|undefined;
+  if(withPractice){
+    const listing=await(await page.request.get(practice)).json();
+    expect(listing.available).toBe(true);expect(listing.sessions).toEqual([]);
+    expect(JSON.stringify(listing)).not.toContain("LostUpdate.java");
+    await page.getByRole("navigation").getByRole("button",{name:"Labs & mocks"}).click();
+    await expect(page.getByRole("heading",{name:"Practical exercise"})).toBeVisible();
+    for(const width of [1280,360,320]){await page.setViewportSize({width,height:900});await noOverflow(page);if(width!==320)await page.screenshot({path:`test-results/rehearsal-library-${width}.png`,fullPage:true});}
+    await page.setViewportSize({width:1280,height:900});
+    await page.getByRole("button",{name:"Start practical"}).click();
+    await expect(page.getByRole("heading",{name:"Your prompt"})).toBeVisible();
+    let d=await(await page.request.get(practice)).json();
+    const id=d.sessions[0].id; completedLabId=id;
+    d=await rehearsal(page,id);
+    expect(d.session.targetRole).toBe("Staff");expect(d.current.phase).toBe("PROMPT");
+    expect(d.current.reference).toBeNull();expect(d.current.materials.map((x:any)=>x.id)).toEqual(["candidate","starter"]);expect(d.debrief).toEqual([]);
+    expect((await rehearsalAction(page,d,"finish",{})).status()).toBe(409);
+    expect((await page.request.post(practice+"/"+id+"/command",{data:{version:d.session.version,releaseId,action:"attempt"}})).status()).toBe(403);
+    await page.getByRole("button",{name:"Pause timer"}).click();
+    await expect(page.getByRole("button",{name:"Resume timer"})).toBeVisible();
+    const paused=await rehearsal(page,id);expect(paused.current.running).toBe(false);
+    expect((await rehearsalAction(page,d,"pause")).status()).toBe(409);
+    await page.reload();
+    await page.getByRole("navigation").getByRole("button",{name:"Labs & mocks"}).click();
+    await page.getByRole("button",{name:"Resume rehearsal"}).click();
+    await expect(page.getByRole("button",{name:"Resume timer"})).toBeVisible();
+    expect((await rehearsal(page,id)).current.elapsedMillis).toBe(paused.current.elapsedMillis);
+    await page.getByRole("button",{name:"Resume timer"}).click();
+    await expect(page.getByRole("button",{name:"Pause timer"})).toBeVisible();
+    await page.waitForTimeout(100);
+    await page.getByRole("button",{name:"Record attempt & review"}).click();
+    await expect(page.getByRole("heading",{name:"Reference answer"})).toBeVisible();
+    d=await rehearsal(page,id);
+    expect(d.current.elapsedMillis).toBeGreaterThanOrEqual(paused.current.elapsedMillis);
+    expect(d.current.materials.map((x:any)=>x.id)).toEqual(["reference-guide","reference-code"]);
+    expect(d.current.reference.expectedIndicators.map((x:any)=>x.id)).toEqual(["I01","I02","I03","I04","I05","I06","I07"]);
+    expect((await rehearsalAction(page,d,"finish",{I99:"self-observed"})).status()).toBe(422);
+    await page.getByText("LostUpdate.java",{exact:true}).click();
+    const download=page.waitForEvent("download");await page.getByRole("button",{name:"Download Java source"}).click();
+    const file=await download;expect(file.suggestedFilename()).toBe("LostUpdate.java");
+    expect(createHash("sha256").update(await readFile((await file.path())!)).digest("hex")).toBe(d.current.materials[1].sha256);
+    await page.locator("#criterion-I01").selectOption("needs-practice");
+    for(const width of [1280,360,320]){await page.setViewportSize({width,height:900});await noOverflow(page);if(width!==320){await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:`test-results/rehearsal-lab-${width}.png`,fullPage:true});}}
+    await page.setViewportSize({width:1280,height:900});
+    await page.getByRole("button",{name:"Finish rehearsal"}).click();
+    await expect(page.getByRole("heading",{name:"Rehearsal summary"})).toBeVisible();
+    d=await rehearsal(page,id);expect(d.session.status).toBe("COMPLETE");expect(d.items[0].observations.I01).toBe("needs-practice");expect(d.items[0].observations.I02).toBe("not-observed");
+    expect(d.debrief.map((x:any)=>x.id)).toEqual(["reference-guide","reference-code"]);
+    await page.getByRole("button",{name:"Return to practice library"}).click();
+
+    // Guided four-step loop: one skip must not fabricate evidence or reveal its answer.
+    const start={requestKey:crypto.randomUUID(),mode:"mock",labPath:null,releaseId};
+    const [a,b]=await Promise.all([command(page,practice,start),command(page,practice,start)]);
+    expect(a.ok()).toBeTruthy();expect(b.ok()).toBeTruthy();
+    let mock=await a.json();expect((await b.json()).session.id).toBe(mock.session.id);
+    expect((await command(page,practice,{...start,requestKey:crypto.randomUUID()})).status()).toBe(409);
+    expect(mock.current.cardId).toBe("P01-M01-CONCEPT-001");expect(mock.current.reference).toBeNull();
+    await page.reload();await page.getByRole("navigation").getByRole("button",{name:"Labs & mocks"}).click();
+    await page.getByRole("button",{name:"Resume rehearsal"}).click();
+    await page.getByRole("button",{name:"Record attempt & review"}).click();
+    await expect(page.getByRole("heading",{name:"Self-review criteria"})).toBeVisible();
+    await page.getByRole("button",{name:"Save review & next step"}).click();
+    await expect(page.getByRole("heading",{name:"Your prompt"})).toBeVisible();
+    await page.getByRole("button",{name:"Skip without reviewing"}).click();
+    await expect(page.getByText(/read-mostly routing configuration/)).toBeVisible();
+    mock=await rehearsal(page,mock.session.id);
+    expect(mock.current.followUps).toHaveLength(1);
+    expect(mock.current.followUps[0]).toContain("Three services");
+    expect(mock.items[1].phase).toBe("SKIPPED");expect(mock.items[1].observations).toEqual({});
+    await page.getByRole("button",{name:"Record attempt & review"}).click();
+    await expect(page.getByRole("heading",{name:"Self-review criteria"})).toBeVisible();
+    mock=await rehearsal(page,mock.session.id);
+    expect(mock.current.reference.expectedIndicators.map((i:any)=>i.id)).toEqual(["I01","I02","I03","I05"]);
+    await page.getByRole("button",{name:"Save review & next step"}).click();
+    await expect(page.getByText(/Tell me about a time you influenced multiple teams/)).toBeVisible();
+    expect((await rehearsal(page,mock.session.id)).current.materials).toEqual([]);
+    await page.getByRole("button",{name:"Record attempt & review"}).click();
+    await expect(page.getByText("Authentic STAR companion",{exact:true})).toBeVisible();
+    await page.getByRole("button",{name:"Finish rehearsal"}).click();
+    await expect(page.getByRole("heading",{name:"Rehearsal summary"})).toBeVisible();
+    mock=await rehearsal(page,mock.session.id);expect(mock.session.status).toBe("COMPLETE");expect(mock.debrief).toEqual([]);
+
+    // Complete every step via the same command contract; only then expose full guide.
+    const nextStart={...start,requestKey:crypto.randomUUID()};
+    const next=await command(page,practice,nextStart);expect(next.ok()).toBeTruthy();
+    let all=await next.json();
+    while(all.current){
+      const attempt=await rehearsalAction(page,all,"attempt");expect(attempt.ok()).toBeTruthy();all=await attempt.json();
+      const obs=Object.fromEntries((all.current.reference?.expectedIndicators??[]).map((i:any)=>[i.id,"not-observed"]));
+      const finish=await rehearsalAction(page,all,"finish",obs);expect(finish.ok()).toBeTruthy();all=await finish.json();
+    }
+    expect(all.session.status).toBe("COMPLETE");expect(all.debrief.map((x:any)=>x.id)).toEqual(["interviewer"]);
+    expect((await(await page.request.get("/api/v1/progress")).json()).totalReviews).toBe(0);
+    await page.getByRole("navigation").getByRole("button",{name:"Overview"}).click();
+  } else expect((await(await page.request.get(practice)).json()).available).toBe(false);
   // STAR stories use synthetic text only; access is independent of publication.
   const storiesPath="/api/v1/practice/stories";
   await page.getByRole("navigation").getByRole("button",{name:"Interview practice"}).click();
@@ -138,6 +247,11 @@ test("real OIDC, database publication, review isolation, rollback, revoke and re
     await expect(otherPage.getByRole("button",{name:"Publishing",exact:true})).toHaveCount(0);
     expect((await(await otherPage.request.get("/api/v1/progress")).json()).reviewed).toBe(0);
     expect(await(await otherPage.request.get("/api/v1/study/bookmarks")).json()).toEqual([]);
+    if(completedLabId){
+      expect((await(await otherPage.request.get(practice)).json()).sessions).toEqual([]);
+      expect((await otherPage.request.get(practice+"/"+completedLabId)).status()).toBe(404);
+      expect((await command(otherPage,practice+"/"+completedLabId+"/command",{version:0,releaseId,action:"attempt"})).status()).toBe(404);
+    }
     expect(await(await otherPage.request.get(storiesPath)).json()).toEqual([]);
     expect((await(await otherPage.request.get(storiesPath+"/export")).json()).stories).toEqual([]);
     expect((await otherPage.request.get(storiesPath+"/"+storyId)).status()).toBe(404);
@@ -225,6 +339,12 @@ test("real OIDC, database publication, review isolation, rollback, revoke and re
   const interrupted=await(await command(page,"/api/v1/study/queue",{mode:"mixed",planVersion:1,requestKey:crypto.randomUUID()},releaseId)).json();
   const interruptedPath="/api/v1/preview/learner/cards/"+interrupted.current.cardId;
   expect((await command(page,interruptedPath+"/attempt",undefined,releaseId,interrupted.id)).ok()).toBeTruthy();
+  let interruptedRehearsal:any;
+  if(withPractice) {
+    const r=await command(page,practice,{requestKey:crypto.randomUUID(),mode:"lab",labPath:"unsafe-publication",releaseId});
+    expect(r.ok()).toBeTruthy();interruptedRehearsal=await r.json();
+    expect(interruptedRehearsal.current.running).toBe(true);
+  }
   const publish={expectedVersion:1,requestKey:crypto.randomUUID(),reason:"Exercise atomic pointer switch"};
   const endpoint=ops+"/"+secondRelease.releaseId+"/publish";
   const [p1,p2]=await Promise.all([command(page,endpoint,publish),command(page,endpoint,publish)]);
@@ -233,6 +353,13 @@ test("real OIDC, database publication, review isolation, rollback, revoke and re
   expect((await command(page,path+"/attempt",undefined,releaseId)).status()).toBe(409);
   expect((await(await page.request.get("/api/v1/study/queue")).json()).queue.status).toBe("INVALIDATED");
   expect((await command(page,interruptedPath+"/attempt",undefined,secondRelease.releaseId,interrupted.id)).status()).toBe(409);
+  if(withPractice){
+    const updated=await rehearsal(page,interruptedRehearsal.session.id);
+    expect(updated.session.status).toBe("INVALIDATED");expect(updated.current).toBeNull();expect(updated.debrief).toEqual([]);
+    expect((await(await page.request.get(practice)).json()).available).toBe(false);
+    expect((await rehearsalAction(page,interruptedRehearsal,"attempt")).status()).toBe(409);
+    const oldLab=await rehearsal(page,completedLabId!);expect(oldLab.debrief).toEqual([]);
+  }
   const newCard=await(await page.request.get("/api/v1/preview/cards/"+card.id)).json();
   expect(newCard.releaseId).toBe(secondRelease.releaseId);
   expect((await(await page.request.get(path+"/state",{headers:{"X-Content-Release":secondRelease.releaseId}})).json()).item).toBeNull();
@@ -250,6 +377,17 @@ test("real OIDC, database publication, review isolation, rollback, revoke and re
   expect(rollback.ok()).toBeTruthy();
   expect((await command(page,ops+"/"+secondRelease.releaseId+"/rollback",{expectedVersion:4,requestKey:crypto.randomUUID(),reason:"Revoked target"})).status()).toBe(409);
   expect((await(await page.request.get("/api/v1/progress")).json()).reviewed).toBe(2);
+  if(withPractice){
+    const r=await command(page,practice,{requestKey:crypto.randomUUID(),mode:"lab",labPath:"unsafe-publication",releaseId});
+    expect(r.ok()).toBeTruthy();let resumed=await r.json();
+    const attempted=await rehearsalAction(page,resumed,"attempt");expect(attempted.ok()).toBeTruthy();resumed=await attempted.json();
+    expect(resumed.current.reference.expectedIndicators.map((x:any)=>x.id)).toEqual(["I01","I02","I03","I04","I05","I07","I09"]);
+    // Leave a paused initial prompt for the file-free restart.
+    expect((await rehearsalAction(page,resumed,"abandon")).ok()).toBeTruthy();
+    const fresh=await command(page,practice,{requestKey:crypto.randomUUID(),mode:"mock",labPath:null,releaseId});
+    expect(fresh.ok()).toBeTruthy();const freshDetail=await fresh.json();
+    expect((await rehearsalAction(page,freshDetail,"pause")).ok()).toBeTruthy();
+  }
   await page.getByRole("button",{name:"Sign out"}).click();
   await expect(page.getByRole("link",{name:"Sign in to continue"})).toBeVisible();
   expect((await page.request.get("/api/v1/progress")).status()).toBe(401);
@@ -260,7 +398,7 @@ test("published catalogue and review history remain readable after a file-free r
   test.skip(process.env.EIM_TEST_RESTART_ONLY!=="true","Run against the same database after stopping and restarting without bundle paths");
   await login(page,"a");
   const cat=await(await page.request.get("/api/v1/preview/catalogue")).json();
-  expect(cat.releaseVersion).toBe("dev-2026-12-19");
+  expect(cat.releaseVersion).toBe(firstVersion);
   expect(cat.noteCount).toBe(20);expect(cat.cardCount).toBe(26);
   const plan=await(await page.request.get("/api/v1/me/plan")).json();
   expect(plan).toEqual({pace:1,scope:"selected",moduleIds:["1.01"],version:1});
@@ -276,10 +414,26 @@ test("published catalogue and review history remain readable after a file-free r
   await expect(page.getByText("Story deleted.",{exact:true})).toBeVisible();
   expect((await(await page.request.get("/api/v1/practice/stories/export")).json()).stories).toEqual([]);
   expect((await page.request.get("/api/v1/practice/stories/"+items[0].id)).status()).toBe(404);
+  if(withPractice){
+    const lib=await(await page.request.get(practice)).json();expect(lib.available).toBe(true);
+    const active=lib.sessions.find((x:any)=>x.status==="ACTIVE");
+    expect(active.mode).toBe("mock");
+    const saved=await rehearsal(page,active.id);expect(saved.current.running).toBe(false);expect(saved.current.reference).toBeNull();
+    expect(lib.sessions.some((x:any)=>x.status==="INVALIDATED")).toBeTruthy();
+    const complete=lib.sessions.find((x:any)=>x.mode==="lab"&&x.status==="COMPLETE");
+    expect((await rehearsal(page,complete.id)).debrief.map((x:any)=>x.id)).toEqual(["reference-guide","reference-code"]);
+    await page.getByRole("navigation").getByRole("button",{name:"Labs & mocks"}).click();
+    await page.getByRole("button",{name:"Resume rehearsal"}).click();
+    await expect(page.getByRole("button",{name:"Resume timer"})).toBeVisible();
+    page.once("dialog",d=>d.accept());
+    await page.getByRole("button",{name:"End rehearsal"}).click();
+    await expect(page.getByRole("heading",{name:"Saved rehearsal"})).toBeVisible();
+    expect((await rehearsal(page,active.id)).session.status).toBe("ABANDONED");
+  }
   const progress=await(await page.request.get("/api/v1/progress")).json();
   expect(progress.totalReviews).toBe(2);expect(progress.reviewed).toBe(2);
   const ops=await(await page.request.get("/api/v1/ops/releases")).json();
   expect(ops.publication.version).toBe(4);
   expect(ops.releases.filter((r:{revoked:boolean})=>r.revoked)).toHaveLength(1);
-  await expect(page.getByText(/Release dev-2026-12-19/)).toBeVisible();
+  await expect(page.getByText(new RegExp("Release "+firstVersion))).toBeVisible();
 });

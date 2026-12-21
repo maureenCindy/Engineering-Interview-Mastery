@@ -14,6 +14,8 @@ import InsightsOutlined from "@mui/icons-material/InsightsOutlined";
 import LogoutOutlined from "@mui/icons-material/LogoutOutlined";
 import BoltOutlined from "@mui/icons-material/BoltOutlined";
 import RecordVoiceOverOutlined from "@mui/icons-material/RecordVoiceOverOutlined";
+import ScienceOutlined from "@mui/icons-material/ScienceOutlined";
+import { RehearsalPage } from "./RehearsalPage";
 import { PracticePage } from "./PracticePage";
 import PublishOutlined from "@mui/icons-material/PublishOutlined";
 import { StudyPage, BookmarkButton } from "./StudyPage";
@@ -21,7 +23,7 @@ import { PublishingPage } from "./PublishingPage";
 import TerminalRounded from "@mui/icons-material/TerminalRounded";
 import { request, mutate, ApiError, type LearnerProfile, type Progress, type StudyState, type Rating, type ReviewResult, type SystemStatus, type Catalogue, type Module, type ModuleContent, type Note, type Card, type Answer } from "./api";
 
-type View = "overview" | "study" | "practice" | "curriculum" | "review" | "progress" | "publishing" | "status";
+type View = "overview" | "study" | "practice" | "rehearsal" | "curriculum" | "review" | "progress" | "publishing" | "status";
 type Detail = { kind: "module"; id: string } | { kind: "note"; id: string; module: string } | { kind: "card"; id: string; module: string; queueId?:string } | null;
 const pillars = [
   "Concurrency & multithreading", "Distributed systems & networking", "JVM, SQL & performance",
@@ -34,6 +36,7 @@ const menu = [
   { key: "curriculum", name: "Curriculum", icon: MenuBookOutlined },
   { key: "review", name: "Flashcards", icon: StyleOutlined },
   { key: "practice", name: "Interview practice", icon: RecordVoiceOverOutlined },
+  { key: "rehearsal", name: "Labs & mocks", icon: ScienceOutlined },
   { key: "progress", name: "My progress", icon: InsightsOutlined },
   { key: "publishing", name: "Publishing", icon: PublishOutlined },
   { key: "status", name: "System status", icon: SettingsOutlined }
@@ -114,7 +117,7 @@ export function App() {
     catch (err) { setLogoutError(err instanceof Error ? err.message : "Could not sign out."); }
   }
   const nav = <nav aria-label="Main navigation" className="navigation">
-    {menu.filter(item => ((item.key !== "progress" && item.key !== "study" && item.key !== "practice") || signedIn) && (item.key!=="publishing" || publisher)).map(({ key, name, icon: Icon }) => <button type="button" key={key} onClick={() => navigate(key)} aria-current={view === key ? "page" : undefined} className={view === key ? "nav-item active" : "nav-item"}><Icon fontSize="small" /><span>{name}</span></button>)}
+    {menu.filter(item => ((item.key !== "progress" && item.key !== "study" && item.key !== "practice" && item.key !== "rehearsal") || signedIn) && (item.key!=="publishing" || publisher)).map(({ key, name, icon: Icon }) => <button type="button" key={key} onClick={() => navigate(key)} aria-current={view === key ? "page" : undefined} className={view === key ? "nav-item active" : "nav-item"}><Icon fontSize="small" /><span>{name}</span></button>)}
   </nav>;
   const brand = <div className="brand"><span className="brand-mark"><TerminalRounded /></span><span>Engineering <strong>Interview Mastery</strong></span></div>;
   const previewModules = catalog?.modules.filter(m => m.availability !== "unavailable") ?? [];
@@ -151,7 +154,7 @@ export function App() {
       <main id="main-content" tabIndex={-1}>
         <div className="notice"><span className="status-dot" /><span>{signedIn ? `Local learner test · ${approvedRelease ? "Approved release (local test)" : contentLoaded ? "Draft curriculum" : "No active release"} · ${catalog?.releaseVersion ? "Release "+catalog.releaseVersion+" · " : ""}Progress is private and saved. No live payments.` : "Local development · Draft content only. No live payments or saved learner progress."}</span></div>
         {logoutError && <Warning text={logoutError} />}
-        {view==="publishing" && publisher ? <PublishingPage onChanged={refresh}/> : view==="study" && signedIn ? <StudyPage modules={previewModules} releaseId={catalog?.releaseId} openNote={openNote} openCard={openCard}/> : view==="practice" && signedIn && profile.data.state==="ready" ? <PracticePage role={profile.data.data.targetRole} onDirty={setStoryDirty}/> : view === "progress" && signedIn && profile.data.state === "ready" ? <ProgressPage profile={profile.data.data} progress={contentLoaded ? progress.data : {state:"error",error:"No active content release. Your saved history is retained."}} refresh={() => {profile.refresh(); progress.refresh();}} openCard={openCard} openModule={openModule} modules={previewModules} /> : view === "status" ? <>
+        {view==="publishing" && publisher ? <PublishingPage onChanged={refresh}/> : view==="study" && signedIn ? <StudyPage modules={previewModules} releaseId={catalog?.releaseId} openNote={openNote} openCard={openCard}/> : view==="rehearsal" && signedIn && profile.data.state==="ready" ? <RehearsalPage role={profile.data.data.targetRole} openCard={openCard}/> : view==="practice" && signedIn && profile.data.state==="ready" ? <PracticePage role={profile.data.data.targetRole} onDirty={setStoryDirty}/> : view === "progress" && signedIn && profile.data.state === "ready" ? <ProgressPage profile={profile.data.data} progress={contentLoaded ? progress.data : {state:"error",error:"No active content release. Your saved history is retained."}} refresh={() => {profile.refresh(); progress.refresh();}} openCard={openCard} openModule={openModule} modules={previewModules} /> : view === "status" ? <>
           <PageTitle title="System status" description="Inspect the actual connection and enabled capabilities." />
           <section className="panel"><div className="section-heading"><h2>Application services</h2><Button startIcon={<RefreshRounded />} onClick={refresh}>Refresh connection</Button></div>
             {system.data.state === "loading" ? <Loading /> : system.data.state === "error" ? <Warning text={system.data.error} retry={refresh} /> :

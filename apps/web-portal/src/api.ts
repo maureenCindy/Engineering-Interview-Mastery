@@ -115,3 +115,26 @@ export interface QueueOverview { due: number; relearn: number; newCards: number;
 export interface StoryDraft { title:string; targetRole:LearnerProfile["targetRole"]; situation:string; task:string; action:string; result:string; evidence:string; reflection:string }
 export interface StorySummary { id:string; title:string; targetRole:LearnerProfile["targetRole"]; version:number; updatedAt:string }
 export interface Story { id:string; version:number; updatedAt:string; draft:StoryDraft }
+
+export type RehearsalMode = "mock"|"lab";
+export type LabPath = "lost-update"|"unsafe-publication";
+export type Observation = "not-observed"|"needs-practice"|"self-observed";
+export interface RehearsalSummary {
+  id:string; releaseId:string; mode:RehearsalMode; labPath:LabPath|null; targetRole:LearnerProfile["targetRole"];
+  status:"ACTIVE"|"COMPLETE"|"ABANDONED"|"INVALIDATED"; cursor:number; size:number; version:number; createdAt:string;
+}
+export interface RehearsalLibrary { available:boolean; releaseId:string|null; sessions:RehearsalSummary[] }
+export interface RehearsalMaterial { id:string;path:string;sha256:string;text:string }
+export interface RehearsalResult {
+  ordinal:number; cardId:string|null; revision:number|null; kind:"card"|"star";
+  phase:"PROMPT"|"DEBRIEF"|"REVIEWED"|"SKIPPED"; plannedMinutes:number;elapsedMillis:number;
+  observations:Record<string,Observation>;
+}
+export interface RehearsalStep {
+  ordinal:number;kind:"card"|"star";cardId:string|null;revision:number|null;plannedMinutes:number;
+  elapsedMillis:number;running:boolean;phase:"PROMPT"|"DEBRIEF";prompt:string;followUps:string[];
+  reference:Omit<Answer,"followUps">|null;materials:RehearsalMaterial[];
+}
+export interface RehearsalDetail {
+  session:RehearsalSummary;current:RehearsalStep|null;items:RehearsalResult[];debrief:RehearsalMaterial[];
+}
