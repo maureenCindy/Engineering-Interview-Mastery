@@ -1,12 +1,12 @@
 # Persistent learner mode (isolated local development)
 
-**Do not expose these services to a network or use real learner data.** The API rejects production profiles, non-loopback binding, non-loopback PostgreSQL URLs and non-loopback OIDC issuers. The ordinary anonymous preview still runs without these dependencies when learner mode is disabled; it does not save progress. When learner mode is enabled, the draft catalogue, notes and cards require a validated OIDC session. No production registration, operator grants, entitlement or billing is included.
+**Do not expose these services to a network or use real learner data.** The API rejects production profiles, non-loopback binding, non-loopback PostgreSQL URLs and non-loopback OIDC issuers. The ordinary anonymous preview still runs without these dependencies when learner mode is disabled; it does not save progress. When learner mode is enabled, the draft catalogue, notes and cards require a validated OIDC session. Local operator grants and publication are implemented; no production registration, entitlement or billing is included.
 
 ## Data ownership
 
 * **Git:** canonical syllabus/objectives in `curriculum/`, learning notes in `notes/`, rich flashcards in `cards/`, scenarios in `scenarios/`, mappings in `coverage/`; revisions and approvals. Never store private learner records in Git.
-* **Generated development fixture:** exact owner-reviewed draft snapshot generated from Git, outside the API JAR; verified by the pinned SHA-256. The app initially persists only the immutable snapshot/card identity/revision/module for foreign-key integrity.
-* **PostgreSQL:** isolated identity mapping (OIDC issuer+subject, not password or email), target role and version, open practice item and timestamps, assistance flag, immutable review events, fixed-interval scheduling state and due times. Progress totals are derived from actual data, not views or self-reported competency. V1 defines the schema; V2 records the exact expected item version for replay checks. Content publishing will separately import trusted, approved immutable release projections into PostgreSQL; no alternate editable content bank.
+* **Release envelope:** deterministic manifest, validation report, exact original note/card bytes, catalogue and teaching-link projection. The development envelope is bound to the original pinned snapshot; the approved profile requires complete approved scope and a checked-in approval reference. Manifest trust is configured independently by a maintainer; draft content cannot be promoted simply by relabelling it.
+* **PostgreSQL:** isolated identity mapping (OIDC issuer+subject, not password or email), target role and version, open practice item and timestamps, assistance flag, immutable review events, fixed-interval scheduling state and due times. Progress totals are derived from actual data, not views or self-reported competency. V1/V2 define learner state; V3–V5 add immutable release/artifact membership, teaching links, pointer/audit, attribution and interrupted-item invalidation. The active catalogue/notes/cards come from PostgreSQL, not a file. Exact unchanged card revisions retain schedules across releases; completed evidence remains. No alternate editable content bank.
 * **Keycloak:** local test identity provider owns passwords and login. Server-side OAuth2 authorization-code flow uses PKCE, session fixation protection and CSRF for unsafe commands. No access/refresh token in browser storage. Logout terminates the application session; provider-wide sign-out and shared durable session infrastructure are later tasks.
 
 ## Start the development stack
@@ -27,12 +27,16 @@ In a second terminal (with `JAVA_HOME` set to JDK25), export `EIM_LEARNER_DB_PAS
 
 ```sh
 python -m pip install -r requirements-dev.txt
-python tools/export_development_preview.py
+python tools/export_content_release.py --profile DEV_FIXTURE --version dev-2026-12-19 \
+  --output apps/api/generated/dev-release.json
+# Copy the printed Manifest SHA-256 from the independently checked export.
+export EIM_DEV_MANIFEST='<verified manifest digest>'
 cd apps/api
 ./gradlew test bootJar
 java -jar build/libs/engineering-interview-mastery-api-0.1.0-SNAPSHOT.jar \
   --spring.profiles.active=local \
-  --eim.preview.fixture="$PWD/generated/dev-fixture.json" \
+  --eim.content.bundles="$PWD/generated/dev-release.json" \
+  --eim.content.trusted-manifests="$EIM_DEV_MANIFEST" \
   --eim.learner.enabled=true \
   --eim.learner.jdbc-url=jdbc:postgresql://127.0.0.1:55432/eim_test \
   --eim.learner.db-user=eim_test \
@@ -48,11 +52,33 @@ npm ci
 npm run dev
 ```
 
-Open <http://127.0.0.1:5173> on the same computer. The browser redirects to the local identity provider; sign in using the synthetic credentials from your environment.
+Open <http://127.0.0.1:5173> on the same computer. The browser redirects to the local identity provider; sign in using synthetic credentials. Initially **no release is active**. Staging never publishes automatically.
+
+### Grant publishing permission and publish
+
+A separate trusted database administrator must grant the exact OIDC issuer and subject. For a fresh realm the generated learner A UUID is deterministic:
+
+```sh
+SUBJECT="$(python -c 'import uuid; print(uuid.uuid5(uuid.NAMESPACE_URL,"https://example.invalid/eim-test/learner-a"))')"
+psql "host=127.0.0.1 port=55432 dbname=eim_test user=eim_test" \
+  -v issuer=http://127.0.0.1:8180/realms/eim-test -v subject="$SUBJECT" \
+  -f apps/dev/grant-content-operator.sql
+```
+
+For an existing realm, use its actual verified subject instead (the import does not rewrite users). Never use email or display name as identity. Give only the test publisher the grant; learner B remains unprivileged. Sign in or refresh profile. The **Publishing** page shows staged/active/revoked versions, exact source and digest, read-only module/count preview and explicit reason for a version-checked publish/rollback/revoke. No upload, content editing, or self-approval endpoint exists. Revoking the active release clears the pointer; an eligible earlier release may be rolled back. Revoked releases never become active again.
+
+On restart omit `eim.content.bundles` and `eim.content.trusted-manifests`: the published records and active pointer remain in PostgreSQL. Re-staging the same verified envelope is idempotent; staged metadata is not overwritten. To stage another release, export it, verify its manifest digest independently, and restart with the new allowlisted envelope. For the local MVP staging uses deployment config/startup; **activation and rollback do not require an application rebuild or restart**. Production trusted CI artifact storage/provenance and online staging automation remain open.
 
 ## Run the end-to-end test against a fresh synthetic database
 
-Start the API with the same settings plus `--eim.learner.browser-origin=http://127.0.0.1:4173`. This pins the callback to the test preview server. From `apps/web-portal`:
+Generate a second test publication containing the **same** pinned content bytes (not a new curriculum revision):
+
+```sh
+python tools/export_content_release.py --profile DEV_FIXTURE --version dev-2026-12-19-b \
+  --output apps/api/generated/dev-release-b.json
+```
+
+For the test, use a fresh disposable database, both comma-separated bundle paths and both independently checked manifest digests. Grant only synthetic learner A as above after migration; do not manually publish. Start the API with the same settings plus `--eim.learner.browser-origin=http://127.0.0.1:4173`. This pins the callback to the test preview server. From `apps/web-portal`:
 
 ```sh
 npm run build
@@ -61,6 +87,12 @@ npx playwright install chromium
 npm run test:learner
 ```
 
-Export the two test passwords in the test runner's shell. Playwright launches the built frontend on port 4173. The test expects a fresh disposable learner database and verifies actual browser OIDC login, unauthorized/CSRF rejection, target preference, review/resume, account isolation, retry/concurrency, per-account progress and responsive layout. `PLAYWRIGHT_CHROMIUM_EXECUTABLE` can select a trusted local Chromium binary.
+Export the two test passwords in the test runner's shell. Playwright launches the built frontend on port 4173. The test expects a fresh disposable DB, two staged manifests, no active publication and the explicit A grant. It verifies the actual OIDC login, learner-vs-operator isolation, CSRF, initial publication through the UI, review/resume, exact retry/concurrency, rollback and irreversible release revocation, stale release rejection, and responsive layout. `PLAYWRIGHT_CHROMIUM_EXECUTABLE` can select a trusted local Chromium binary.
+
+After the first scenario succeeds, stop the API and start it again with the **same database**, omitting the bundle and manifest configuration. Then run `EIM_TEST_RESTART_ONLY=true npm run test:learner` to exercise authenticated reading and review history without source-file configuration. Each invocation intentionally skips the other scenario. Do not run this against a production database.
 
 The original stateless preview regression remains `npm run test:e2e` against an API started with learner mode disabled. No automatic production deployment is configured.
+
+## Approved release boundary
+
+The exporter also supports `--profile APPROVED_RELEASE --version ... --module 1.01 --approval-ref docs/...md --output apps/api/generated/...json`. It fails for the present draft modules; it requires a clean checkout and complete approved module scopes, verified canonical artifact reviews and validator graph. A separate maintainer must verify actual semantic and release approval evidence before allowlisting the manifest digest; a hash or file-reference alone is not independent approval. The runtime repeats manifest/profile/digest/graph checks and rejects the pinned draft as approved. Actual eligible content, complete canonical source-file manifest (inventories, schemas, companion exercise files), CI artifact provenance, objective/assessment projection, global artifact withdrawal, shared secure staging/production profile, and production operator MFA are not yet accepted. Local application remains development-only.
