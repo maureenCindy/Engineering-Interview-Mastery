@@ -1,0 +1,32 @@
+server:
+  address: 0.0.0.0
+  port: ${PORT:10000}
+  forward-headers-strategy: none
+  servlet:
+    session:
+      cookie:
+        name: __Host-eim-session
+        path: /
+        secure: true
+        http-only: true
+        same-site: lax
+  tomcat:
+    threads:
+      max: 24
+      min-spare: 2
+    connection-timeout: 10s
+    max-connections: 128
+spring:
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          no-store: true
+eim:
+  learner:
+    enabled: true
+  billing:
+    mode: disabled
+  content:
+    bundles: /opt/eim/staging-release.json
+    trusted-manifests: 4dce26340004b20d90c305a2ba43835f2c822ccecc9ed1b61b5c1eb8ec5aad3d

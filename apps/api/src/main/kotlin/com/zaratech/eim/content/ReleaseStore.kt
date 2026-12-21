@@ -20,7 +20,7 @@ data class PublicationCommand(val expectedVersion: Long, val requestKey: UUID, v
 @ConditionalOnProperty(name = ["eim.learner.enabled"], havingValue = "true")
 class ReleaseStore(private val jdbc: JdbcTemplate, private val tx: TransactionTemplate,
     @Value("\${eim.content.bundles:}") bundles: String,
-    @Value("\${eim.content.trusted-manifests:}") trustedManifestDigests: String) {
+    @Value("\${eim.content.trusted-manifests:}") trustedManifestDigests: String,private val staging:com.zaratech.eim.platform.StagingPolicy) {
     private fun <T:Any> transaction(f:()->T):T = tx.execute { f() }!!
     private fun missing():Nothing = throw ResponseStatusException(HttpStatus.NOT_FOUND)
     private fun conflict():Nothing = throw ResponseStatusException(HttpStatus.CONFLICT)
@@ -32,7 +32,31 @@ class ReleaseStore(private val jdbc: JdbcTemplate, private val tx: TransactionTe
         require(trusted.all { Regex("[0-9a-f]{64}").matches(it) } && paths.size<=20)
         // Validate every configured bundle before opening its import transaction.
         val validated=paths.map { ContentBundle.load(Path.of(it),trusted) }
-        transaction { validated.forEach(::stage); true }
+        transaction {
+            if(staging.enabled) {
+                require(validated.size==1 && validated.single().snapshot.profile=="DEV_FIXTURE" &&
+                    validated.single().snapshot.releaseId==com.zaratech.eim.platform.StagingPolicy.MANIFEST)
+                require(jdbc.queryForObject("SELECT count(*) FROM content_release WHERE release_id<>?",Long::class.java,
+                    validated.single().snapshot.releaseId)==0L) {"Staging needs its own dedicated draft-only database."}
+            }
+            validated.forEach(::stage)
+            if(staging.enabled)activateStagingFixture(validated.single().snapshot.releaseId)
+            true
+        }
+    }
+
+    private fun activateStagingFixture(id:String) {
+        val p=pointer("FOR UPDATE")
+        require(p.releaseId==id || (p.releaseId==null && p.version==0L)) {"Staging publication is not an eligible pristine or existing pinned preview."}
+        require(jdbc.queryForObject("SELECT revoked_at IS NULL FROM content_release WHERE release_id=?",Boolean::class.java,id)==true)
+        if(p.releaseId==id)return
+        // System actor has no active account or grant; never promotes draft status.
+        val actor=UUID.fromString("00000000-0000-4000-8000-000000000001")
+        jdbc.update("""INSERT INTO learner_account(account_id,issuer,subject,active,created_at)
+            VALUES (?,'urn:eim:staging-bootstrap','pinned-preview',false,now()) ON CONFLICT DO NOTHING""",actor)
+        jdbc.update("UPDATE content_publication SET release_id=?,version=1 WHERE singleton",id)
+        jdbc.update("""INSERT INTO content_publication_audit(version,actor_id,request_key,action,target_release,result_release,reason)
+            VALUES (1,?,?,'publish',?,?,'Owner-only staging draft bootstrap; not an approved release')""",actor,UUID.randomUUID(),id,id)
     }
 
     private fun stage(bundle:ContentBundle) {

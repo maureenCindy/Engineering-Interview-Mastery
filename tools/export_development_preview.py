@@ -30,6 +30,11 @@ def main():
     for directory, tree in TREES.items():
         if git("rev-parse", f"HEAD:{directory}") != tree:
             raise SystemExit(f"Preview source differs from reviewed snapshot: {directory}")
+    materialize_snapshot()
+
+
+def materialize_snapshot():
+    """Project checkout bytes. Callers without Git must verify the pinned digest."""
     report = json.loads(subprocess.check_output(
         [sys.executable, str(ROOT / "tools/validate_coverage.py"), "--json"], cwd=ROOT))
     if not report["valid"] or (report["current_notes"], report["current_cards"]) != (20, 26):

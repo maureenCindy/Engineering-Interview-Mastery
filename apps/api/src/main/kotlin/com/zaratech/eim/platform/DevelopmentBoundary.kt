@@ -9,7 +9,12 @@ import org.springframework.context.ConfigurableApplicationContext
  */
 class DevelopmentBoundary : ApplicationContextInitializer<ConfigurableApplicationContext> {
     override fun initialize(context: ConfigurableApplicationContext) {
-        validate(context.environment.activeProfiles.toSet())
+        val profiles=context.environment.activeProfiles.toSet()
+        if(profiles==setOf("staging")){
+            StagingPolicy.validate(context.environment)
+            return
+        }
+        validate(profiles)
         require(context.environment.getProperty("eim.billing.mode","disabled")=="disabled" ||
             context.environment.getProperty("eim.learner.enabled","false")=="true") {
             "Billing simulation requires authenticated learner mode."

@@ -2,6 +2,7 @@ package com.zaratech.eim.learner
 
 import com.zaxxer.hikari.HikariConfig
 import com.zaratech.eim.account.LocalSecurityFilter
+import com.zaratech.eim.platform.StagingPolicy
 import org.springframework.security.oauth2.client.web.DefaultOAuth2AuthorizationRequestResolver
 import org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestCustomizers
 import org.springframework.security.web.context.SecurityContextHolderFilter
@@ -48,16 +49,22 @@ class LearnerConfiguration {
     fun learnerDataSource(
         @Value("\${eim.learner.jdbc-url}") url: String,
         @Value("\${eim.learner.db-user}") username: String,
-        @Value("\${eim.learner.db-password}") password: String
+        @Value("\${eim.learner.db-password}") password: String, staging:StagingPolicy
     ): HikariDataSource {
-        require(url.startsWith("jdbc:postgresql://127.0.0.1:")) { "Only loopback PostgreSQL accepted for development." }
+        require(if(staging.enabled)StagingPolicy.databaseUrl(url) else url.startsWith("jdbc:postgresql://127.0.0.1:")) { "Only loopback PostgreSQL accepted for development." }
         require(username.isNotBlank() && password.isNotBlank()) { "Synthetic DB credentials required." }
         return HikariDataSource(HikariConfig().apply {
             jdbcUrl = url
             this.username = username
             this.password = password
-            maximumPoolSize = 5
-            connectionTimeout = 5_000
+            maximumPoolSize = if(staging.enabled)3 else 5
+            if(staging.enabled){
+                minimumIdle=0
+                addDataSourceProperty("sslfactory","org.postgresql.ssl.DefaultJavaSSLFactory")
+                addDataSourceProperty("connectTimeout","10")
+                addDataSourceProperty("socketTimeout","30")
+            }
+            connectionTimeout = if(staging.enabled)15_000 else 5_000
             poolName = "learner-preview"
         })
     }
@@ -74,14 +81,16 @@ class LearnerConfiguration {
     fun clients(
         @Value("\${eim.learner.oidc-issuer}") issuer: String,
         @Value("\${eim.learner.oidc-client-id}") clientId: String,
-        @Value("\${eim.learner.browser-origin:http://127.0.0.1:5173}") origin: String
+        @Value("\${eim.learner.browser-origin:http://127.0.0.1:5173}") origin: String, @Value("\${eim.learner.oidc-client-secret:}") secret:String, staging:StagingPolicy
     ): ClientRegistrationRepository {
-        require(URI(issuer).let { it.scheme == "http" && it.host == "127.0.0.1" && it.userInfo == null && it.query == null && it.fragment == null }) {
+        require(if(staging.enabled)StagingPolicy.authIssuer(issuer) else URI(issuer).let { it.scheme == "http" && it.host == "127.0.0.1" && it.userInfo == null && it.query == null && it.fragment == null }) {
             "Only a loopback OIDC test issuer is allowed."
         }
-        require(origin in setOf("http://127.0.0.1:5173","http://127.0.0.1:4173")) { "Unexpected browser origin." }
-        val registration = ClientRegistrations.fromIssuerLocation(issuer).registrationId("learning")
-            .clientId(clientId).clientAuthenticationMethod(ClientAuthenticationMethod.NONE)
+        require(if(staging.enabled)StagingPolicy.browserOrigin(origin) else origin in setOf("http://127.0.0.1:5173","http://127.0.0.1:4173")) { "Unexpected browser origin." }
+        val builder = ClientRegistrations.fromIssuerLocation(issuer).registrationId("learning").clientId(clientId)
+        if(staging.enabled)builder.clientSecret(secret).clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC)
+        else builder.clientAuthenticationMethod(ClientAuthenticationMethod.NONE)
+        val registration = builder
             .authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE)
             .redirectUri("$origin/login/oauth2/code/{registrationId}")
             .scope("openid","profile").build()
@@ -90,21 +99,29 @@ class LearnerConfiguration {
 
     @Bean
     fun learnerSecurity(http: HttpSecurity, @Value("\${eim.learner.browser-origin:http://127.0.0.1:5173}") origin: String, billing:com.zaratech.eim.billing.BillingConfiguration,
-        clients:ClientRegistrationRepository,jdbc:JdbcTemplate,clock:Clock): SecurityFilterChain {
+        clients:ClientRegistrationRepository,jdbc:JdbcTemplate,clock:Clock,staging:StagingPolicy): SecurityFilterChain {
         val resolver=DefaultOAuth2AuthorizationRequestResolver(clients,"/oauth2/authorization")
         resolver.setAuthorizationRequestCustomizer { builder ->
             OAuth2AuthorizationRequestCustomizers.withPkce().accept(builder)
             builder.additionalParameters { it["prompt"]="login";it["max_age"]="0" }
         }
         return http
-          .addFilterAfter(LocalSecurityFilter(jdbc,clock),SecurityContextHolderFilter::class.java)
+          .addFilterAfter(LocalSecurityFilter(jdbc,clock,staging),SecurityContextHolderFilter::class.java)
           .headers { headers ->
-              headers.contentSecurityPolicy { it.policyDirectives("default-src 'none'; frame-ancestors 'none'; base-uri 'none'") }
+              headers.contentSecurityPolicy { it.policyDirectives(if(staging.enabled)
+                  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'"
+                  else "default-src 'none'; frame-ancestors 'none'; base-uri 'none'") }
+              if(staging.enabled){
+                  headers.httpStrictTransportSecurity { it.requestMatcher { true }.includeSubDomains(false).maxAgeInSeconds(31536000) }
+                  headers.addHeaderWriter { _,response->response.setHeader("X-Robots-Tag","noindex, nofollow") }
+              }
               headers.referrerPolicy { it.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.NO_REFERRER) }
           }
           .csrf { csrf -> if(billing.enabled)csrf.ignoringRequestMatchers("/api/v1/billing/webhooks/paystack") }
           .authorizeHttpRequests { auth ->
             if(billing.enabled)auth.requestMatchers(org.springframework.http.HttpMethod.POST,"/api/v1/billing/webhooks/paystack").permitAll()
+            if(staging.enabled)auth.requestMatchers("/api/v1/ops/**").denyAll()
+            if(staging.enabled)auth.requestMatchers(org.springframework.http.HttpMethod.GET,"/","/index.html","/assets/**").permitAll()
             auth.requestMatchers("/api/v1/system","/api/v1/csrf","/actuator/health","/oauth2/authorization/**","/login/oauth2/**","/error").permitAll()
             auth.anyRequest().authenticated()
         }.oauth2Login { oauth -> oauth.authorizationEndpoint { it.authorizationRequestResolver(resolver) }; oauth.defaultSuccessUrl("$origin/",true) }

@@ -29,7 +29,7 @@ data class Progress(val reviewed: Int, val available: Int, val due: Int, val tot
 @Service
 @ConditionalOnProperty(name = ["eim.learner.enabled"], havingValue = "true")
 class LearnerStore(private val jdbc: JdbcTemplate, private val tx: TransactionTemplate,
-    private val clock: Clock, private val workspace:StudyStore) {
+    private val clock: Clock, private val workspace:StudyStore,private val staging:com.zaratech.eim.platform.StagingPolicy) {
     private val roleNames = setOf("Senior","Staff","Principal")
     private fun now() = OffsetDateTime.ofInstant(clock.instant(), ZoneOffset.UTC).truncatedTo(ChronoUnit.MICROS)
     private fun notFound(): Nothing = throw ResponseStatusException(HttpStatus.NOT_FOUND)
@@ -44,6 +44,7 @@ class LearnerStore(private val jdbc: JdbcTemplate, private val tx: TransactionTe
 
     /** Only a validated OIDC issuer+subject can identify an account. No email linking. */
     fun account(principal: OidcUser): Learner {
+        if(!staging.permits(principal))denied()
         val identity=AccountIdentity.from(principal)
         val issuer=identity.issuer; val subject=identity.subject
         return transaction {

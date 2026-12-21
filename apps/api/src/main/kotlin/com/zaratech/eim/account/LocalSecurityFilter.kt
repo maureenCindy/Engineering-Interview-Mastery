@@ -27,7 +27,7 @@ internal class LocalThrottle(private val capacity:Int=4096,private val limit:Int
     }
 }
 
-internal class LocalSecurityFilter(private val jdbc:JdbcTemplate,private val clock:Clock):OncePerRequestFilter() {
+internal class LocalSecurityFilter(private val jdbc:JdbcTemplate,private val clock:Clock,private val staging:com.zaratech.eim.platform.StagingPolicy):OncePerRequestFilter() {
     private val throttle=LocalThrottle()
     override fun doFilterInternal(request:HttpServletRequest,response:HttpServletResponse,chain:FilterChain) {
         if(!request.requestURI.startsWith("/api/")) {chain.doFilter(request,response);return}
@@ -37,6 +37,12 @@ internal class LocalSecurityFilter(private val jdbc:JdbcTemplate,private val clo
         // Public bootstrap and CSRF endpoints reveal no private data; keep them
         // available so the browser can render the sign-in screen after closure.
         if(principal!=null && request.requestURI !in setOf("/api/v1/system","/api/v1/csrf")) {
+            if(!staging.permits(principal)){
+                runCatching { request.getSession(false)?.invalidate() }
+                SecurityContextHolder.clearContext()
+                response.status=403
+                return
+            }
             val closed=AccountIdentity.from(principal).closed(jdbc)
             if(!AuthenticationAge.session(principal,now)||closed) {
                 runCatching { request.getSession(false)?.invalidate() }

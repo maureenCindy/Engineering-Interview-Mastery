@@ -18,10 +18,10 @@ data class SystemStatus(
 
 /** No learner identity, curriculum text, or internal infrastructure details. */
 @RestController
-class SystemStatusController(private val content: ContentAccess, @Value("\${eim.learner.enabled:false}") private val learnerEnabled: Boolean, @Value("\${eim.billing.mode:disabled}") private val billingMode:String) {
+class SystemStatusController(private val content: ContentAccess, @Value("\${eim.learner.enabled:false}") private val learnerEnabled: Boolean, @Value("\${eim.billing.mode:disabled}") private val billingMode:String,private val staging:StagingPolicy) {
     @GetMapping("/api/v1/system")
     fun status(): ResponseEntity<SystemStatus> {
         val (curriculum,version)=content.status()
-        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(SystemStatus(curriculum = curriculum, payments=if(billingMode=="simulator") "simulator" else "disabled", publicationVersion=version, authentication = if (learnerEnabled) "oidc" else "not-configured"))
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(SystemStatus(environment=if(staging.enabled)"staging" else "development",curriculum = curriculum, payments=if(billingMode=="simulator") "simulator" else "disabled", publicationVersion=version, authentication = if (learnerEnabled) "oidc" else "not-configured"))
     }
 }
