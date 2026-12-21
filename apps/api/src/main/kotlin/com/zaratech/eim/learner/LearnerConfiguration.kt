@@ -1,6 +1,11 @@
 package com.zaratech.eim.learner
 
 import com.zaxxer.hikari.HikariConfig
+import com.zaratech.eim.account.LocalSecurityFilter
+import org.springframework.security.oauth2.client.web.DefaultOAuth2AuthorizationRequestResolver
+import org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestCustomizers
+import org.springframework.security.web.context.SecurityContextHolderFilter
+import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter
 import com.zaxxer.hikari.HikariDataSource
 import org.flywaydb.core.Flyway
 import org.springframework.beans.factory.annotation.Value
@@ -84,16 +89,29 @@ class LearnerConfiguration {
     }
 
     @Bean
-    fun learnerSecurity(http: HttpSecurity, @Value("\${eim.learner.browser-origin:http://127.0.0.1:5173}") origin: String, billing:com.zaratech.eim.billing.BillingConfiguration): SecurityFilterChain =
-        http.csrf { csrf -> if(billing.enabled)csrf.ignoringRequestMatchers("/api/v1/billing/webhooks/paystack") }
+    fun learnerSecurity(http: HttpSecurity, @Value("\${eim.learner.browser-origin:http://127.0.0.1:5173}") origin: String, billing:com.zaratech.eim.billing.BillingConfiguration,
+        clients:ClientRegistrationRepository,jdbc:JdbcTemplate,clock:Clock): SecurityFilterChain {
+        val resolver=DefaultOAuth2AuthorizationRequestResolver(clients,"/oauth2/authorization")
+        resolver.setAuthorizationRequestCustomizer { builder ->
+            OAuth2AuthorizationRequestCustomizers.withPkce().accept(builder)
+            builder.additionalParameters { it["prompt"]="login";it["max_age"]="0" }
+        }
+        return http
+          .addFilterAfter(LocalSecurityFilter(jdbc,clock),SecurityContextHolderFilter::class.java)
+          .headers { headers ->
+              headers.contentSecurityPolicy { it.policyDirectives("default-src 'none'; frame-ancestors 'none'; base-uri 'none'") }
+              headers.referrerPolicy { it.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.NO_REFERRER) }
+          }
+          .csrf { csrf -> if(billing.enabled)csrf.ignoringRequestMatchers("/api/v1/billing/webhooks/paystack") }
           .authorizeHttpRequests { auth ->
             if(billing.enabled)auth.requestMatchers(org.springframework.http.HttpMethod.POST,"/api/v1/billing/webhooks/paystack").permitAll()
             auth.requestMatchers("/api/v1/system","/api/v1/csrf","/actuator/health","/oauth2/authorization/**","/login/oauth2/**","/error").permitAll()
             auth.anyRequest().authenticated()
-        }.oauth2Login { it.defaultSuccessUrl("$origin/",true) }
+        }.oauth2Login { oauth -> oauth.authorizationEndpoint { it.authorizationRequestResolver(resolver) }; oauth.defaultSuccessUrl("$origin/",true) }
             .exceptionHandling { it.authenticationEntryPoint(HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)) }
             .logout { it.logoutSuccessHandler(HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT)) }
             // Default Spring Security synchronizer-token CSRF protection remains enabled.
             .sessionManagement { it.sessionFixation { fixation -> fixation.changeSessionId() } }
             .build()
+    }
 }

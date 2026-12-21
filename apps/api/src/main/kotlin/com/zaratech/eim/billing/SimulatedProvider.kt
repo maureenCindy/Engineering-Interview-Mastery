@@ -20,8 +20,14 @@ class SimulatedProvider(private val jdbc:JdbcTemplate,private val tx:Transaction
     private fun now()=OffsetDateTime.ofInstant(clock.instant(),ZoneOffset.UTC).truncatedTo(ChronoUnit.MICROS)
     private fun conflict():Nothing=throw ResponseStatusException(HttpStatus.CONFLICT)
     private fun <T:Any> transaction(f:()->T):T=tx.execute { f() }!!
+    private fun lockOwner(ref:String) {
+        val found=jdbc.query("""SELECT a.account_id FROM billing_checkout c JOIN learner_account a USING(account_id)
+            WHERE c.reference=? AND c.provider='simulator' AND a.active FOR UPDATE OF a""",RowMapper { r,_->r.getObject(1,UUID::class.java) },ref)
+        if(found.isEmpty())throw ResponseStatusException(HttpStatus.NOT_FOUND)
+    }
     internal fun initialize(c:Checkout) {
         transaction {
+            lockOwner(c.reference)
             jdbc.update("""INSERT INTO billing_sim_subscription(reference,customer_ref,subscription_ref,plan_code,amount_minor,currency,state)
                 VALUES(?,?,?,?,?,?,'PENDING') ON CONFLICT(reference) DO NOTHING""",
                 c.reference,customer(c.account),"SUB-"+UUID.randomUUID(),c.offer.plan,c.offer.amountMinor,c.offer.currency)
@@ -51,6 +57,7 @@ class SimulatedProvider(private val jdbc:JdbcTemplate,private val tx:Transaction
         setState(s.reference,"ACTIVE")
     }
     internal fun event(ref:String,action:String):Unit=transaction {
+        lockOwner(ref)
         val s=read(ref,true)
         when(action) {
             "verification-unavailable"->unavailable.add(ref)

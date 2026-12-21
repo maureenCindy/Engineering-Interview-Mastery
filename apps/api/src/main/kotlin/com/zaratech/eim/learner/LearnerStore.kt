@@ -1,6 +1,7 @@
 package com.zaratech.eim.learner
 
 import com.zaratech.eim.content.ContentSnapshot
+import com.zaratech.eim.account.AccountIdentity
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
 import org.springframework.http.HttpStatus
 import org.springframework.jdbc.core.JdbcTemplate
@@ -43,10 +44,11 @@ class LearnerStore(private val jdbc: JdbcTemplate, private val tx: TransactionTe
 
     /** Only a validated OIDC issuer+subject can identify an account. No email linking. */
     fun account(principal: OidcUser): Learner {
-        val issuer = principal.idToken.issuer?.toString() ?: denied()
-        val subject = principal.subject ?: denied()
-        if (issuer.length > 1000 || subject.isBlank() || subject.length > 1000) denied()
+        val identity=AccountIdentity.from(principal)
+        val issuer=identity.issuer; val subject=identity.subject
         return transaction {
+            identity.lock(jdbc)
+            if(identity.closed(jdbc))denied()
             jdbc.update("""INSERT INTO learner_account(account_id,issuer,subject,created_at)
                 VALUES (?,?,?,?) ON CONFLICT (issuer,subject) DO NOTHING""",UUID.randomUUID(),issuer,subject,now())
             jdbc.query("SELECT * FROM learner_account WHERE issuer=? AND subject=? AND active",learnerMapper,issuer,subject)
